@@ -28,6 +28,8 @@ const payload = earbuds.map((e) => ({
   launchDate: e.launchDate,
   sourceName: e.sourceName,
   sourceUrl: e.sourceUrl,
+  amazonUrl: e.amazonUrl || '',
+  flipkartUrl: e.flipkartUrl || '',
   dateChecked: e.dateChecked,
   limits: e.limits,
   specs: e.specs,
@@ -36,86 +38,117 @@ const payload = earbuds.map((e) => ({
 ---
 
 <section id={sectionId} class="compare-shell" aria-label="Side by side earbud comparison tool">
-  <div class="section-head" style="margin-bottom:4px;">
-    <div>
-      {compactHeading ? (
-        <h2>Compare side by side</h2>
-      ) : (
-        <h2 style="font-size:1.55rem;">Pick 2 to 4 earbuds</h2>
-      )}
-      <p>
-        Differences are highlighted automatically. Battery, ANC dB, and latency numbers are brand claims.
-      </p>
+  <!-- 1. Choose devices (2 to 4) -->
+  <div class="compare-step">
+    <div class="section-head" style="margin-bottom:12px;">
+      <div>
+        {compactHeading ? (
+          <h2>Choose 2 to 4 earbuds</h2>
+        ) : (
+          <h2 style="font-size:1.55rem;">Choose 2 to 4 earbuds</h2>
+        )}
+        <p>
+          Pick the pairs you are considering. Your winner updates instantly as you change devices.
+        </p>
+      </div>
     </div>
-    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-      <label class="toggle-wrap">
-        <input type="checkbox" id={`${sectionId}-diff-only`} />
-        <span>Show only differences</span>
-      </label>
-      <button type="button" id={`${sectionId}-copy-link`} class="btn btn-secondary btn-sm">
-        Copy share link
+
+    <div class="compare-controls">
+      <div class="picker-grid" id={`${sectionId}-pickers`}>
+        {[0, 1, 2, 3].map((idx) => (
+          <label class="field-label">
+            <span>Device {idx + 1}{idx >= 2 ? ' (optional)' : ''}</span>
+            <select class="select" data-slot={idx} id={`${sectionId}-slot-${idx}`}>
+              <option value="">None</option>
+              {earbuds.map((e) => (
+                <option value={e.id}>{e.brand} {e.model} ({e.priceDisplay.split(' ')[0]})</option>
+              ))}
+            </select>
+          </label>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Winner strip (appears as soon as 2+ devices are selected) -->
+  <div id={`${sectionId}-winner-strip-wrap`} class="winner-strip-wrap" hidden>
+    <button
+      type="button"
+      id={`${sectionId}-winner-strip`}
+      class="winner-strip"
+      aria-controls={`${sectionId}-winner`}
+    >
+      <span class="winner-strip-dot" aria-hidden="true"></span>
+      <span class="winner-strip-text">We have a winner! Tap to see it</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 5v14M5 12l7 7 7-7" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- 3. Your priorities -->
+  <div class="priority-card" id={`${sectionId}-priority-card`}>
+    <div class="priority-card-head">
+      <div>
+        <span class="section-eyebrow">Your priorities</span>
+        <h3 style="font-size:1.3rem;margin:0 0 4px;">What do you want these for?</h3>
+        <p style="font-size:0.9rem;margin:0;">
+          Balanced defaults are already applied, so you can skip this step. Tap options in order of importance to tailor your winner.
+        </p>
+      </div>
+      <button type="button" id={`${sectionId}-reset-priorities`} class="btn btn-secondary btn-sm" disabled>
+        Reset
       </button>
     </div>
-  </div>
 
-  <!-- 4 slot pickers -->
-  <div class="compare-controls">
-    <div class="picker-grid" id={`${sectionId}-pickers`}>
-      {[0, 1, 2, 3].map((idx) => (
-        <label class="field-label">
-          <span>Earbud {idx + 1}{idx >= 2 ? ' (optional)' : ''}</span>
-          <select class="select" data-slot={idx} id={`${sectionId}-slot-${idx}`}>
-            {idx >= 2 && <option value="">None</option>}
-            {earbuds.map((e) => (
-              <option value={e.id}>{e.brand} {e.model} ({e.priceDisplay.split(' ')[0]})</option>
-            ))}
-          </select>
-        </label>
-      ))}
+    <div class="priority-options-row">
+      <div class="priority-chip-grid" id={`${sectionId}-priorities`} role="group" aria-label="Select priorities in order of importance"></div>
+
+      <label class="field-label priority-budget-field">
+        <span>Your budget (INR)</span>
+        <select class="select" id={`${sectionId}-budget`}>
+          <option value="any">Any budget (compare all selected)</option>
+          <option value="2000">Under ₹2,000</option>
+          <option value="5000">Under ₹5,000</option>
+          <option value="15000">Under ₹15,000</option>
+          <option value="35000">Above ₹15,000 (up to ₹35,000)</option>
+        </select>
+      </label>
     </div>
   </div>
 
-  <!-- Side-by-side table -->
-  <div class="table-scroll" tabindex="0" aria-label="Scrollable comparison table">
-    <table class="spec-table" id={`${sectionId}-table`}>
-      <thead></thead>
-      <tbody></tbody>
-    </table>
+  <!-- 4. Winner -->
+  <div class="verdict-panel" id={`${sectionId}-winner`} aria-live="polite">
+    <div id={`${sectionId}-verdict-output`} class="verdict-winner"></div>
   </div>
 
-  <!-- Instant Verdict Panel -->
-  <div class="verdict-panel" id={`${sectionId}-verdict`} aria-live="polite">
-    <div class="section-head" style="margin-bottom:16px;">
+  <!-- 5. Full spec comparison -->
+  <div class="compare-step" id={`${sectionId}-specs`}>
+    <div class="compare-toolbar">
       <div>
-        <span class="section-eyebrow">Instant verdict</span>
-        <h3 style="font-size:1.4rem;margin-bottom:4px;">Which pair fits you best?</h3>
-        <p style="font-size:0.9rem;">Set your INR budget and rank what matters most. Results update right away.</p>
+        <h3 style="font-size:1.3rem;margin:0 0 2px;">Full spec comparison</h3>
+        <p style="font-size:0.88rem;margin:0;">
+          Differences are highlighted automatically. Battery, ANC dB, and latency numbers are brand claims.
+        </p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+        <label class="toggle-wrap">
+          <input type="checkbox" id={`${sectionId}-diff-only`} />
+          <span>Show only differences</span>
+        </label>
+        <button type="button" id={`${sectionId}-copy-link`} class="btn btn-secondary btn-sm">
+          Copy share link
+        </button>
       </div>
     </div>
 
-    <div class="verdict-layout">
-      <div>
-        <label class="field-label" style="max-width:260px;">
-          <span>Your budget</span>
-          <select class="select" id={`${sectionId}-budget`}>
-            <option value="any">Any budget (compare all selected)</option>
-            <option value="2000">Under ₹2,000</option>
-            <option value="5000">Under ₹5,000</option>
-            <option value="15000">Under ₹15,000</option>
-            <option value="35000">Above ₹15,000 (up to ₹35,000)</option>
-          </select>
-        </label>
-
-        <div style="margin-top:16px;">
-          <strong style="font-size:0.84rem;color:var(--ink-muted);display:block;">
-            Rank your priorities (top = highest weight)
-          </strong>
-          <div class="priority-list" id={`${sectionId}-priorities`}></div>
-        </div>
-      </div>
-
-      <div id={`${sectionId}-verdict-output`} class="verdict-winner"></div>
+    <div class="table-scroll" tabindex="0" aria-label="Scrollable comparison table" id={`${sectionId}-table-wrap`}>
+      <table class="spec-table" id={`${sectionId}-table`}>
+        <thead></thead>
+        <tbody></tbody>
+      </table>
     </div>
+    <div id={`${sectionId}-table-empty`} class="compare-empty-box" hidden></div>
   </div>
 </section>
 
@@ -123,56 +156,94 @@ const payload = earbuds.map((e) => ({
   (function () {
     const byId = Object.fromEntries(payload.map((p) => [p.id, p]));
     const priorityKeys = ['calls', 'music', 'gym', 'gaming', 'travel', 'battery'];
-    const defaultPriorities = ['music', 'travel', 'calls', 'battery', 'gym', 'gaming'];
-    // Weight decays smoothly by rank: 1st gets 30, 2nd 23, 3rd 17, 4th 13, 5th 10, 6th 7
-    const rankWeights = [30, 23, 17, 13, 10, 7];
+    const selectedWeights = [50, 32, 22, 16, 12, 8];
+    const unselectedBaseline = 4;
+    const onComparePage = window.location.pathname.replace(/\/$/, '') === '/compare';
 
     const state = {
       ids: initialIds.filter((id) => byId[id]).slice(0, 4),
       diffOnly: false,
       budget: 'any',
-      priorities: defaultPriorities.slice(),
+      // Empty array = balanced defaults (equal weight across all 6 priorities)
+      selectedPriorities: [],
     };
 
     // Hydrate from URL query params when present
     const params = new URLSearchParams(window.location.search);
-    const urlIds = params.get('ids');
-    if (urlIds) {
-      const parsed = urlIds.split(',').map((s) => s.trim()).filter((id) => byId[id]);
-      if (parsed.length >= 2) {
-        state.ids = Array.from(new Set(parsed)).slice(0, 4);
-      }
+    const hasUrlIds = params.has('ids');
+    if (hasUrlIds) {
+      const parsed = (params.get('ids') || '')
+        .split(',')
+        .map((s) => s.trim())
+        .filter((id) => byId[id]);
+      state.ids = Array.from(new Set(parsed)).slice(0, 4);
+    } else if (onComparePage) {
+      // On plain /compare navigation, preserve user's saved compare tray selection
+      try {
+        const saved = JSON.parse(localStorage.getItem('dd_compare_ids') || '[]');
+        if (Array.isArray(saved)) {
+          const validSaved = Array.from(new Set(saved)).filter((id) => byId[id]).slice(0, 4);
+          if (validSaved.length > 0) {
+            state.ids = validSaved;
+          }
+        }
+      } catch {}
     }
+
     const urlBudget = params.get('b');
     if (urlBudget && ['any', '2000', '5000', '15000', '35000'].includes(urlBudget)) {
       state.budget = urlBudget;
     }
+
     const urlPriorities = params.get('p');
     if (urlPriorities) {
-      const parsedP = urlPriorities.split(',').filter((k) => priorityKeys.includes(k));
-      if (parsedP.length === priorityKeys.length && new Set(parsedP).size === priorityKeys.length) {
-        state.priorities = parsedP;
+      const parsedP = Array.from(
+        new Set(
+          urlPriorities
+            .split(',')
+            .map((s) => s.trim())
+            .filter((k) => priorityKeys.includes(k))
+        )
+      );
+      if (parsedP.length > 0) {
+        // Legacy "Shop by need" links pass all 6 sorted priorities; highlight top 3 as user focus
+        state.selectedPriorities = parsedP.length === priorityKeys.length ? parsedP.slice(0, 3) : parsedP;
       }
     }
 
-    if (state.ids.length < 2) {
-      state.ids = payload.slice(0, 3).map((p) => p.id);
-    }
-
     const selects = [0, 1, 2, 3].map((i) => document.getElementById(sectionId + '-slot-' + i));
+    const winnerStripWrap = document.getElementById(sectionId + '-winner-strip-wrap');
+    const winnerStripBtn = document.getElementById(sectionId + '-winner-strip');
+    const winnerSection = document.getElementById(sectionId + '-winner');
+    const tableWrap = document.getElementById(sectionId + '-table-wrap');
     const table = document.getElementById(sectionId + '-table');
+    const tableEmpty = document.getElementById(sectionId + '-table-empty');
     const diffToggle = document.getElementById(sectionId + '-diff-only');
     const copyBtn = document.getElementById(sectionId + '-copy-link');
     const budgetSel = document.getElementById(sectionId + '-budget');
     const prioWrap = document.getElementById(sectionId + '-priorities');
+    const resetBtn = document.getElementById(sectionId + '-reset-priorities');
     const verdictOut = document.getElementById(sectionId + '-verdict-output');
 
-    function syncUrl() {
+    function isValidBuyUrl(url) {
+      return typeof url === 'string' && /^https?:\/\/\S+/i.test(url.trim());
+    }
+
+    function isBalancedMode() {
+      return state.selectedPriorities.length === 0 && state.budget === 'any';
+    }
+
+    function buildShareSearch() {
       const p = new URLSearchParams();
-      p.set('ids', state.ids.join(','));
+      if (state.ids.length > 0) p.set('ids', state.ids.join(','));
       if (state.budget !== 'any') p.set('b', state.budget);
-      p.set('p', state.priorities.join(','));
-      return window.location.origin + '/compare?' + p.toString();
+      if (state.selectedPriorities.length > 0) p.set('p', state.selectedPriorities.join(','));
+      return p.toString();
+    }
+
+    function syncUrl() {
+      const qs = buildShareSearch();
+      return window.location.origin + '/compare' + (qs ? '?' + qs : '');
     }
 
     function syncControls() {
@@ -182,11 +253,19 @@ const payload = earbuds.map((e) => ({
       });
       if (budgetSel) budgetSel.value = state.budget;
       if (diffToggle) diffToggle.checked = state.diffOnly;
-      // Only update browser URL on the /compare page so homepage URL stays clean
-      if (window.location.pathname.replace(/\/$/, '') === '/compare') {
-        const nextUrl = '/compare?' + new URL(syncUrl()).searchParams.toString();
-        window.history.replaceState({}, '', nextUrl);
-        if (window.ddCompare) window.ddCompare.set(state.ids);
+      if (resetBtn) resetBtn.disabled = isBalancedMode();
+      if (winnerStripWrap) winnerStripWrap.hidden = state.ids.length < 2;
+
+      if (onComparePage) {
+        const qs = buildShareSearch();
+        window.history.replaceState({}, '', '/compare' + (qs ? '?' + qs : ''));
+        if (window.ddCompare) {
+          window.ddCompare.set(state.ids);
+        } else {
+          try {
+            localStorage.setItem('dd_compare_ids', JSON.stringify(state.ids));
+          } catch {}
+        }
       }
     }
 
@@ -201,9 +280,46 @@ const payload = earbuds.map((e) => ({
       return v ? yesText : noText;
     }
 
+    function renderBuyLinksHtml(product) {
+      const hasAmazon = isValidBuyUrl(product.amazonUrl);
+      const hasFlipkart = isValidBuyUrl(product.flipkartUrl);
+      if (!hasAmazon && !hasFlipkart) return '';
+
+      let btns = '';
+      if (hasAmazon) {
+        btns +=
+          '<a href="' + esc(product.amazonUrl.trim()) + '" target="_blank" rel="sponsored nofollow noopener" class="btn btn-secondary btn-sm">Buy on Amazon</a>';
+      }
+      if (hasFlipkart) {
+        btns +=
+          '<a href="' + esc(product.flipkartUrl.trim()) + '" target="_blank" rel="sponsored nofollow noopener" class="btn btn-secondary btn-sm">Buy on Flipkart</a>';
+      }
+
+      return (
+        '<div class="buy-links-block">' +
+          '<div class="buy-links-row">' + btns + '</div>' +
+          '<p class="affiliate-note">Affiliate link: if you buy through this link, we may earn a small commission at no extra cost to you. Commissions never affect scores or winners.</p>' +
+        '</div>'
+      );
+    }
+
     function renderTable() {
-      if (!table) return;
+      if (!table || !tableWrap || !tableEmpty) return;
       const items = state.ids.map((id) => byId[id]).filter(Boolean);
+
+      if (items.length < 2) {
+        tableWrap.hidden = true;
+        tableEmpty.hidden = false;
+        tableEmpty.textContent =
+          items.length === 1
+            ? 'You selected ' + items[0].fullName + '. Pick one more earbud above to see the full side-by-side table.'
+            : 'Pick at least 2 earbuds above to see the full side-by-side table.';
+        return;
+      }
+
+      tableWrap.hidden = false;
+      tableEmpty.hidden = true;
+
       const thead = table.querySelector('thead');
       const tbody = table.querySelector('tbody');
       if (!thead || !tbody) return;
@@ -307,13 +423,26 @@ const payload = earbuds.map((e) => ({
       tbody.innerHTML = html;
     }
 
+    function getPriorityWeights() {
+      if (state.selectedPriorities.length === 0) {
+        // Truly equal weights across all 6 priorities when balanced
+        return Object.fromEntries(priorityKeys.map((k) => [k, 1]));
+      }
+      const weights = {};
+      priorityKeys.forEach((k) => {
+        const idx = state.selectedPriorities.indexOf(k);
+        weights[k] = idx >= 0 ? selectedWeights[idx] : unselectedBaseline;
+      });
+      return weights;
+    }
+
     function computeMatch(product) {
+      const pWeights = getPriorityWeights();
       let weightedSum = 0;
       let totalWeight = 0;
-      const contributions = {};
 
-      state.priorities.forEach((prio, rankIdx) => {
-        const pWeight = rankWeights[rankIdx];
+      priorityKeys.forEach((prio) => {
+        const pWeight = pWeights[prio];
         const map = PRIORITY_TO_FACTORS[prio];
         Object.keys(map).forEach((factorKey) => {
           const fScore = product.scores.factors[factorKey]?.score;
@@ -321,7 +450,6 @@ const payload = earbuds.map((e) => ({
           const w = pWeight * map[factorKey];
           weightedSum += fScore * w;
           totalWeight += w;
-          contributions[factorKey] = (contributions[factorKey] || 0) + w;
         });
       });
 
@@ -331,26 +459,44 @@ const payload = earbuds.map((e) => ({
 
     function renderPriorities() {
       if (!prioWrap) return;
-      prioWrap.innerHTML = state.priorities
-        .map(
-          (key, idx) =>
-            '<div class="priority-item">' +
-              '<div style="display:flex;align-items:center;gap:10px;">' +
-                '<span class="priority-rank">' + (idx + 1) + '</span>' +
-                '<strong style="font-size:0.92rem;">' + esc(PRIORITY_LABELS[key]) + '</strong>' +
-              '</div>' +
-              '<div class="priority-btns">' +
-                '<button type="button" data-move="up" data-idx="' + idx + '" aria-label="Move ' + esc(PRIORITY_LABELS[key]) + ' up" ' + (idx === 0 ? 'disabled' : '') + '>↑</button>' +
-                '<button type="button" data-move="down" data-idx="' + idx + '" aria-label="Move ' + esc(PRIORITY_LABELS[key]) + ' down" ' + (idx === state.priorities.length - 1 ? 'disabled' : '') + '>↓</button>' +
-              '</div>' +
-            '</div>'
-        )
+      prioWrap.innerHTML = priorityKeys
+        .map((key) => {
+          const rankIdx = state.selectedPriorities.indexOf(key);
+          const active = rankIdx >= 0;
+          return (
+            '<button type="button" class="priority-chip' + (active ? ' is-selected' : '') + '" data-prio="' + esc(key) + '" aria-pressed="' + (active ? 'true' : 'false') + '">' +
+              (active ? '<span class="priority-chip-rank">' + (rankIdx + 1) + '</span>' : '') +
+              '<span>' + esc(PRIORITY_LABELS[key]) + '</span>' +
+            '</button>'
+          );
+        })
         .join('');
     }
 
     function renderVerdict() {
       if (!verdictOut) return;
       const items = state.ids.map((id) => byId[id]).filter(Boolean);
+
+      if (items.length === 0) {
+        verdictOut.innerHTML =
+          '<div class="verdict-empty">' +
+            '<span class="tag">Waiting for devices</span>' +
+            '<h4 style="font-size:1.25rem;margin:10px 0 6px;">Pick 2 to 4 earbuds to get a winner</h4>' +
+            '<p style="margin:0;color:var(--ink-muted);">Choose pairs from the dropdowns above and we will tell you which one to buy right away.</p>' +
+          '</div>';
+        return;
+      }
+
+      if (items.length === 1) {
+        verdictOut.innerHTML =
+          '<div class="verdict-empty">' +
+            '<span class="tag tag-claim">Need 1 more device</span>' +
+            '<h4 style="font-size:1.25rem;margin:10px 0 6px;">Add one more earbud to compare</h4>' +
+            '<p style="margin:0;color:var(--ink-muted);">You have selected <strong>' + esc(items[0].fullName) + '</strong> (' + esc(items[0].priceDisplay) + '). Pick at least one more pair above so we can crown a winner.</p>' +
+          '</div>';
+        return;
+      }
+
       const maxPrice = state.budget === 'any' ? Infinity : Number(state.budget);
       const inBudget = items.filter((p) => p.priceInr <= maxPrice);
       const pool = inBudget.length > 0 ? inBudget : items;
@@ -370,33 +516,50 @@ const payload = earbuds.map((e) => ({
       const winner = ranked[0];
       const runner = ranked[1];
       const isClose = runner && Math.abs(winner.match - runner.match) <= 0.4;
-
       const bestValue = ranked.slice().sort((a, b) => b.vfm - a.vfm)[0];
-      const topTwoPrios = state.priorities.slice(0, 2).map((k) => PRIORITY_LABELS[k]);
 
-      // Plain-language reason (2 to 3 crisp sentences)
       const factorPairs = Object.keys(winner.product.scores.factors)
         .filter((k) => k !== 'valueForMoney' && winner.product.scores.factors[k].score !== null)
         .sort((a, b) => winner.product.scores.factors[b].score - winner.product.scores.factors[a].score);
       const bestArea = SCORE_LABELS[factorPairs[0]] || 'overall balance';
       const secondArea = SCORE_LABELS[factorPairs[1]] || 'daily usability';
 
+      const basisLabel =
+        isBalancedMode()
+          ? 'Based on balanced priorities'
+          : state.selectedPriorities.length === 0
+            ? 'Based on balanced priorities and your budget'
+            : 'Based on your priorities';
+
+      let leadText = '';
+      if (state.selectedPriorities.length === 0) {
+        leadText =
+          winner.product.fullName +
+          ' comes out ahead with a balanced score of ' +
+          winner.match.toFixed(1) +
+          ' out of 10 across calls, music, gym, gaming, travel, and battery.';
+      } else {
+        const pickedNames = state.selectedPriorities.slice(0, 2).map((k) => PRIORITY_LABELS[k].toLowerCase());
+        const focusText = pickedNames.length === 1 ? pickedNames[0] : pickedNames[0] + ' and ' + pickedNames[1];
+        leadText =
+          winner.product.fullName +
+          ' leads your ranking for ' +
+          focusText +
+          ' with a match score of ' +
+          winner.match.toFixed(1) +
+          ' out of 10.';
+      }
+
       const reason =
-        winner.product.fullName +
-        ' leads your ranking for ' +
-        topTwoPrios[0].toLowerCase() +
-        ' and ' +
-        topTwoPrios[1].toLowerCase() +
-        ' with a match score of ' +
-        winner.match.toFixed(1) +
-        ' out of 10. It stands out most on ' +
+        leadText +
+        ' It stands out most on ' +
         bestArea.toLowerCase() +
         ' and ' +
         secondArea.toLowerCase() +
         ' based on disclosed specs. ' +
         (isClose
           ? 'This is a close call against ' + runner.product.model + ' (' + runner.match.toFixed(1) + '/10), so check fit, price, and missing specs before deciding.'
-          : 'It stays ahead on your top priorities even after ignoring undisclosed specs.');
+          : 'It stays ahead even after ignoring undisclosed specs.');
 
       const giveUp =
         winner.product.limits && winner.product.limits.length > 0
@@ -406,8 +569,8 @@ const payload = earbuds.map((e) => ({
       const barsHtml = ranked
         .map(
           (r) =>
-            '<div class="score-bar-row" style="grid-template-columns:138px 1fr 44px;">' +
-              '<span style="font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(r.product.model) + '</span>' +
+            '<div class="score-bar-row verdict-score-row">' +
+              '<span class="verdict-score-name" title="' + esc(r.product.fullName) + '">' + esc(r.product.model) + '</span>' +
               '<div class="score-bar-track"><div class="score-bar-fill" style="width:' + Math.round(r.match * 10) + '%;' + (r.product.id === winner.product.id ? '' : 'opacity:0.45;') + '"></div></div>' +
               '<span style="text-align:right;font-weight:800;">' + r.match.toFixed(1) + '</span>' +
             '</div>'
@@ -416,44 +579,52 @@ const payload = earbuds.map((e) => ({
 
       verdictOut.innerHTML =
         budgetNote +
-        '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;">' +
-          '<span class="tag tag-accent">Winner for you</span>' +
+        '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px;">' +
+          '<span class="tag tag-accent">Winner</span>' +
+          '<span class="tag">' + esc(basisLabel) + '</span>' +
           (isClose ? '<span class="tag tag-claim">Close call</span>' : '') +
         '</div>' +
-        '<h4 style="font-size:1.35rem;margin:0 0 8px;">' + esc(winner.product.fullName) + ' <span style="font-size:0.95rem;font-weight:600;color:var(--ink-muted);">(' + esc(winner.product.priceDisplay) + ')</span></h4>' +
-        '<p style="font-size:0.94rem;color:var(--ink);margin-bottom:14px;">' + esc(reason) + '</p>' +
-        '<div style="margin-bottom:14px;padding:12px 14px;border-radius:10px;background:var(--bg-elev);border:1px solid var(--border);font-size:0.9rem;">' +
-          '<strong style="display:block;color:var(--ink);margin-bottom:2px;">What you give up</strong>' +
-          '<span style="color:var(--ink-muted);">' + esc(giveUp) + '</span>' +
+        '<h4 class="verdict-title">' + esc(winner.product.fullName) + ' <span class="verdict-price">(' + esc(winner.product.priceDisplay) + ')</span></h4>' +
+        '<p style="font-size:0.95rem;color:var(--ink);margin-bottom:14px;">' + esc(reason) + '</p>' +
+        renderBuyLinksHtml(winner.product) +
+        '<div class="verdict-cards-grid">' +
+          '<div class="verdict-subcard">' +
+            '<strong>What you give up</strong>' +
+            '<span>' + esc(giveUp) + '</span>' +
+          '</div>' +
+          '<div class="verdict-subcard">' +
+            '<strong>Best value pick</strong>' +
+            '<span>' + esc(bestValue.product.fullName) + ' (' + esc(bestValue.product.priceDisplay) + ', Value score ' + bestValue.vfm.toFixed(1) + '/10)</span>' +
+          '</div>' +
         '</div>' +
-        '<div style="margin-bottom:14px;padding:12px 14px;border-radius:10px;background:var(--bg-elev);border:1px solid var(--border);font-size:0.9rem;">' +
-          '<strong style="display:block;color:var(--ink);margin-bottom:2px;">Best value option</strong>' +
-          '<span style="color:var(--ink-muted);">' + esc(bestValue.product.fullName) + ' (' + esc(bestValue.product.priceDisplay) + ', Value score ' + bestValue.vfm.toFixed(1) + '/10)</span>' +
-        '</div>' +
-        '<div>' +
-          '<strong style="display:block;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-subtle);margin-bottom:8px;">Match scores</strong>' +
+        '<div style="margin-top:16px;">' +
+          '<strong style="display:block;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-subtle);margin-bottom:8px;">Match scores</strong>' +
           barsHtml +
         '</div>' +
-        '<p style="font-size:0.78rem;color:var(--ink-subtle);margin:12px 0 0;">Scores use disclosed specs only. Missing specs stay unknown, not zero. <a href="/how-we-score" style="color:var(--accent);text-decoration:underline;">See the exact formula</a>.</p>';
+        '<p style="font-size:0.78rem;color:var(--ink-subtle);margin:12px 0 0;">Scores use disclosed specs only. Missing specs stay unknown, not zero. Commissions never affect scores or winners. <a href="/how-we-score" style="color:var(--accent);text-decoration:underline;">See the exact formula</a>.</p>';
     }
 
     function renderAll() {
       syncControls();
-      renderTable();
       renderPriorities();
       renderVerdict();
+      renderTable();
     }
 
-    selects.forEach((sel, idx) => {
+    selects.forEach((sel) => {
       sel?.addEventListener('change', () => {
         const nextIds = selects.map((s) => s?.value || '').filter(Boolean);
-        const dedup = Array.from(new Set(nextIds));
-        if (dedup.length < 2) {
-          syncControls();
-          return;
-        }
-        state.ids = dedup.slice(0, 4);
+        state.ids = Array.from(new Set(nextIds)).slice(0, 4);
         renderAll();
+      });
+    });
+
+    winnerStripBtn?.addEventListener('click', () => {
+      if (!winnerSection) return;
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      winnerSection.scrollIntoView({
+        behavior: prefersReduced ? 'auto' : 'smooth',
+        block: 'start',
       });
     });
 
@@ -469,17 +640,24 @@ const payload = earbuds.map((e) => ({
     });
 
     prioWrap?.addEventListener('click', (e) => {
-      const btn = e.target.closest?.('button[data-move]');
+      const btn = e.target.closest?.('button[data-prio]');
       if (!btn) return;
-      const idx = Number(btn.getAttribute('data-idx'));
-      const dir = btn.getAttribute('data-move');
-      const target = dir === 'up' ? idx - 1 : idx + 1;
-      if (target < 0 || target >= state.priorities.length) return;
-      const copy = state.priorities.slice();
-      const tmp = copy[idx];
-      copy[idx] = copy[target];
-      copy[target] = tmp;
-      state.priorities = copy;
+      const key = btn.getAttribute('data-prio');
+      if (!key) return;
+      const exists = state.selectedPriorities.indexOf(key);
+      if (exists >= 0) {
+        state.selectedPriorities = state.selectedPriorities.filter((k) => k !== key);
+      } else {
+        state.selectedPriorities = [...state.selectedPriorities, key];
+      }
+      syncControls();
+      renderPriorities();
+      renderVerdict();
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      state.selectedPriorities = [];
+      state.budget = 'any';
       syncControls();
       renderPriorities();
       renderVerdict();

@@ -84,6 +84,8 @@ export interface EarbudProduct {
   sourceUrl: string;
   sourceName: string;
   secondarySourceUrl?: string;
+  amazonUrl?: string;
+  flipkartUrl?: string;
   dateChecked: string;
   specs: ProductSpecs;
 }

@@ -4,7 +4,7 @@ import EarbudIllustration from '../../components/EarbudIllustration.astro';
 import ScoreBars from '../../components/ScoreBars.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import { earbuds, getEarbudById } from '../../lib/data';
-import { PRICE_BAND_LABELS, formatBool, formatDateReadable, formatScore } from '../../lib/format';
+import { PRICE_BAND_LABELS, formatBool, formatDateReadable, formatScore, isValidBuyUrl } from '../../lib/format';
 
 export function getStaticPaths() {
   return earbuds.map((product) => ({
@@ -16,6 +16,9 @@ export function getStaticPaths() {
 const { product } = Astro.props;
 const s = product.specs;
 const alternatives = product.alternatives.map((id) => getEarbudById(id)).filter((x): x is NonNullable<typeof x> => Boolean(x));
+const hasAmazonUrl = isValidBuyUrl(product.amazonUrl);
+const hasFlipkartUrl = isValidBuyUrl(product.flipkartUrl);
+const hasBuyLinks = hasAmazonUrl || hasFlipkartUrl;
 
 const specRows: Array<{ label: string; value: string; claim?: boolean }> = [
   { label: 'Brand', value: product.brand },
@@ -128,6 +131,35 @@ const specRows: Array<{ label: string; value: string; claim?: boolean }> = [
               Add to compare
             </button>
           </div>
+          {hasBuyLinks && (
+            <div class="buy-links-block" style="margin-top:14px;">
+              <div class="buy-links-row">
+                {hasAmazonUrl && (
+                  <a
+                    href={product.amazonUrl!.trim()}
+                    target="_blank"
+                    rel="sponsored nofollow noopener"
+                    class="btn btn-secondary btn-sm"
+                  >
+                    Buy on Amazon
+                  </a>
+                )}
+                {hasFlipkartUrl && (
+                  <a
+                    href={product.flipkartUrl!.trim()}
+                    target="_blank"
+                    rel="sponsored nofollow noopener"
+                    class="btn btn-secondary btn-sm"
+                  >
+                    Buy on Flipkart
+                  </a>
+                )}
+              </div>
+              <p class="affiliate-note">
+                Affiliate link: if you buy through this link, we may earn a small commission at no extra cost to you. Commissions never affect scores or winners.
+              </p>
+            </div>
+          )}
         </div>
       </div>
 

@@ -3,24 +3,52 @@ import { earbuds } from '../lib/data';
 
 const compactList = earbuds.map((e) => ({
   id: e.id,
-  name: `${e.brand} ${e.model}`,
+  name: e.fullName || `${e.brand} ${e.model}`,
 }));
 ---
 
-<div id="compare-tray" class="compare-tray" role="region" aria-label="Selected earbuds to compare">
-  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1;">
-    <strong style="font-size:0.86rem;">Compare (<span id="tray-count">0</span>/4)</strong>
-    <div id="tray-chips" class="tray-chips"></div>
+<div id="compare-tray" class="compare-tray" role="region" aria-label="Selected earbuds to compare" aria-hidden="true">
+  <!-- Compact single-line bar for phones (<= 640px) -->
+  <div class="tray-mobile-bar">
+    <button
+      type="button"
+      id="tray-toggle"
+      class="tray-toggle-btn"
+      aria-expanded="false"
+      aria-controls="tray-body"
+    >
+      <span id="tray-mobile-count">0 selected</span>
+      <svg class="tray-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 15l-6-6-6 6" />
+      </svg>
+    </button>
+    <span class="tray-divider" aria-hidden="true"></span>
+    <a id="tray-go-mobile" href="/compare" class="tray-mobile-action tray-mobile-primary">Compare</a>
+    <span class="tray-divider" aria-hidden="true"></span>
+    <button type="button" id="tray-clear-mobile" class="tray-mobile-action">Clear</button>
   </div>
-  <div style="display:flex;align-items:center;gap:8px;">
-    <button type="button" id="tray-clear" class="btn btn-secondary btn-sm">Clear</button>
-    <a id="tray-go" href="/compare" class="btn btn-primary btn-sm">Compare now</a>
+
+  <!-- Full bar on desktop, expandable drawer on phones -->
+  <div id="tray-body" class="tray-body">
+    <div class="tray-main">
+      <strong class="tray-label">Compare (<span id="tray-count">0</span>/4)</strong>
+      <div id="tray-chips" class="tray-chips"></div>
+    </div>
+    <div class="tray-actions">
+      <button type="button" id="tray-clear" class="btn btn-secondary btn-sm">Clear all</button>
+      <a id="tray-go" href="/compare" class="btn btn-primary btn-sm">Go to comparison</a>
+    </div>
   </div>
 </div>
 
 <script define:vars={{ compactList }}>
   const KEY = 'dd_compare_ids';
   const nameMap = Object.fromEntries(compactList.map((i) => [i.id, i.name]));
+  let expanded = false;
+
+  function isComparePage() {
+    return window.location.pathname.replace(/\/$/, '') === '/compare';
+  }
 
   function readIds() {
     try {
@@ -42,31 +70,76 @@ const compactList = earbuds.map((e) => ({
     window.dispatchEvent(new CustomEvent('dd:compare-change', { detail: { ids: clean } }));
   }
 
+  function syncBottomOffset() {
+    const tray = document.getElementById('compare-tray');
+    if (!tray || !tray.classList.contains('visible')) {
+      document.documentElement.style.setProperty('--tray-offset', '0px');
+      return;
+    }
+    const rect = tray.getBoundingClientRect();
+    const gap = Math.max(20, window.innerHeight - rect.bottom + 16);
+    const offset = Math.ceil(rect.height + gap);
+    document.documentElement.style.setProperty('--tray-offset', offset + 'px');
+  }
+
+  function setExpanded(next) {
+    const tray = document.getElementById('compare-tray');
+    const toggle = document.getElementById('tray-toggle');
+    expanded = Boolean(next);
+    if (tray) tray.classList.toggle('expanded', expanded);
+    if (toggle) toggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    syncBottomOffset();
+    requestAnimationFrame(syncBottomOffset);
+  }
+
   function renderTray(ids) {
     const tray = document.getElementById('compare-tray');
     const chips = document.getElementById('tray-chips');
     const count = document.getElementById('tray-count');
+    const mobileCount = document.getElementById('tray-mobile-count');
     const go = document.getElementById('tray-go');
+    const goMobile = document.getElementById('tray-go-mobile');
     if (!tray || !chips || !count || !go) return;
 
     count.textContent = String(ids.length);
+    if (mobileCount) {
+      mobileCount.textContent = ids.length + ' selected';
+    }
+
     chips.innerHTML = '';
     ids.forEach((id) => {
-      const span = document.createElement('span');
-      span.className = 'tray-chip';
-      span.textContent = nameMap[id] + ' ';
+      const fullName = nameMap[id];
+      const chip = document.createElement('span');
+      chip.className = 'tray-chip';
+      chip.setAttribute('title', fullName);
+
+      const label = document.createElement('span');
+      label.className = 'tray-chip-label';
+      label.textContent = fullName;
+      label.setAttribute('title', fullName);
+
       const rm = document.createElement('button');
       rm.type = 'button';
-      rm.setAttribute('aria-label', 'Remove ' + nameMap[id]);
+      rm.className = 'tray-chip-remove';
+      rm.setAttribute('aria-label', 'Remove ' + fullName);
       rm.textContent = '×';
       rm.addEventListener('click', () => writeIds(readIds().filter((x) => x !== id)));
-      span.appendChild(rm);
-      chips.appendChild(span);
+
+      chip.appendChild(label);
+      chip.appendChild(rm);
+      chips.appendChild(chip);
     });
 
-    go.setAttribute('href', ids.length > 0 ? '/compare?ids=' + encodeURIComponent(ids.join(',')) : '/compare');
-    const onComparePage = window.location.pathname.replace(/\/$/, '') === '/compare';
-    tray.classList.toggle('visible', ids.length > 0 && !onComparePage);
+    const targetHref = ids.length > 0 ? '/compare?ids=' + encodeURIComponent(ids.join(',')) : '/compare';
+    go.setAttribute('href', targetHref);
+    if (goMobile) goMobile.setAttribute('href', targetHref);
+
+    const shouldShow = ids.length > 0 && !isComparePage();
+    tray.classList.toggle('visible', shouldShow);
+    tray.setAttribute('aria-hidden', shouldShow ? 'false' : 'true');
+    if (!shouldShow && expanded) {
+      setExpanded(false);
+    }
 
     document.querySelectorAll('[data-add-compare]').forEach((btn) => {
       const id = btn.getAttribute('data-add-compare');
@@ -81,6 +154,9 @@ const compactList = earbuds.map((e) => ({
       btn.classList.toggle('btn-primary', active);
       btn.classList.toggle('btn-secondary', !active);
     });
+
+    syncBottomOffset();
+    requestAnimationFrame(syncBottomOffset);
   }
 
   window.ddCompare = {
@@ -108,5 +184,24 @@ const compactList = earbuds.map((e) => ({
   });
 
   document.getElementById('tray-clear')?.addEventListener('click', () => writeIds([]));
+  document.getElementById('tray-clear-mobile')?.addEventListener('click', () => writeIds([]));
+  document.getElementById('tray-toggle')?.addEventListener('click', () => setExpanded(!expanded));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && expanded) {
+      setExpanded(false);
+    }
+  });
+
+  window.addEventListener('resize', syncBottomOffset, { passive: true });
+  window.addEventListener('storage', (e) => {
+    if (e.key === KEY) renderTray(readIds());
+  });
+
+  const trayEl = document.getElementById('compare-tray');
+  if (trayEl && 'ResizeObserver' in window) {
+    new ResizeObserver(() => syncBottomOffset()).observe(trayEl);
+  }
+
   renderTray(readIds());
 </script>

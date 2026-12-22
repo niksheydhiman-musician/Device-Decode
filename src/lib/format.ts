@@ -41,3 +41,10 @@ export function getIpBadge(ipRating: string | null): string {
   if (!ipRating) return 'Not disclosed';
   return ipRating;
 }
+
+export function isValidBuyUrl(url?: string | null): boolean {
+  if (!url || typeof url !== 'string') return false;
+  const trimmed = url.trim();
+  return /^https?:\/\/\S+/i.test(trimmed);
+}
+
