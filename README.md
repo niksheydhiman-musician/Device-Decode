@@ -46,28 +46,27 @@ npm run build
 npm run preview
 ```
 
-## Deploy to Cloudflare Pages (auto-deploy from GitHub)
+## Deploy to Cloudflare Workers (static assets, auto-deploy from GitHub)
+
+This repo includes `wrangler.jsonc` configured for Cloudflare Workers static assets (`directory: "./dist"`, `not_found_handling: "404-page"`).
 
 1. Push this repository to your GitHub account on the `main` branch.
 2. Go to the [Cloudflare Dashboard](https://dash.cloudflare.com/) and sign in.
-3. Open **Workers & Pages** -> **Create** -> **Pages** -> **Connect to Git**.
+3. Open **Workers & Pages** -> **Create** -> **Workers** -> **Import a repository** (Connect to Git).
 4. Select your GitHub account and choose the `Device-Decode` repository.
 5. Enter these build settings:
    - **Production branch**: `main`
-   - **Framework preset**: `Astro`
    - **Build command**: `npm run build`
-   - **Build output directory**: `dist`
-6. Click **Save and Deploy**. Cloudflare builds your static HTML site in about a minute and gives you a live `*.pages.dev` URL.
+   - **Deploy command**: `npx wrangler deploy`
+6. Click **Save and Deploy**. Cloudflare builds your static HTML site into `./dist` and deploys it to Workers static assets.
 7. From then on, every push to `main` automatically rebuilds and deploys the live site.
 
 ## Connect your custom domain
 
-1. In Cloudflare Pages, open your project and go to the **Custom domains** tab.
-2. Click **Set up a custom domain** and type your domain (for example, `devicedecode.in`).
-3. If your domain DNS is already on Cloudflare, click **Activate domain** and Cloudflare adds the DNS record and free SSL automatically.
-4. If your domain was bought elsewhere (GoDaddy, Namecheap, Hostinger, BigRock):
-   - Either add the domain to Cloudflare (free plan) and change nameservers at your registrar (recommended for speed and HTTPS), OR
-   - Add the `CNAME` record Cloudflare shows you inside your registrar's DNS panel.
+1. In Cloudflare, open your `device-decode` Worker and go to **Settings** -> **Domains & Routes**.
+2. Click **Add** -> **Custom Domain** and type your domain (for example, `devicedecode.in`).
+3. If your domain DNS is already on Cloudflare, Cloudflare adds the DNS record and free SSL automatically.
+4. If your domain was bought elsewhere (GoDaddy, Namecheap, Hostinger, BigRock), add it to Cloudflare (free plan) and update nameservers at your registrar so Custom Domains can route and issue SSL automatically.
 5. Update `site` in `astro.config.mjs` and `url` in `src/config/site.ts` (plus the `Sitemap:` line in `public/robots.txt`) if your final domain is different from `https://devicedecode.in`. Push to `main`.
 
 ## Google Search Console setup
