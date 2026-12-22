@@ -1,0 +1,92 @@
+---
+import type { EarbudFormStyle } from '../lib/types';
+
+interface Props {
+  formStyle: EarbudFormStyle;
+  accentHex?: string;
+  caseHex?: string;
+  size?: number;
+  label?: string;
+}
+
+const {
+  formStyle = 'stem',
+  accentHex = '#0F766E',
+  caseHex = '#263238',
+  size = 160,
+  label = 'Earbud illustration',
+} = Astro.props;
+---
+
+<svg
+  viewBox="0 0 180 140"
+  width={size}
+  height={Math.round((size * 140) / 180)}
+  fill="none"
+  role="img"
+  aria-label={label}
+  class="earbud-art"
+>
+  <!-- Subtle shadow -->
+  <ellipse cx="90" cy="126" rx="58" ry="8" fill="currentColor" opacity="0.07" />
+
+  <!-- Open charging case silhouette -->
+  <rect x="44" y="54" width="92" height="66" rx="22" fill={caseHex} opacity="0.16" stroke={caseHex} stroke-width="2" />
+  <rect x="52" y="60" width="76" height="22" rx="11" fill={caseHex} opacity="0.22" />
+  <circle cx="90" cy="100" r="3.5" fill={accentHex} />
+
+  {formStyle === 'stem' && (
+    <g>
+      <!-- Left stem earbud -->
+      <path d="M58 24C44 24 35 33 35 45C35 56 42 64 53 66V96C53 100 56 103 60 103C64 103 67 100 67 96V33C67 28 63 24 58 24Z" fill={accentHex} />
+      <ellipse cx="47" cy="45" rx="7" ry="10" fill="#FFFFFF" opacity="0.22" />
+      <circle cx="60" cy="92" r="2.2" fill="#FFFFFF" opacity="0.55" />
+      <!-- Right stem earbud -->
+      <path d="M122 24C136 24 145 33 145 45C145 56 138 64 127 66V96C127 100 124 103 120 103C116 103 113 100 113 96V33C113 28 117 24 122 24Z" fill={accentHex} />
+      <ellipse cx="133" cy="45" rx="7" ry="10" fill="#FFFFFF" opacity="0.22" />
+      <circle cx="120" cy="92" r="2.2" fill="#FFFFFF" opacity="0.55" />
+    </g>
+  )}
+
+  {formStyle === 'blade' && (
+    <g>
+      <!-- Left blade earbud -->
+      <path d="M60 22C46 22 36 32 36 44C36 55 44 63 55 65L51 98C51 101 53.5 103 56.5 103H63C65.5 103 67.5 101 67.5 98L69 32C69 26 65 22 60 22Z" fill={accentHex} />
+      <line x1="60" y1="68" x2="58" y2="96" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.55" />
+      <!-- Right blade earbud -->
+      <path d="M120 22C134 22 144 32 144 44C144 55 136 63 125 65L129 98C129 101 126.5 103 123.5 103H117C114.5 103 112.5 101 112.5 98L111 32C111 26 115 22 120 22Z" fill={accentHex} />
+      <line x1="120" y1="68" x2="122" y2="96" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.55" />
+    </g>
+  )}
+
+  {formStyle === 'stemless' && (
+    <g>
+      <!-- Left compact bean earbud -->
+      <rect x="33" y="28" width="42" height="36" rx="18" fill={accentHex} />
+      <circle cx="51" cy="46" r="10" fill="#FFFFFF" opacity="0.2" />
+      <circle cx="65" cy="46" r="3" fill="#FFFFFF" opacity="0.5" />
+      <!-- Right compact bean earbud -->
+      <rect x="105" y="28" width="42" height="36" rx="18" fill={accentHex} />
+      <circle cx="129" cy="46" r="10" fill="#FFFFFF" opacity="0.2" />
+      <circle cx="115" cy="46" r="3" fill="#FFFFFF" opacity="0.5" />
+    </g>
+  )}
+
+  {formStyle === 'open-fit' && (
+    <g>
+      <!-- Left open-fit earbud -->
+      <path d="M58 26C45 26 37 35 37 46C37 54 43 61 52 63V94C52 98 55 101 59 101C63 101 66 98 66 94V34C66 29.5 62.5 26 58 26Z" fill={accentHex} stroke="#14171A" stroke-opacity="0.14" stroke-width="1.5" />
+      <ellipse cx="47" cy="44" rx="5.5" ry="9" fill="#14171A" opacity="0.25" />
+      <!-- Right open-fit earbud -->
+      <path d="M122 26C135 26 143 35 143 46C143 54 137 61 128 63V94C128 98 125 101 121 101C117 101 114 98 114 94V34C114 29.5 117.5 26 122 26Z" fill={accentHex} stroke="#14171A" stroke-opacity="0.14" stroke-width="1.5" />
+      <ellipse cx="133" cy="44" rx="5.5" ry="9" fill="#14171A" opacity="0.25" />
+    </g>
+  )}
+</svg>
+
+<style>
+  .earbud-art {
+    margin: 0 auto;
+    color: var(--ink);
+  }
+</style>

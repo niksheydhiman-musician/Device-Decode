@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { SITE_CONFIG } from '../../config/site';
+import { getEarbudById, guides } from '../../lib/data';
+import { formatDateReadable } from '../../lib/format';
+
+export function getStaticPaths() {
+  return guides.map((guide) => ({
+    params: { slug: guide.slug },
+    props: { guide },
+  }));
+}
+
+const { guide } = Astro.props;
+const related = (guide.relatedSlugs || []).map((id) => getEarbudById(id)).filter((x): x is NonNullable<typeof x> => Boolean(x));
+const canonicalPath = `/guides/${guide.slug}`;
+const otherGuides = guides.filter((g) => g.slug !== guide.slug).slice(0, 3);
+---
+
+<BaseLayout
+  title={guide.metaTitle}
+  description={guide.description}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Guides', url: '/guides' },
+    { name: guide.title, url: canonicalPath },
+  ]}
+  articleSchema={{
+    headline: guide.title,
+    description: guide.description,
+    datePublished: guide.publishedDate,
+    dateModified: guide.updatedDate,
+    url: `${SITE_CONFIG.url}${canonicalPath}`,
+  }}
+>
+  <article class="section-tight">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <a href="/guides">Guides</a>
+        <span>/</span>
+        <span aria-current="page">{guide.category}</span>
+      </nav>
+
+      <div class="prose">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:0.82rem;color:var(--ink-subtle);margin-bottom:12px;">
+          <span class="tag tag-accent">{guide.category}</span>
+          <span>{guide.readingTime}</span>
+          <span>Updated {formatDateReadable(guide.updatedDate)}</span>
+        </div>
+
+        <h1 style="font-size:clamp(1.9rem,3.6vw,2.75rem);">{guide.title}</h1>
+        <p style="font-size:1.08rem;color:var(--ink-muted);">{guide.excerpt}</p>
+
+        <div class="callout" style="margin:24px 0;">
+          <strong style="display:block;margin-bottom:6px;">Key takeaways</strong>
+          <ul style="margin:0;padding-left:1.2rem;color:var(--ink);">
+            {guide.keyTakeaways.map((t) => <li>{t}</li>)}
+          </ul>
+        </div>
+
+        {guide.sections.map((sec, idx) => (
+          <>
+            <h2>{sec.heading}</h2>
+            {sec.paragraphs.map((p) => <p>{p}</p>)}
+            {sec.bullets && (
+              <ul>
+                {sec.bullets.map((b) => <li>{b}</li>)}
+              </ul>
+            )}
+            {sec.tip && (
+              <div class="callout callout-amber">
+                <strong>Quick tip:</strong> {sec.tip}
+              </div>
+            )}
+            {idx === 1 && <AdSlot slotKey="inContentTop" format="banner" />}
+          </>
+        ))}
+
+        {guide.compareIds && guide.compareIds.length >= 2 && (
+          <div class="card" style="margin-top:32px;background:var(--bg-tint);">
+            <h3 style="margin-top:0;">Compare the models mentioned above</h3>
+            <p style="font-size:0.92rem;margin-bottom:14px;">
+              Open these pairs side by side and rank your priorities in the Verdict panel.
+            </p>
+            <a href={`/compare?ids=${encodeURIComponent(guide.compareIds.join(','))}`} class="btn btn-primary btn-sm">
+              Open comparison →
+            </a>
+          </div>
+        )}
+      </div>
+
+      {related.length > 0 && (
+        <section style="margin-top:44px;">
+          <h2>Earbuds mentioned in this guide</h2>
+          <div class="grid-4" style="margin-top:16px;">
+            {related.map((p) => (
+              <a href={`/earbuds/${p.slug}`} class="card card-hover">
+                <span style="font-size:0.76rem;font-weight:700;color:var(--accent);">{p.brand}</span>
+                <h3 style="margin:4px 0;font-size:1.02rem;">{p.model}</h3>
+                <strong style="font-size:0.94rem;">{p.priceDisplay}</strong>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section style="margin-top:44px;">
+        <h2>More buying guides</h2>
+        <div class="grid-3" style="margin-top:16px;">
+          {otherGuides.map((og) => (
+            <a href={`/guides/${og.slug}`} class="card card-hover">
+              <span class="tag" style="margin-bottom:8px;">{og.category}</span>
+              <h3 style="margin:0 0 6px;font-size:1.04rem;">{og.title}</h3>
+              <p style="margin:0;font-size:0.88rem;">{og.excerpt}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

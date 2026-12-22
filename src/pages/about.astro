@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../config/site';
+---
+
+<BaseLayout
+  title="About devicedecode | Honest Gadget Comparisons for India"
+  description="Why we built devicedecode: faster answers, plain language, INR prices, and zero fake ratings or guessed specifications."
+  canonicalPath="/about"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'About', url: '/about' },
+  ]}
+>
+  <section class="section-tight">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <span aria-current="page">About</span>
+      </nav>
+
+      <div class="prose">
+        <h1 style="font-size:clamp(1.9rem,3.5vw,2.75rem);">About devicedecode</h1>
+        <p style="font-size:1.08rem;">
+          Buying earbuds in India should not mean opening twelve browser tabs, dodging popup banners, and guessing what "55 dB ANC" actually means.
+        </p>
+        <p>
+          devicedecode gives you fast, clean comparisons built around INR prices and models currently sold in India. Pick 2 to 4 pairs, tell us your budget and what matters most, and we give you a plain-language verdict right away.
+        </p>
+
+        <h2>What makes us different</h2>
+        <ul>
+          <li><strong>No invented ratings:</strong> We never publish fake star scores or claim we tested a pair we did not touch.</li>
+          <li><strong>Honest blanks:</strong> When a brand hides a spec, we write "Not disclosed" instead of guessing.</li>
+          <li><strong>Clear labels:</strong> Battery life, ANC dB, fast charging, and gaming latency numbers are clearly tagged as brand claims.</li>
+          <li><strong>Built to grow:</strong> Earbuds are our first category. Phones, smartwatches, and more devices will follow using the same modular format.</li>
+        </ul>
+
+        <h2>How we make money</h2>
+        <p>
+          devicedecode is planned to run on standard display ads (Google AdSense) once approved. Right now, ads are turned off until our publisher ID is added. We keep ads away from comparison buttons and the verdict panel so you can compare calmly.
+        </p>
+
+        <p style="font-size:0.9rem;color:var(--ink-subtle);margin-top:24px;">
+          Last data check: {SITE_CONFIG.lastDataChecked}. Spot a wrong price or updated spec? <a href="/contact">Let us know</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

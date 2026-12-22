@@ -1,0 +1,58 @@
+---
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+
+<span class="brand-logo" aria-label="devicedecode">
+  <svg
+    viewBox="0 0 52 48"
+    width={compact ? 30 : 34}
+    height={compact ? 28 : 32}
+    fill="none"
+    aria-hidden="true"
+  >
+    <!-- Left mirrored D earbud -->
+    <path
+      d="M18.5 7C10.5 7 5.5 12.6 5.5 19.2C5.5 24.4 8.7 28.9 13.7 30.4V39.2C13.7 40.7 14.9 42 16.4 42H17.8C18.8 42 19.6 41.2 19.6 40.2V8.2C19.6 7.5 19.1 7 18.5 7Z"
+      fill="var(--ink)"
+    />
+    <path
+      d="M16.1 13.4C12.9 13.8 11.2 16.2 11.2 19.2C11.2 22.2 12.9 24.6 16.1 25V13.4Z"
+      fill="var(--bg)"
+    />
+    <!-- Sound wave between earbuds -->
+    <line x1="22.8" y1="15.2" x2="22.8" y2="23.2" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" />
+    <line x1="26" y1="11.5" x2="26" y2="26.9" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" />
+    <line x1="29.2" y1="15.2" x2="29.2" y2="23.2" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" />
+    <!-- Right D earbud -->
+    <path
+      d="M33.5 7C41.5 7 46.5 12.6 46.5 19.2C46.5 24.4 43.3 28.9 38.3 30.4V39.2C38.3 40.7 37.1 42 35.6 42H34.2C33.2 42 32.4 41.2 32.4 40.2V8.2C32.4 7.5 32.9 7 33.5 7Z"
+      fill="var(--ink)"
+    />
+    <path
+      d="M35.9 13.4C39.1 13.8 40.8 16.2 40.8 19.2C40.8 22.2 39.1 24.6 35.9 25V13.4Z"
+      fill="var(--bg)"
+    />
+  </svg>
+  <span class="brand-wordmark">device<span>decode</span></span>
+</span>
+
+<style>
+  .brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand-wordmark {
+    font-family: var(--font-display);
+    font-size: 1.24rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+  }
+  .brand-wordmark span {
+    color: var(--accent);
+  }
+</style>

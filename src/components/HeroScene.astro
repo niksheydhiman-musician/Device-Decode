@@ -1,0 +1,215 @@
+<div id="hero-scene" class="hero-scene" aria-hidden="true">
+  <div class="scene-layer scene-waves" data-depth="0.4">
+    <svg viewBox="0 0 460 400" width="460" height="400" fill="none">
+      <circle cx="230" cy="185" r="96" stroke="var(--accent)" stroke-opacity="0.22" stroke-width="1.5" class="wave wave-1" />
+      <circle cx="230" cy="185" r="138" stroke="var(--accent)" stroke-opacity="0.16" stroke-width="1.5" class="wave wave-2" />
+      <circle cx="230" cy="185" r="180" stroke="var(--accent)" stroke-opacity="0.1" stroke-width="1.5" stroke-dasharray="6 8" class="wave wave-3" />
+    </svg>
+  </div>
+
+  <!-- Floating charging case -->
+  <div class="scene-layer scene-case" data-depth="0.9">
+    <svg viewBox="0 0 240 185" width="215" height="165" fill="none">
+      <!-- Case shadow -->
+      <ellipse cx="120" cy="168" rx="88" ry="11" fill="var(--ink)" opacity="0.1" />
+      <!-- Open lid -->
+      <path d="M40 72C40 42 64 20 94 20H146C176 20 200 42 200 72V82H40V72Z" fill="var(--bg-soft)" stroke="var(--border-strong)" stroke-width="2" />
+      <rect x="64" y="42" width="112" height="32" rx="14" fill="var(--bg-elev)" stroke="var(--border)" stroke-width="1.5" />
+      <!-- Case body -->
+      <rect x="36" y="76" width="168" height="84" rx="34" fill="var(--bg-elev)" stroke="var(--border-strong)" stroke-width="2" />
+      <!-- Inner rim -->
+      <rect x="46" y="76" width="148" height="10" rx="5" fill="var(--bg-soft)" />
+      <!-- Hinge bar -->
+      <rect x="92" y="79" width="56" height="5" rx="2.5" fill="var(--border-strong)" />
+      <!-- LED status dot -->
+      <circle cx="120" cy="118" r="4.5" fill="var(--accent)" />
+      <circle cx="120" cy="118" r="9" stroke="var(--accent)" stroke-opacity="0.3" stroke-width="1.5" />
+    </svg>
+  </div>
+
+  <!-- Floating left earbud -->
+  <div class="scene-layer scene-bud scene-bud-left" data-depth="1.8">
+    <svg viewBox="0 0 110 155" width="96" height="135" fill="none">
+      <path d="M74 22C42 22 20 42 20 68C20 90 35 107 57 110V134C57 141 62.5 147 70 147H73C79 147 84 142 84 136V32C84 26.5 79.5 22 74 22Z" fill="var(--ink)" />
+      <path d="M64 44C47 46 39 56 39 68C39 80 47 90 64 92V44Z" fill="var(--accent)" opacity="0.92" />
+      <rect x="66" y="106" width="10" height="28" rx="5" fill="var(--bg)" opacity="0.2" />
+      <circle cx="70" cy="136" r="3" fill="var(--accent)" />
+    </svg>
+  </div>
+
+  <!-- Floating right earbud -->
+  <div class="scene-layer scene-bud scene-bud-right" data-depth="1.8">
+    <svg viewBox="0 0 110 155" width="96" height="135" fill="none">
+      <path d="M36 22C68 22 90 42 90 68C90 90 75 107 53 110V134C53 141 47.5 147 40 147H37C31 147 26 142 26 136V32C26 26.5 30.5 22 36 22Z" fill="var(--ink)" />
+      <path d="M46 44C63 46 71 56 71 68C71 80 63 90 46 92V44Z" fill="var(--accent)" opacity="0.92" />
+      <rect x="34" y="106" width="10" height="28" rx="5" fill="var(--bg)" opacity="0.2" />
+      <circle cx="40" cy="136" r="3" fill="var(--accent)" />
+    </svg>
+  </div>
+
+  <!-- Minimal spec chips -->
+  <div class="scene-layer spec-chip chip-1" data-depth="2.4">
+    <span class="chip-dot"></span> 54h battery*
+  </div>
+  <div class="scene-layer spec-chip chip-2" data-depth="2.1">
+    <span class="chip-dot"></span> 55 dB ANC*
+  </div>
+  <div class="scene-layer spec-chip chip-3" data-depth="2.6">
+    IP57 seal
+  </div>
+  <div class="scene-layer spec-chip chip-4" data-depth="1.9">
+    LDAC / LHDC
+  </div>
+</div>
+
+<style>
+  .hero-scene {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    aspect-ratio: 460 / 390;
+    margin: 0 auto;
+    user-select: none;
+  }
+
+  .scene-layer {
+    position: absolute;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .scene-waves {
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .scene-waves svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .scene-case {
+    left: 50%;
+    bottom: 18px;
+    margin-left: -107px;
+  }
+
+  .scene-bud-left {
+    left: 21%;
+    top: 16%;
+    animation: floatBudLeft 5.2s ease-in-out infinite;
+  }
+
+  .scene-bud-right {
+    right: 21%;
+    top: 12%;
+    animation: floatBudRight 5.6s ease-in-out infinite;
+  }
+
+  .wave-1 {
+    transform-origin: center;
+    animation: pulseWave 4.4s ease-in-out infinite;
+  }
+  .wave-2 {
+    transform-origin: center;
+    animation: pulseWave 4.4s ease-in-out 0.6s infinite;
+  }
+
+  .spec-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-md);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .chip-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--accent);
+  }
+
+  .chip-1 { top: 2%; left: 0%; }
+  .chip-2 { top: 44%; right: -1%; }
+  .chip-3 { bottom: 32%; left: -1%; }
+  .chip-4 { bottom: 12%; right: 0%; }
+
+  @keyframes floatBudLeft {
+    0%, 100% { margin-top: 0px; }
+    50% { margin-top: -12px; }
+  }
+
+  @keyframes floatBudRight {
+    0%, 100% { margin-top: 0px; }
+    50% { margin-top: -15px; }
+  }
+
+  @keyframes pulseWave {
+    0%, 100% { opacity: 0.8; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(1.045); }
+  }
+
+  @media (max-width: 480px) {
+    .scene-bud-left svg, .scene-bud-right svg { width: 74px; height: auto; }
+    .scene-case { margin-left: -86px; }
+    .scene-case svg { width: 172px; height: auto; }
+    .spec-chip { font-size: 0.72rem; padding: 5px 10px; }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var scene = document.getElementById('hero-scene');
+    if (!scene) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var layers = scene.querySelectorAll('.scene-layer');
+    var raf = null;
+    var tx = 0;
+    var ty = 0;
+
+    function apply() {
+      raf = null;
+      layers.forEach(function (el) {
+        var depth = parseFloat(el.getAttribute('data-depth') || '1');
+        var x = (tx * depth * 10).toFixed(2);
+        var y = (ty * depth * 8).toFixed(2);
+        el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+      });
+    }
+
+    function update(clientX, clientY) {
+      var rect = scene.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      tx = Math.max(-1, Math.min(1, ((clientX - rect.left) / rect.width - 0.5) * 2));
+      ty = Math.max(-1, Math.min(1, ((clientY - rect.top) / rect.height - 0.5) * 2));
+      if (!raf) raf = requestAnimationFrame(apply);
+    }
+
+    window.addEventListener('pointermove', function (e) {
+      update(e.clientX, e.clientY);
+    }, { passive: true });
+
+    scene.addEventListener('touchmove', function (e) {
+      if (e.touches && e.touches[0]) {
+        update(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+
+    scene.addEventListener('pointerleave', function () {
+      tx = 0;
+      ty = 0;
+      if (!raf) raf = requestAnimationFrame(apply);
+    });
+  })();
+</script>

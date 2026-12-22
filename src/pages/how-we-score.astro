@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SCORE_LABELS, SCORE_WEIGHTS_OVERALL } from '../lib/scoring';
+import type { ScoreKey } from '../lib/types';
+
+const rows: Array<{ key: ScoreKey; inputs: string }> = [
+  {
+    key: 'soundFeatures',
+    inputs: 'Bluetooth codec tier (42%), driver size and dual/planar/piezo setup (28%), custom EQ support (16%), spatial audio (14%).',
+  },
+  {
+    key: 'noiseCancellation',
+    inputs: 'If no ANC: fixed 2.0/10. If ANC supported: base ANC (30%), brand-claimed dB scaled from 25 dB to 55 dB (32%), adaptive ANC (20%), transparency mode (18%).',
+  },
+  {
+    key: 'callFeatures',
+    inputs: 'Mic count from 2 to 8+ (45%), disclosed call noise reduction / AI / wind tech (40%), bone-conduction or VPU hardware (15%).',
+  },
+  {
+    key: 'battery',
+    inputs: 'Buds ANC off vs 14h (25%), total ANC off vs 60h (25%), buds ANC on vs 10h (20%), total ANC on vs 36h (18%), fast-charge hours from 5 to 10 min (12%).',
+  },
+  {
+    key: 'comfortAndBuild',
+    inputs: 'IP water and dust rating (45%), per-bud weight from 4.3 g to 7 g (35%), wireless charging case bonus (10%), warranty extras such as replaceable batteries (10%).',
+  },
+  {
+    key: 'smartFeatures',
+    inputs: 'Bluetooth version (25%), multipoint pairing (25%), companion app (20%), wear detection (15%), wireless charging (15%).',
+  },
+  {
+    key: 'gaming',
+    inputs: 'Brand-claimed latency ms from 45 ms to 60 ms+ (55%), dedicated gaming mode (30%), Bluetooth version (15%).',
+  },
+  {
+    key: 'valueForMoney',
+    inputs: 'Compares the weighted capability average against a logarithmic INR baseline curve: 5.3 + log10(priceINR / 1000) * 2.15. Higher capability than typical at the same INR price pushes Value above 6.8/10.',
+  },
+];
+---
+
+<BaseLayout
+  title="How We Score Earbuds (Exact Formula) | devicedecode"
+  description="Read the exact, transparent 8-factor formula behind every devicedecode earbud score. Missing data is treated as unknown, never zero."
+  canonicalPath="/how-we-score"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'How we score', url: '/how-we-score' },
+  ]}
+>
+  <section class="section-tight">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <span aria-current="page">How we score</span>
+      </nav>
+
+      <div class="prose">
+        <h1 style="font-size:clamp(1.9rem,3.5vw,2.75rem);">How we score</h1>
+        <p style="font-size:1.08rem;">
+          Every score on devicedecode comes from published specifications, never guessed opinions and never fake user reviews. Here is the exact math we run in <code>src/lib/scoring.ts</code>.
+        </p>
+
+        <div class="callout">
+          <strong>Our missing-data rule:</strong> If a brand does not disclose a spec (for example, ANC dB or per-bud weight), that sub-metric is <strong>skipped from both the numerator and denominator</strong>. Missing data is treated as <em>unknown</em>, never zero. Each product page also shows its data completeness percentage.
+        </div>
+
+        <h2>Overall score weights</h2>
+        <p>
+          Each earbud is scored out of 10 on eight factors. The overall score is the weighted average of all non-null factors:
+        </p>
+
+        <div class="table-scroll" style="margin:18px 0 28px;">
+          <table class="spec-table" style="min-width:520px;">
+            <thead>
+              <tr>
+                <th>Factor</th>
+                <th>Overall weight</th>
+                <th>Exact inputs and sub-weights</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr>
+                  <th class="spec-row-label" style="width:170px;">{SCORE_LABELS[r.key]}</th>
+                  <td><strong>{Math.round(SCORE_WEIGHTS_OVERALL[r.key] * 100)}%</strong></td>
+                  <td>{r.inputs}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h2>How the Verdict panel picks your winner</h2>
+        <p>
+          When you compare 2 to 4 earbuds and drag or move your six priorities (Calls, Music, Gym &amp; sweat, Gaming, Travel &amp; ANC, Battery life), the Verdict panel applies fixed rank weights:
+        </p>
+        <ul>
+          <li>Rank 1: <strong>30%</strong></li>
+          <li>Rank 2: <strong>23%</strong></li>
+          <li>Rank 3: <strong>17%</strong></li>
+          <li>Rank 4: <strong>13%</strong></li>
+          <li>Rank 5: <strong>10%</strong></li>
+          <li>Rank 6: <strong>7%</strong></li>
+        </ul>
+        <p>
+          Each priority maps to specific factor scores (for example, Calls uses 65% call features, 20% noise cancellation, and 15% battery). Again, unknown scores are skipped rather than treated as zero.
+        </p>
+        <p>
+          If the top two earbuds land within <strong>0.4 points</strong> of each other, the Verdict panel explicitly labels the result a <strong>Close call</strong> so you know to weigh fit, comfort, and undisclosed specs before buying.
+        </p>
+
+        <h2>What our scores cannot measure</h2>
+        <p>
+          We do not run an acoustic lab or physically test every earbud in India. A spec score cannot capture ear-canal fit, subtle soundstage warmth, long-term hinge durability, or service-center speed in your city. Always treat battery, ANC dB, and latency numbers as <strong>brand claims</strong>.
+        </p>
+
+        <p style="margin-top:28px;">
+          <a href="/compare" class="btn btn-primary">Try the Compare &amp; Verdict tool</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

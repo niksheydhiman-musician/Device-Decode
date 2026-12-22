@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../config/site';
+---
+
+<BaseLayout
+  title="Contact devicedecode"
+  description="Report a spec correction, updated INR price, or suggest a new earbud model sold in India for devicedecode."
+  canonicalPath="/contact"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Contact', url: '/contact' },
+  ]}
+>
+  <section class="section-tight">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <span aria-current="page">Contact</span>
+      </nav>
+
+      <div class="prose">
+        <h1 style="font-size:clamp(1.9rem,3.5vw,2.75rem);">Contact</h1>
+        <p style="font-size:1.06rem;">
+          Spotted an outdated INR price, a spec correction, or a newly launched pair sold in India that belongs in our table? Email us directly and we will check the official brand page.
+        </p>
+
+        <div class="card" style="margin:24px 0;">
+          <h2 style="margin-top:0;font-size:1.2rem;">Email</h2>
+          <p style="margin-bottom:10px;">
+            <a href={`mailto:${SITE_CONFIG.contactEmail}`} style="font-weight:700;font-size:1.08rem;">{SITE_CONFIG.contactEmail}</a>
+          </p>
+          <p style="margin:0;font-size:0.9rem;color:var(--ink-subtle);">
+            When reporting a spec change, please include the official brand page URL so we can verify it fast.
+          </p>
+        </div>
+
+        <h2>What you can reach out about</h2>
+        <ul>
+          <li>Price updates or discontinued Indian models.</li>
+          <li>Official spec corrections with a brand link.</li>
+          <li>Requests for earbuds, phones, or watches to add next.</li>
+          <li>Privacy, copyright, or general feedback.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

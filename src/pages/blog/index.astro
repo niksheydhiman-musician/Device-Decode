@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { blogPosts } from '../../lib/data';
+import { formatDateReadable } from '../../lib/format';
+---
+
+<BaseLayout
+  title="Blog: Gadget Notes & Tips for India | devicedecode"
+  description="Practical notes on India's earbud market, MRP vs street pricing, iPhone vs Android compatibility, and how devicedecode verifies specs."
+  canonicalPath="/blog"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Blog', url: '/blog' },
+  ]}
+>
+  <section class="section-tight">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <span aria-current="page">Blog</span>
+      </nav>
+
+      <h1 style="font-size:clamp(1.9rem,3.5vw,2.75rem);">Blog</h1>
+      <p style="max-width:62ch;margin-bottom:28px;">
+        Short reads on Indian gadget trends, pricing quirks, everyday care tips, and how we keep comparisons honest.
+      </p>
+
+      <div class="grid-2">
+        {blogPosts.map((post) => (
+          <a href={`/blog/${post.slug}`} class="card card-hover" style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:0.8rem;color:var(--ink-subtle);">
+              <span class="tag tag-accent">{post.category}</span>
+              <span>{formatDateReadable(post.publishedDate)}</span>
+              <span>{post.readingTime}</span>
+            </div>
+            <h2 style="font-size:1.25rem;margin:0;">{post.title}</h2>
+            <p style="margin:0;font-size:0.93rem;">{post.excerpt}</p>
+            <span style="font-size:0.88rem;font-weight:700;color:var(--accent);margin-top:auto;">Read post →</span>
+          </a>
+        ))}
+      </div>
+
+      <AdSlot slotKey="inContentMid" format="banner" />
+    </div>
+  </section>
+</BaseLayout>

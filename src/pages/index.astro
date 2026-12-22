@@ -1,0 +1,201 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroScene from '../components/HeroScene.astro';
+import CompareWidget from '../components/CompareWidget.astro';
+import AdSlot from '../components/AdSlot.astro';
+import {
+  POPULAR_COMPARISONS,
+  SHOP_BY_NEED,
+  blogPosts,
+  categories,
+  earbuds,
+  guides,
+} from '../lib/data';
+import { formatDateReadable } from '../lib/format';
+---
+
+<BaseLayout
+  title="devicedecode | Compare Earbuds in India with a Clear Verdict"
+  description="Compare 26 earbuds sold in India across every INR budget. Plain-language specs, honest brand-claim labels, and an instant verdict based on your priorities."
+  canonicalPath="/"
+>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <h1>Pick the right earbuds without the guesswork.</h1>
+        <p class="hero-sub">
+          Compare {earbuds.length} earbuds sold in India side by side, see what brands actually disclose, and get an instant verdict matched to your budget and daily habits.
+        </p>
+        <div class="hero-actions">
+          <a href="#home-compare" class="btn btn-primary btn-lg">Start comparing</a>
+        </div>
+        <a href="#home-compare" class="hero-cue" aria-label="Scroll down to the comparison tool">
+          <span>Jump straight to the comparison tool</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12l7 7 7-7" />
+          </svg>
+        </a>
+        <p style="font-size:0.78rem;color:var(--ink-subtle);margin-top:14px;">
+          *Battery, ANC dB, and latency numbers shown on this site are brand claims.
+        </p>
+      </div>
+
+      <div>
+        <HeroScene />
+      </div>
+    </div>
+  </section>
+
+  <!-- Immediate comparison tool right below hero -->
+  <section class="section-tight" style="border-top:1px solid var(--border);background:color-mix(in srgb, var(--bg-soft) 45%, var(--bg));">
+    <div class="container">
+      <CompareWidget
+        sectionId="home-compare"
+        initialIds={['motorola-moto-buds-2', 'redmi-buds-6', 'cmf-buds-2-plus']}
+        compactHeading
+      />
+    </div>
+  </section>
+
+  <!-- Reserved ad space well away from compare buttons and verdict -->
+  <div class="container">
+    <AdSlot slotKey="inContentTop" format="banner" />
+  </div>
+
+  <!-- Popular comparisons -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">Quick jumps</span>
+          <h2>Popular comparisons</h2>
+          <p>Start with the matchups Indian buyers ask about most.</p>
+        </div>
+        <a href="/compare" class="btn btn-secondary btn-sm">Open full compare tool</a>
+      </div>
+
+      <div class="grid-2">
+        {POPULAR_COMPARISONS.map((cmp) => (
+          <a
+            href={`/compare?ids=${encodeURIComponent(cmp.ids.join(','))}`}
+            class="card card-hover"
+            style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;"
+          >
+            <div>
+              <span class="tag tag-accent" style="margin-bottom:10px;">{cmp.subtitle}</span>
+              <h3 style="margin:0;font-size:1.14rem;">{cmp.title}</h3>
+            </div>
+            <span style="font-size:0.88rem;font-weight:700;color:var(--accent);">Compare these {cmp.ids.length} →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop by need -->
+  <section class="section-tight" style="background:var(--bg-soft);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">Match your routine</span>
+          <h2>Shop by need</h2>
+          <p>Each shortcut loads a tailored comparison and pre-ranks your priorities for the verdict panel.</p>
+        </div>
+        <a href="/earbuds" class="btn btn-secondary btn-sm">Browse all {earbuds.length} earbuds</a>
+      </div>
+
+      <div class="grid-3">
+        {SHOP_BY_NEED.map((need) => (
+          <a href={need.href} class="card card-hover" style="display:flex;flex-direction:column;gap:8px;">
+            <h3 style="margin:0;color:var(--ink);">{need.label}</h3>
+            <p style="margin:0;font-size:0.92rem;">{need.desc}</p>
+            <span style="font-size:0.86rem;font-weight:700;color:var(--accent);margin-top:auto;">See matchup →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest buying guides -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">Plain-language help</span>
+          <h2>Latest buying guides</h2>
+          <p>Short, practical reads that explain specs without turning them into sales talk.</p>
+        </div>
+        <a href="/guides" class="btn btn-secondary btn-sm">All {guides.length} guides</a>
+      </div>
+
+      <div class="grid-3">
+        {guides.slice(0, 3).map((g) => (
+          <a href={`/guides/${g.slug}`} class="card card-hover" style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;gap:8px;align-items:center;font-size:0.78rem;color:var(--ink-subtle);">
+              <span class="tag">{g.category}</span>
+              <span>{g.readingTime}</span>
+            </div>
+            <h3 style="margin:0;font-size:1.08rem;">{g.title}</h3>
+            <p style="margin:0;font-size:0.9rem;">{g.excerpt}</p>
+            <span style="font-size:0.85rem;font-weight:700;color:var(--accent);margin-top:auto;">Read guide →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest blog posts -->
+  <section class="section-tight" style="border-top:1px solid var(--border);">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">From the blog</span>
+          <h2>Market notes and practical tips</h2>
+          <p>Quick observations from checking real Indian brand pages and specs.</p>
+        </div>
+        <a href="/blog" class="btn btn-secondary btn-sm">Visit blog</a>
+      </div>
+
+      <div class="grid-3">
+        {blogPosts.slice(0, 3).map((post) => (
+          <a href={`/blog/${post.slug}`} class="card card-hover" style="display:flex;flex-direction:column;gap:8px;">
+            <span style="font-size:0.78rem;color:var(--ink-subtle);">{post.category} · {formatDateReadable(post.publishedDate)}</span>
+            <h3 style="margin:0;font-size:1.05rem;">{post.title}</h3>
+            <p style="margin:0;font-size:0.9rem;">{post.excerpt}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Modular categories roadmap -->
+  <section class="section-tight">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">What is next</span>
+          <h2>More device categories on the way</h2>
+          <p>Earbuds are first. Phones and watches use the same modular data structure.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        {categories.map((cat) => (
+          <div class="card" style={cat.status === 'active' ? 'border-color:var(--accent);' : 'opacity:0.85;'}>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <h3 style="margin:0;">{cat.name}</h3>
+              <span class={cat.status === 'active' ? 'tag tag-accent' : 'tag'}>
+                {cat.status === 'active' ? 'Live' : 'Coming soon'}
+              </span>
+            </div>
+            <p style="margin:0 0 12px;font-size:0.9rem;">{cat.description}</p>
+            {cat.href && (
+              <a href={cat.href} style="font-size:0.88rem;font-weight:700;color:var(--accent);">Explore {cat.name.toLowerCase()} →</a>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

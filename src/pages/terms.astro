@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../config/site';
+---
+
+<BaseLayout
+  title="Terms of Use | devicedecode"
+  description="Simple terms for using devicedecode comparisons, guides, scores, and external source links."
+  canonicalPath="/terms"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Terms of Use', url: '/terms' },
+  ]}
+>
+  <section class="section-tight">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <span aria-current="page">Terms of Use</span>
+      </nav>
+
+      <div class="prose">
+        <h1 style="font-size:clamp(1.9rem,3.5vw,2.75rem);">Terms of Use</h1>
+        <p style="font-size:0.9rem;color:var(--ink-subtle);">Last updated: {SITE_CONFIG.lastDataChecked}</p>
+
+        <p>
+          By browsing or using devicedecode, you agree to these simple terms.
+        </p>
+
+        <h2>Information only</h2>
+        <p>
+          devicedecode provides gadget comparisons, educational guides, and formula-based spec scores for general information. Prices, stock, bank offers, and warranty policies in India change often, so always confirm final details on the official brand page or store checkout before paying.
+        </p>
+
+        <h2>Content and trademarks</h2>
+        <p>
+          Original text, scoring logic, layout, SVG illustrations, and the devicedecode logo belong to devicedecode. Product names, logos, and brand names mentioned in our tables belong to their respective owners and are used purely to identify products for comparison.
+        </p>
+
+        <h2>No harmful use</h2>
+        <p>
+          Please do not attempt to disrupt the site, inject malicious traffic, or republish our entire guides and blog articles as your own. Sharing links to comparisons is always welcome.
+        </p>
+
+        <h2>Changes</h2>
+        <p>
+          We may update these terms as we add new device categories or features. Questions can be sent to <a href={`mailto:${SITE_CONFIG.contactEmail}`}>{SITE_CONFIG.contactEmail}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

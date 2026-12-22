@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../config/site';
+---
+
+<BaseLayout
+  title="Disclaimer | devicedecode"
+  description="Important disclaimer covering brand-claimed specs, INR price fluctuations, and non-tested spec-based scoring on devicedecode."
+  canonicalPath="/disclaimer"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Disclaimer', url: '/disclaimer' },
+  ]}
+>
+  <section class="section-tight">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <span aria-current="page">Disclaimer</span>
+      </nav>
+
+      <div class="prose">
+        <h1 style="font-size:clamp(1.9rem,3.5vw,2.75rem);">Disclaimer</h1>
+        <p style="font-size:0.9rem;color:var(--ink-subtle);">Last updated: {SITE_CONFIG.lastDataChecked}</p>
+
+        <h2>Specs and brand claims</h2>
+        <p>
+          We pull specifications from official Indian brand pages and clearly cited retail listings. Numbers such as battery playback hours, fast-charging times, Active Noise Cancellation (ANC) dB figures, and gaming latency (ms) are <strong>brand claims</strong> measured in manufacturer labs. Real-world results vary with volume, codec, phone chip, wind, and ear tip fit.
+        </p>
+
+        <h2>No hands-on lab claims</h2>
+        <p>
+          devicedecode does not claim to have physically tested the earbuds listed here. We do not invent user reviews, customer ratings, or star scores. All numerical scores are calculated strictly from disclosed specifications using the public formula on our <a href="/how-we-score">How we score</a> page.
+        </p>
+
+        <h2>Pricing in India</h2>
+        <p>
+          INR prices shown on devicedecode are snapshots taken on the date checked shown on each product page. Online sale prices, bank discounts, and MRP revisions change daily. Always double-check live pricing on the seller's page before purchasing.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

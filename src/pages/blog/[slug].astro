@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { SITE_CONFIG } from '../../config/site';
+import { blogPosts } from '../../lib/data';
+import { formatDateReadable } from '../../lib/format';
+
+export function getStaticPaths() {
+  return blogPosts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const canonicalPath = `/blog/${post.slug}`;
+const morePosts = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
+---
+
+<BaseLayout
+  title={post.metaTitle}
+  description={post.description}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Blog', url: '/blog' },
+    { name: post.title, url: canonicalPath },
+  ]}
+  articleSchema={{
+    headline: post.title,
+    description: post.description,
+    datePublished: post.publishedDate,
+    dateModified: post.updatedDate,
+    url: `${SITE_CONFIG.url}${canonicalPath}`,
+  }}
+>
+  <article class="section-tight">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <a href="/blog">Blog</a>
+        <span>/</span>
+        <span aria-current="page">{post.category}</span>
+      </nav>
+
+      <div class="prose">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:0.82rem;color:var(--ink-subtle);margin-bottom:12px;">
+          <span class="tag tag-accent">{post.category}</span>
+          <span>Published {formatDateReadable(post.publishedDate)}</span>
+          <span>{post.readingTime}</span>
+        </div>
+
+        <h1 style="font-size:clamp(1.9rem,3.6vw,2.75rem);">{post.title}</h1>
+        <p style="font-size:1.08rem;">{post.excerpt}</p>
+
+        <div class="callout">
+          <strong style="display:block;margin-bottom:6px;">Short version</strong>
+          <ul style="margin:0;padding-left:1.2rem;color:var(--ink);">
+            {post.keyTakeaways.map((t) => <li>{t}</li>)}
+          </ul>
+        </div>
+
+        {post.sections.map((sec) => (
+          <>
+            <h2>{sec.heading}</h2>
+            {sec.paragraphs.map((p) => <p>{p}</p>)}
+            {sec.bullets && (
+              <ul>
+                {sec.bullets.map((b) => <li>{b}</li>)}
+              </ul>
+            )}
+          </>
+        ))}
+
+        {post.compareIds && post.compareIds.length >= 2 && (
+          <div class="card" style="margin-top:28px;background:var(--bg-tint);">
+            <h3 style="margin-top:0;">Compare the models discussed</h3>
+            <a href={`/compare?ids=${encodeURIComponent(post.compareIds.join(','))}`} class="btn btn-primary btn-sm">
+              Open comparison →
+            </a>
+          </div>
+        )}
+      </div>
+
+      <AdSlot slotKey="inContentMid" format="banner" />
+
+      <section style="margin-top:40px;">
+        <h2>More from the blog</h2>
+        <div class="grid-3" style="margin-top:16px;">
+          {morePosts.map((mp) => (
+            <a href={`/blog/${mp.slug}`} class="card card-hover">
+              <span style="font-size:0.78rem;color:var(--ink-subtle);">{mp.category}</span>
+              <h3 style="margin:4px 0 6px;font-size:1.04rem;">{mp.title}</h3>
+              <p style="margin:0;font-size:0.88rem;">{mp.excerpt}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

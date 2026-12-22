@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../config/site';
+---
+
+<BaseLayout
+  title="Editorial Policy | devicedecode"
+  description="How devicedecode researches specs, verifies Indian prices, handles missing data, and updates corrections."
+  canonicalPath="/editorial-policy"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Editorial Policy', url: '/editorial-policy' },
+  ]}
+>
+  <section class="section-tight">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <span aria-current="page">Editorial Policy</span>
+      </nav>
+
+      <div class="prose">
+        <h1 style="font-size:clamp(1.9rem,3.5vw,2.75rem);">Editorial Policy</h1>
+        <p style="font-size:0.9rem;color:var(--ink-subtle);">Last updated: {SITE_CONFIG.lastDataChecked}</p>
+
+        <h2>1. Source priority</h2>
+        <p>
+          We prefer official Indian brand specification pages first (such as apple.com/in, samsung.com/in, oneplus.in, sony.co.in, in.nothing.tech, oppo.com/in, in.jbl.com, store.google.com/in, boat-lifestyle.com, and gonoise.com). When an official page hides or truncates a detail, we cross-check reputable Indian tech publications or authorized retailers and link both sources on the product page.
+        </p>
+
+        <h2>2. Never guess a spec</h2>
+        <p>
+          If a manufacturer does not publicly disclose a value (like ANC dB, per-bud weight, Bluetooth version, or charging time), we write <strong>Not disclosed</strong>. Our scoring engine treats missing values as unknown rather than penalizing them as zero.
+        </p>
+
+        <h2>3. Label brand claims clearly</h2>
+        <p>
+          Battery playback, fast-charging speeds, ANC dB cancellation figures, and gaming latency milliseconds come from manufacturer lab tests. We tag them clearly as brand claims across product pages and comparisons.
+        </p>
+
+        <h2>4. Zero fake reviews or ratings</h2>
+        <p>
+          We never invent user ratings, star badges, or "we tested this for two weeks" copy. We do not add Review or AggregateRating structured data markup for specs we did not physically test.
+        </p>
+
+        <h2>5. Corrections</h2>
+        <p>
+          Every product page displays its verification date. If you catch an error or price update, email <a href={`mailto:${SITE_CONFIG.contactEmail}`}>{SITE_CONFIG.contactEmail}</a> with the official link and we will fix it promptly.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

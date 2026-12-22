@@ -1,0 +1,217 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EarbudIllustration from '../../components/EarbudIllustration.astro';
+import ScoreBars from '../../components/ScoreBars.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { earbuds, getEarbudById } from '../../lib/data';
+import { PRICE_BAND_LABELS, formatBool, formatDateReadable, formatScore } from '../../lib/format';
+
+export function getStaticPaths() {
+  return earbuds.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props;
+const s = product.specs;
+const alternatives = product.alternatives.map((id) => getEarbudById(id)).filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+const specRows: Array<{ label: string; value: string; claim?: boolean }> = [
+  { label: 'Brand', value: product.brand },
+  { label: 'Model', value: product.model },
+  { label: 'Launch date', value: product.launchDate },
+  { label: 'Current price (INR)', value: product.priceDisplay + (product.mrpInr ? ` (MRP ₹${product.mrpInr.toLocaleString('en-IN')})` : '') },
+  { label: 'Form factor', value: s.formFactor },
+  { label: 'Driver', value: `${s.driverSizeMm ? `${s.driverSizeMm} mm, ` : ''}${s.driverType}` },
+  { label: 'Bluetooth version', value: s.bluetoothVersion ? `Bluetooth ${s.bluetoothVersion}` : 'Not disclosed' },
+  { label: 'Codecs', value: s.codecs ? s.codecs.join(', ') : 'Not disclosed' },
+  {
+    label: 'ANC',
+    value: s.anc.supported
+      ? `${s.anc.type}${s.anc.claimedDb ? ` (up to ${s.anc.claimedDb} dB)` : ''}`
+      : 'No active noise cancellation',
+    claim: s.anc.supported && Boolean(s.anc.claimedDb),
+  },
+  { label: 'Transparency mode', value: s.transparencyNote },
+  { label: 'Mic count', value: s.mics.count !== null ? `${s.mics.count} mics` : 'Not disclosed' },
+  { label: 'Call noise reduction', value: s.mics.callNoiseReduction },
+  {
+    label: 'Battery: buds (ANC off)',
+    value: s.battery.budsAncOffHours !== null ? `Up to ${s.battery.budsAncOffHours} hours` : 'Not disclosed',
+    claim: s.battery.budsAncOffHours !== null,
+  },
+  {
+    label: 'Battery: total (ANC off)',
+    value: s.battery.totalAncOffHours !== null ? `Up to ${s.battery.totalAncOffHours} hours` : 'Not disclosed',
+    claim: s.battery.totalAncOffHours !== null,
+  },
+  {
+    label: 'Battery: buds (ANC on)',
+    value: s.battery.budsAncOnHours !== null ? `Up to ${s.battery.budsAncOnHours} hours` : s.anc.supported ? 'Not disclosed' : 'N/A (no ANC)',
+    claim: s.battery.budsAncOnHours !== null,
+  },
+  {
+    label: 'Battery: total (ANC on)',
+    value: s.battery.totalAncOnHours !== null ? `Up to ${s.battery.totalAncOnHours} hours` : s.anc.supported ? 'Not disclosed' : 'N/A (no ANC)',
+    claim: s.battery.totalAncOnHours !== null,
+  },
+  { label: 'Charging time', value: s.charging.chargingTimeText, claim: s.charging.fullChargeMinutes !== null },
+  { label: 'Fast charging', value: s.charging.fastChargeText, claim: s.charging.fastChargeMinutesForHours !== null },
+  { label: 'Wireless charging', value: s.charging.wirelessCharging ? 'Yes' : 'No' },
+  { label: 'Latency & gaming mode', value: s.gaming.note, claim: s.gaming.latencyMs !== null },
+  { label: 'Multipoint', value: s.multipointNote },
+  { label: 'App & EQ', value: s.appAndEq },
+  { label: 'Spatial audio', value: s.spatialAudioNote },
+  { label: 'Wear detection', value: formatBool(s.wearDetection) },
+  { label: 'Controls', value: s.controls },
+  { label: 'Water & dust rating', value: s.ipRating || 'Not disclosed' },
+  { label: 'Weight', value: s.weightDisplay },
+  { label: 'Colours', value: s.colours ? s.colours.join(', ') : 'Not disclosed' },
+  { label: 'Warranty', value: s.warranty },
+];
+---
+
+<BaseLayout
+  title={`${product.fullName} Specs, Price in India & Alternatives | devicedecode`}
+  description={`${product.fullName} (${product.priceDisplay}): verified India specs, brand-claimed battery and ANC, pros, limits, who should buy it, and close alternatives.`}
+  canonicalPath={`/earbuds/${product.slug}`}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Earbuds', url: '/earbuds' },
+    { name: product.fullName, url: `/earbuds/${product.slug}` },
+  ]}
+>
+  <section class="section-tight">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <a href="/earbuds">Earbuds</a>
+        <span>/</span>
+        <span aria-current="page">{product.fullName}</span>
+      </nav>
+
+      <!-- Top hero summary -->
+      <div class="grid-2" style="align-items:center;gap:28px;margin-bottom:32px;">
+        <div class="card" style="background:var(--bg-soft);display:flex;align-items:center;justify-content:center;min-height:240px;">
+          <EarbudIllustration
+            formStyle={s.formStyle}
+            accentHex={product.accentHex}
+            caseHex={product.caseHex}
+            size={240}
+            label={`Original illustration of ${product.fullName}`}
+          />
+        </div>
+
+        <div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <span class="tag tag-accent">{PRICE_BAND_LABELS[product.priceBand]}</span>
+            <span class="tag">Checked {formatDateReadable(product.dateChecked)}</span>
+          </div>
+          <h1 style="font-size:clamp(1.9rem,3.6vw,2.75rem);margin-bottom:8px;">{product.fullName}</h1>
+          <p style="font-size:1.05rem;margin-bottom:14px;">{product.shortTagline}</p>
+          <div style="font-size:1.55rem;font-weight:800;color:var(--ink);margin-bottom:18px;">
+            {product.priceDisplay}
+            <span style="font-size:0.86rem;font-weight:600;color:var(--ink-subtle);margin-left:8px;">
+              Overall spec score: {formatScore(product.scores.overall)}/10
+            </span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a
+              href={`/compare?ids=${encodeURIComponent([product.id, ...product.alternatives.slice(0, 2)].join(','))}`}
+              class="btn btn-primary"
+            >
+              Compare with alternatives
+            </a>
+            <button type="button" class="btn btn-secondary" data-add-compare={product.id} aria-pressed="false">
+              Add to compare
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scores + Who should buy -->
+      <div class="grid-2" style="margin-bottom:28px;">
+        <div class="card">
+          <h2 style="font-size:1.25rem;margin-bottom:6px;">Spec scores (out of 10)</h2>
+          <p style="font-size:0.86rem;margin-bottom:16px;">
+            Based on {product.scores.dataCompletenessPct}% disclosed metrics. Missing specs stay unknown, not zero. <a href="/how-we-score" style="color:var(--accent);text-decoration:underline;">How we score</a>.
+          </p>
+          <ScoreBars scores={product.scores} />
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="card" style="background:var(--bg-tint);border-color:color-mix(in srgb, var(--accent) 28%, var(--border));">
+            <h2 style="font-size:1.18rem;margin-bottom:6px;">Who should buy it</h2>
+            <p style="margin:0;color:var(--ink);font-size:0.95rem;">{product.whoShouldBuy}</p>
+          </div>
+
+          <div class="card">
+            <h2 style="font-size:1.18rem;margin-bottom:10px;">Pros</h2>
+            <ul style="margin:0;padding-left:1.2rem;color:var(--ink-muted);font-size:0.93rem;">
+              {product.pros.map((item) => <li style="margin-bottom:6px;">{item}</li>)}
+            </ul>
+          </div>
+
+          <div class="card">
+            <h2 style="font-size:1.18rem;margin-bottom:10px;">Limits to know</h2>
+            <ul style="margin:0;padding-left:1.2rem;color:var(--ink-muted);font-size:0.93rem;">
+              {product.limits.map((item) => <li style="margin-bottom:6px;">{item}</li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <AdSlot slotKey="inContentMid" format="banner" />
+
+      <!-- Full specifications -->
+      <section style="margin-top:28px;">
+        <h2>Full specifications</h2>
+        <p style="font-size:0.9rem;">
+          Source: <a href={product.sourceUrl} target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">{product.sourceName}</a>
+          {product.secondarySourceUrl && (
+            <> and <a href={product.secondarySourceUrl} target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">cross-checked India listing</a></>
+          )}. Checked on {formatDateReadable(product.dateChecked)}. We did not test this product.
+        </p>
+
+        <div class="table-scroll">
+          <table class="spec-table" style="min-width:480px;">
+            <tbody>
+              {specRows.map((row) => (
+                <tr>
+                  <th class="spec-row-label" style="width:220px;">{row.label}</th>
+                  <td>
+                    {row.value}{' '}
+                    {row.claim && <span class="tag tag-claim">Brand claim</span>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.84rem;color:var(--ink-subtle);margin-top:10px;">
+          Battery note: {s.battery.note}
+        </p>
+      </section>
+
+      <!-- Alternatives -->
+      {alternatives.length > 0 && (
+        <section style="margin-top:40px;">
+          <h2>Close alternatives</h2>
+          <div class="grid-3" style="margin-top:16px;">
+            {alternatives.map((alt) => (
+              <a href={`/earbuds/${alt.slug}`} class="card card-hover" style="display:flex;flex-direction:column;gap:8px;">
+                <span style="font-size:0.78rem;font-weight:700;color:var(--accent);">{alt.brand}</span>
+                <h3 style="margin:0;font-size:1.1rem;">{alt.model}</h3>
+                <strong style="font-size:0.98rem;">{alt.priceDisplay}</strong>
+                <p style="margin:0;font-size:0.86rem;">{alt.shortTagline}</p>
+                <span style="font-size:0.84rem;font-weight:700;color:var(--accent);margin-top:auto;">View specs →</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  </section>
+</BaseLayout>

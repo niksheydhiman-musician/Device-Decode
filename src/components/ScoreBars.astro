@@ -1,0 +1,65 @@
+---
+import type { ProductScoreCard, ScoreKey } from '../lib/types';
+import { formatScore } from '../lib/format';
+
+interface Props {
+  scores: ProductScoreCard;
+}
+
+const { scores } = Astro.props;
+const keys: ScoreKey[] = [
+  'soundFeatures',
+  'noiseCancellation',
+  'callFeatures',
+  'battery',
+  'comfortAndBuild',
+  'smartFeatures',
+  'gaming',
+  'valueForMoney',
+];
+---
+
+<div class="score-bars-list">
+  {keys.map((k) => {
+    const f = scores.factors[k];
+    const pct = f.score !== null ? Math.round((f.score / 10) * 100) : 0;
+    return (
+      <div class="score-bar-row">
+        <span style="font-weight:600;color:var(--ink);">{f.label}</span>
+        <div
+          class="score-bar-track"
+          role="progressbar"
+          aria-label={f.label}
+          aria-valuemin={0}
+          aria-valuemax={10}
+          aria-valuenow={f.score ?? undefined}
+        >
+          <div
+            class="score-bar-fill"
+            style={`width:${pct}%;${f.score === null ? 'background:var(--border-strong);' : ''}`}
+          ></div>
+        </div>
+        <span style="text-align:right;font-weight:700;color:var(--ink);font-size:0.84rem;">
+          {formatScore(f.score)}
+        </span>
+      </div>
+    );
+  })}
+</div>
+
+<style>
+  .score-bars-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .score-bar-row {
+    grid-template-columns: 145px 1fr 56px;
+  }
+  @media (max-width: 480px) {
+    .score-bar-row {
+      grid-template-columns: 120px 1fr 50px;
+      font-size: 0.8rem;
+    }
+  }
+</style>

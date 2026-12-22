@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../config/site';
+---
+
+<BaseLayout
+  title="Privacy Policy | devicedecode"
+  description="How devicedecode handles cookies, browser storage, Google AdSense advertising, and consent for visitors in the EEA, UK, and Switzerland."
+  canonicalPath="/privacy-policy"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Privacy Policy', url: '/privacy-policy' },
+  ]}
+>
+  <section class="section-tight">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <span aria-current="page">Privacy Policy</span>
+      </nav>
+
+      <div class="prose">
+        <h1 style="font-size:clamp(1.9rem,3.5vw,2.75rem);">Privacy Policy</h1>
+        <p style="font-size:0.9rem;color:var(--ink-subtle);">Last updated: {SITE_CONFIG.lastDataChecked}</p>
+
+        <p>
+          devicedecode respects your privacy. You do not need to create an account, enter your name, or share your phone number to compare gadgets here.
+        </p>
+
+        <h2>Information stored in your browser</h2>
+        <p>
+          We use simple browser <code>localStorage</code> so the site remembers two small preferences:
+        </p>
+        <ul>
+          <li><code>dd_theme</code>: whether you picked light or dark mode.</li>
+          <li><code>dd_compare_ids</code>: the earbuds currently sitting in your sticky compare tray.</li>
+        </ul>
+        <p>This data stays on your device and is not sent to our servers.</p>
+
+        <h2>Cookies and display advertising (Google AdSense)</h2>
+        <p>
+          When advertising is enabled on devicedecode, third-party vendors including Google may use cookies or similar technologies to serve ads based on a visitor's prior visits to this site or other websites.
+        </p>
+        <ul>
+          <li>Google's use of advertising cookies enables it and its partners to serve ads to users based on visits to devicedecode and other sites across the web.</li>
+          <li>You can opt out of personalized advertising anytime by visiting <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>.</li>
+          <li>You can also review <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">how Google uses information from sites that use its services</a>.</li>
+        </ul>
+        <p>
+          For more details about cookies and browser controls, please read our <a href="/cookie-policy">Cookie Policy</a>.
+        </p>
+
+        <h2>Visitors from the EEA, UK, and Switzerland</h2>
+        <p>
+          Before personalized ads run for visitors located in the European Economic Area (EEA), the United Kingdom, or Switzerland, devicedecode will present a Google-certified consent management message (CMP) so you can accept, reject, or manage your ad and cookie choices.
+        </p>
+
+        <h2>External links</h2>
+        <p>
+          Our product pages link out to official brand websites and Indian retail listings for source verification. Those external sites have their own privacy policies that we do not control.
+        </p>
+
+        <h2>Contact us</h2>
+        <p>
+          Questions about this policy? Email <a href={`mailto:${SITE_CONFIG.contactEmail}`}>{SITE_CONFIG.contactEmail}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

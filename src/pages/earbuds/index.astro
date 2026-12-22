@@ -1,0 +1,301 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EarbudIllustration from '../../components/EarbudIllustration.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { earbuds, getAllBrands, getAllCodecs } from '../../lib/data';
+import { PRICE_BAND_LABELS, formatScore } from '../../lib/format';
+
+const brands = getAllBrands();
+const codecs = getAllCodecs();
+---
+
+<BaseLayout
+  title="All Earbuds in India (Prices, Specs & Scores) | devicedecode"
+  description="Browse and filter 26 earbuds currently sold in India by INR budget, brand, ANC, battery claim, codec, IP rating, and spec score."
+  canonicalPath="/earbuds"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Earbuds', url: '/earbuds' },
+  ]}
+>
+  <section class="section-tight">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <span aria-current="page">Earbuds</span>
+      </nav>
+
+      <div class="section-head">
+        <div>
+          <h1 style="font-size:clamp(1.9rem,3.5vw,2.75rem);margin-bottom:8px;">All earbuds</h1>
+          <p>
+            Search and filter {earbuds.length} models sold in India. Prices are in INR. Battery, ANC dB, and latency numbers are brand claims.
+          </p>
+        </div>
+        <a href="/how-we-score" class="btn btn-secondary btn-sm">How scores work</a>
+      </div>
+
+      <!-- Filter toolbar -->
+      <div class="card" style="margin-bottom:24px;">
+        <div class="grid-4" style="gap:12px;">
+          <label class="field-label">
+            <span>Search</span>
+            <input id="f-search" class="input" type="search" placeholder="Model, brand, driver..." />
+          </label>
+
+          <label class="field-label">
+            <span>Price band</span>
+            <select id="f-band" class="select">
+              <option value="all">All INR budgets</option>
+              <option value="under-2k">Under ₹2,000</option>
+              <option value="2k-5k">₹2,000 to ₹5,000</option>
+              <option value="5k-15k">₹5,000 to ₹15,000</option>
+              <option value="above-15k">Above ₹15,000</option>
+            </select>
+          </label>
+
+          <label class="field-label">
+            <span>Brand</span>
+            <select id="f-brand" class="select">
+              <option value="all">All brands</option>
+              {brands.map((b) => <option value={b}>{b}</option>)}
+            </select>
+          </label>
+
+          <label class="field-label">
+            <span>ANC</span>
+            <select id="f-anc" class="select">
+              <option value="all">All</option>
+              <option value="yes">With ANC</option>
+              <option value="no">Without ANC</option>
+            </select>
+          </label>
+
+          <label class="field-label">
+            <span>Min total battery (brand claim)</span>
+            <select id="f-battery" class="select">
+              <option value="0">Any battery</option>
+              <option value="30">30h or more</option>
+              <option value="45">45h or more</option>
+              <option value="54">54h or more</option>
+            </select>
+          </label>
+
+          <label class="field-label">
+            <span>Min spec score (rating)</span>
+            <select id="f-score" class="select">
+              <option value="0">Any score</option>
+              <option value="7">7.0+ out of 10</option>
+              <option value="7.5">7.5+ out of 10</option>
+              <option value="8">8.0+ out of 10</option>
+            </select>
+          </label>
+
+          <label class="field-label">
+            <span>Codec</span>
+            <select id="f-codec" class="select">
+              <option value="all">Any codec</option>
+              {codecs.map((c) => <option value={c.toLowerCase()}>{c}</option>)}
+            </select>
+          </label>
+
+          <label class="field-label">
+            <span>Sort by</span>
+            <select id="f-sort" class="select">
+              <option value="score-desc">Spec score: high to low</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="battery-desc">Battery claim: high to low</option>
+              <option value="name-asc">Name: A to Z</option>
+            </select>
+          </label>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+          <span id="catalog-count" style="font-size:0.88rem;font-weight:700;color:var(--ink-muted);">
+            Showing {earbuds.length} of {earbuds.length} earbuds
+          </span>
+          <button id="f-reset" type="button" class="btn btn-ghost btn-sm">Reset filters</button>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="earbud-grid" class="grid-3">
+        {earbuds.map((e) => {
+          const codecStr = e.specs.codecs ? e.specs.codecs.join(' ').toLowerCase() : '';
+          const totalBat = e.specs.battery.totalAncOffHours ?? e.specs.battery.totalAncOnHours ?? 0;
+          const searchBlob = `${e.brand} ${e.model} ${e.shortTagline} ${e.specs.driverType} ${e.specs.ipRating || ''} ${codecStr}`.toLowerCase();
+          return (
+            <article
+              class="card card-hover earbud-card"
+              data-id={e.id}
+              data-search={searchBlob}
+              data-band={e.priceBand}
+              data-brand={e.brand}
+              data-anc={e.specs.anc.supported ? 'yes' : 'no'}
+              data-battery={totalBat}
+              data-score={e.scores.overall ?? 0}
+              data-codecs={codecStr}
+              data-price={e.priceInr}
+              data-name={e.fullName.toLowerCase()}
+              style="display:flex;flex-direction:column;gap:12px;"
+            >
+              <a href={`/earbuds/${e.slug}`} style="display:block;background:var(--bg-soft);border-radius:12px;padding:14px;">
+                <EarbudIllustration
+                  formStyle={e.specs.formStyle}
+                  accentHex={e.accentHex}
+                  caseHex={e.caseHex}
+                  size={150}
+                  label={`${e.fullName} illustration`}
+                />
+              </a>
+
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+                <div>
+                  <span style="font-size:0.78rem;font-weight:700;color:var(--accent);">{e.brand}</span>
+                  <h2 style="font-size:1.15rem;margin:2px 0 0;">
+                    <a href={`/earbuds/${e.slug}`}>{e.model}</a>
+                  </h2>
+                </div>
+                <span class="tag tag-accent" title="Calculated from disclosed specs only">
+                  {formatScore(e.scores.overall)}/10
+                </span>
+              </div>
+
+              <div style="font-size:1.05rem;font-weight:800;color:var(--ink);">
+                {e.priceDisplay}
+                <span style="font-size:0.76rem;font-weight:600;color:var(--ink-subtle);margin-left:6px;">
+                  {PRICE_BAND_LABELS[e.priceBand]}
+                </span>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <span class="tag">
+                  {e.specs.anc.supported
+                    ? e.specs.anc.claimedDb
+                      ? `${e.specs.anc.claimedDb} dB ANC*`
+                      : 'ANC'
+                    : 'No ANC'}
+                </span>
+                <span class="tag">
+                  {e.specs.battery.totalAncOffHours
+                    ? `${e.specs.battery.totalAncOffHours}h*`
+                    : e.specs.battery.totalAncOnHours
+                      ? `${e.specs.battery.totalAncOnHours}h ANC*`
+                      : 'Battery N/D'}
+                </span>
+                <span class="tag">{e.specs.ipRating ? e.specs.ipRating.split(' ')[0] : 'IP N/D'}</span>
+              </div>
+
+              <p style="font-size:0.86rem;margin:0;color:var(--ink-muted);">{e.shortTagline}</p>
+
+              <div style="display:flex;gap:8px;margin-top:auto;padding-top:6px;">
+                <a href={`/earbuds/${e.slug}`} class="btn btn-ghost btn-sm" style="flex:1;">Specs & verdict</a>
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-sm"
+                  data-add-compare={e.id}
+                  data-compact-label="true"
+                  aria-pressed="false"
+                  style="flex:1;"
+                >
+                  Compare
+                </button>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <p id="catalog-empty" style="display:none;text-align:center;padding:40px 20px;color:var(--ink-muted);">
+        No earbuds match those filters. Try resetting one or two options.
+      </p>
+
+      <AdSlot slotKey="inContentMid" format="banner" />
+
+      <p style="font-size:0.8rem;color:var(--ink-subtle);margin-top:16px;">
+        *Brand claim. Spec scores are calculated strictly from disclosed specifications (missing specs count as unknown, never zero). We do not publish user star ratings.
+      </p>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var grid = document.getElementById('earbud-grid');
+      if (!grid) return;
+      var cards = Array.from(grid.querySelectorAll('.earbud-card'));
+      var fSearch = document.getElementById('f-search');
+      var fBand = document.getElementById('f-band');
+      var fBrand = document.getElementById('f-brand');
+      var fAnc = document.getElementById('f-anc');
+      var fBattery = document.getElementById('f-battery');
+      var fScore = document.getElementById('f-score');
+      var fCodec = document.getElementById('f-codec');
+      var fSort = document.getElementById('f-sort');
+      var fReset = document.getElementById('f-reset');
+      var countEl = document.getElementById('catalog-count');
+      var emptyEl = document.getElementById('catalog-empty');
+
+      function apply() {
+        var q = (fSearch.value || '').trim().toLowerCase();
+        var band = fBand.value;
+        var brand = fBrand.value;
+        var anc = fAnc.value;
+        var minBat = Number(fBattery.value || 0);
+        var minScore = Number(fScore.value || 0);
+        var codec = fCodec.value;
+        var sort = fSort.value;
+
+        var visible = [];
+        cards.forEach(function (card) {
+          var ok = true;
+          if (q && (card.getAttribute('data-search') || '').indexOf(q) === -1) ok = false;
+          if (band !== 'all' && card.getAttribute('data-band') !== band) ok = false;
+          if (brand !== 'all' && card.getAttribute('data-brand') !== brand) ok = false;
+          if (anc !== 'all' && card.getAttribute('data-anc') !== anc) ok = false;
+          if (minBat > 0 && Number(card.getAttribute('data-battery') || 0) < minBat) ok = false;
+          if (minScore > 0 && Number(card.getAttribute('data-score') || 0) < minScore) ok = false;
+          if (codec !== 'all' && (card.getAttribute('data-codecs') || '').indexOf(codec) === -1) ok = false;
+
+          card.style.display = ok ? 'flex' : 'none';
+          if (ok) visible.push(card);
+        });
+
+        visible.sort(function (a, b) {
+          if (sort === 'price-asc') return Number(a.getAttribute('data-price')) - Number(b.getAttribute('data-price'));
+          if (sort === 'price-desc') return Number(b.getAttribute('data-price')) - Number(a.getAttribute('data-price'));
+          if (sort === 'battery-desc') return Number(b.getAttribute('data-battery')) - Number(a.getAttribute('data-battery'));
+          if (sort === 'name-asc') return (a.getAttribute('data-name') || '').localeCompare(b.getAttribute('data-name') || '');
+          return Number(b.getAttribute('data-score')) - Number(a.getAttribute('data-score'));
+        });
+
+        visible.forEach(function (c) { grid.appendChild(c); });
+        countEl.textContent = 'Showing ' + visible.length + ' of ' + cards.length + ' earbuds';
+        emptyEl.style.display = visible.length === 0 ? 'block' : 'none';
+      }
+
+      [fSearch, fBand, fBrand, fAnc, fBattery, fScore, fCodec, fSort].forEach(function (el) {
+        if (!el) return;
+        el.addEventListener('input', apply);
+        el.addEventListener('change', apply);
+      });
+
+      if (fReset) {
+        fReset.addEventListener('click', function () {
+          fSearch.value = '';
+          fBand.value = 'all';
+          fBrand.value = 'all';
+          fAnc.value = 'all';
+          fBattery.value = '0';
+          fScore.value = '0';
+          fCodec.value = 'all';
+          fSort.value = 'score-desc';
+          apply();
+        });
+      }
+
+      apply();
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,112 @@
+---
+import { earbuds } from '../lib/data';
+
+const compactList = earbuds.map((e) => ({
+  id: e.id,
+  name: `${e.brand} ${e.model}`,
+}));
+---
+
+<div id="compare-tray" class="compare-tray" role="region" aria-label="Selected earbuds to compare">
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1;">
+    <strong style="font-size:0.86rem;">Compare (<span id="tray-count">0</span>/4)</strong>
+    <div id="tray-chips" class="tray-chips"></div>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <button type="button" id="tray-clear" class="btn btn-secondary btn-sm">Clear</button>
+    <a id="tray-go" href="/compare" class="btn btn-primary btn-sm">Compare now</a>
+  </div>
+</div>
+
+<script define:vars={{ compactList }}>
+  const KEY = 'dd_compare_ids';
+  const nameMap = Object.fromEntries(compactList.map((i) => [i.id, i.name]));
+
+  function readIds() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (!raw) return [];
+      const arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr.filter((id) => nameMap[id]).slice(0, 4) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function writeIds(ids) {
+    const clean = Array.from(new Set(ids)).filter((id) => nameMap[id]).slice(0, 4);
+    try {
+      localStorage.setItem(KEY, JSON.stringify(clean));
+    } catch {}
+    renderTray(clean);
+    window.dispatchEvent(new CustomEvent('dd:compare-change', { detail: { ids: clean } }));
+  }
+
+  function renderTray(ids) {
+    const tray = document.getElementById('compare-tray');
+    const chips = document.getElementById('tray-chips');
+    const count = document.getElementById('tray-count');
+    const go = document.getElementById('tray-go');
+    if (!tray || !chips || !count || !go) return;
+
+    count.textContent = String(ids.length);
+    chips.innerHTML = '';
+    ids.forEach((id) => {
+      const span = document.createElement('span');
+      span.className = 'tray-chip';
+      span.textContent = nameMap[id] + ' ';
+      const rm = document.createElement('button');
+      rm.type = 'button';
+      rm.setAttribute('aria-label', 'Remove ' + nameMap[id]);
+      rm.textContent = '×';
+      rm.addEventListener('click', () => writeIds(readIds().filter((x) => x !== id)));
+      span.appendChild(rm);
+      chips.appendChild(span);
+    });
+
+    go.setAttribute('href', ids.length > 0 ? '/compare?ids=' + encodeURIComponent(ids.join(',')) : '/compare');
+    const onComparePage = window.location.pathname.replace(/\/$/, '') === '/compare';
+    tray.classList.toggle('visible', ids.length > 0 && !onComparePage);
+
+    document.querySelectorAll('[data-add-compare]').forEach((btn) => {
+      const id = btn.getAttribute('data-add-compare');
+      if (!id) return;
+      const active = ids.includes(id);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      if (btn.getAttribute('data-compact-label') === 'true') {
+        btn.textContent = active ? 'Added' : 'Compare';
+      } else {
+        btn.textContent = active ? 'In compare list' : 'Add to compare';
+      }
+      btn.classList.toggle('btn-primary', active);
+      btn.classList.toggle('btn-secondary', !active);
+    });
+  }
+
+  window.ddCompare = {
+    get: readIds,
+    set: writeIds,
+    toggle(id) {
+      const current = readIds();
+      if (current.includes(id)) {
+        writeIds(current.filter((x) => x !== id));
+      } else {
+        if (current.length >= 4) {
+          writeIds([...current.slice(1), id]);
+        } else {
+          writeIds([...current, id]);
+        }
+      }
+    },
+  };
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest?.('[data-add-compare]');
+    if (!btn) return;
+    const id = btn.getAttribute('data-add-compare');
+    if (id) window.ddCompare.toggle(id);
+  });
+
+  document.getElementById('tray-clear')?.addEventListener('click', () => writeIds([]));
+  renderTray(readIds());
+</script>
