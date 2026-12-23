@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import WinnerCard from '../../components/WinnerCard.astro';
 import LatestComparisons from '../../components/LatestComparisons.astro';
 import AdSlot from '../../components/AdSlot.astro';
+import ProseContent from '../../components/ProseContent.astro';
 import { SITE_CONFIG } from '../../config/site';
 import { getPublishedComparisons, type EnrichedComparison } from '../../lib/content';
 import { formatDateReadable } from '../../lib/format';
@@ -224,7 +225,9 @@ const hasMarkdownBody = Boolean(entry.body && entry.body.trim().length > 0);
 
       {hasMarkdownBody && (
         <section class="prose" style="margin:28px 0;">
-          <Content />
+          <ProseContent>
+            <Content />
+          </ProseContent>
         </section>
       )}
 

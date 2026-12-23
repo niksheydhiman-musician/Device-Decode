@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AdSlot from '../../components/AdSlot.astro';
+import ProseContent from '../../components/ProseContent.astro';
 import { SITE_CONFIG } from '../../config/site';
 import { getEarbudById } from '../../lib/data';
 import { getPublishedGuides } from '../../lib/content';
@@ -73,7 +74,9 @@ const pageTitle = guide.data.metaTitle || `${guide.data.title} | nikspec`;
           </div>
         )}
 
-        <Content />
+        <ProseContent>
+          <Content />
+        </ProseContent>
 
         <AdSlot slotKey="inContentTop" format="banner" />
 

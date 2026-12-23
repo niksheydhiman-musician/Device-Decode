@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AdSlot from '../../components/AdSlot.astro';
+import ProseContent from '../../components/ProseContent.astro';
 import { SITE_CONFIG } from '../../config/site';
 import { getPublishedBlogPosts } from '../../lib/content';
 import { formatDateReadable } from '../../lib/format';
@@ -70,7 +71,9 @@ const pageTitle = post.data.metaTitle || `${post.data.title} | nikspec`;
           </div>
         )}
 
-        <Content />
+        <ProseContent>
+          <Content />
+        </ProseContent>
 
         {post.data.compareIds.length >= 2 && (
           <div class="card" style="margin-top:28px;background:var(--bg-tint);">

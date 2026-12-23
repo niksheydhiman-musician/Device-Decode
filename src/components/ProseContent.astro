@@ -1,0 +1,12 @@
+---
+// Zero-dependency build-time wrapper that ensures every rendered Markdown <table>
+// sits inside a scrollable, accessible .prose-table-wrap container while keeping
+// Astro 7's default Satteri Markdown processor intact.
+const rawHtml = await Astro.slots.render('default');
+const html = rawHtml.replace(
+  /<table\b([^>]*)>([\s\S]*?)<\/table>/gi,
+  '<div class="table-scroll prose-table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table$1>$2</table></div>'
+);
+---
+
+<Fragment set:html={html} />

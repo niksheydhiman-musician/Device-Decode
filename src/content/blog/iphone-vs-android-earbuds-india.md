@@ -28,3 +28,14 @@ If you want to spend ₹3,000 to ₹10,000 instead, prioritize comfort, mic coun
 ## If you use Android
 
 You have far more freedom. Most modern Android phones support LDAC, and OnePlus/realme/OPPO phones support LHDC 5.0. Just avoid paying full price for AirPods on Android unless you also use a Mac or iPad daily.
+
+## Quick compatibility snapshot
+
+| Feature | iPhone (iOS) | Android |
+| :--- | :--- | :--- |
+| Standard Bluetooth audio | SBC and AAC | SBC and AAC |
+| High-res codecs (LDAC / LHDC) | Not activated on iPhone | Supported on many phones |
+| AirPods extras (fit test, head tracking, auto-switch) | Full native support | Limited or missing |
+| Galaxy Buds4 Pro 24-bit SSC-UHQ & Auto Switch | Not available | Galaxy devices only |
+| Brand-neutral apps (Sony, JBL, Nothing X, HeyMelody) | Supported | Supported |
+
