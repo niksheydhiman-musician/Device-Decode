@@ -1,0 +1,558 @@
+backend:
+  name: github
+  repo: niksheydhiman-musician/Device-Decode
+  branch: main
+
+output:
+  omit_empty_optional_fields: true
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: guides
+    label: Buying Guides
+    label_singular: Guide
+    folder: src/content/guides
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} ({{updated}})"
+    fields:
+      - label: Title
+        name: title
+        widget: string
+        required: true
+        hint: Minimum 5 characters.
+      - label: Description
+        name: description
+        widget: text
+        required: true
+        hint: Meta description for search results (minimum 20 characters).
+      - label: Publish date
+        name: date
+        widget: datetime
+        required: true
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        format: "YYYY-MM-DD"
+        picker_utc: true
+      - label: Last updated
+        name: updated
+        widget: datetime
+        required: true
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        format: "YYYY-MM-DD"
+        picker_utc: true
+        hint: Must be the same as or later than Publish date.
+      - label: Draft
+        name: draft
+        widget: boolean
+        required: false
+        default: false
+        hint: Keep checked to hide from the live site.
+      - label: Meta title
+        name: metaTitle
+        widget: string
+        required: false
+        hint: Optional SEO title override.
+      - label: Category
+        name: category
+        widget: string
+        required: false
+        default: "Guide"
+      - label: Reading time
+        name: readingTime
+        widget: string
+        required: false
+        default: "4 min read"
+      - label: Excerpt
+        name: excerpt
+        widget: text
+        required: false
+      - label: Key takeaways
+        name: keyTakeaways
+        widget: list
+        required: false
+        summary: "{{fields.item}}"
+        field:
+          label: Takeaway
+          name: item
+          widget: string
+      - label: Related products
+        name: relatedProducts
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - label: "boAt Airdopes 141 Elite ANC (₹1,299)"
+            value: "boat-airdopes-141-elite-anc"
+          - label: "realme Buds T200 Lite (₹1,399 to ₹1,699)"
+            value: "realme-buds-t200-lite"
+          - label: "Noise Buds X2 (₹1,599)"
+            value: "noise-buds-x2"
+          - label: "Noise Buds N2 Pro (₹1,799)"
+            value: "noise-buds-n2-pro"
+          - label: "OnePlus Nord Buds 3r (₹1,799 to ₹1,999)"
+            value: "oneplus-nord-buds-3r"
+          - label: "boAt Nirvana Ion ANC (₹1,999)"
+            value: "boat-nirvana-ion-anc"
+          - label: "Motorola moto buds 2 (₹2,999)"
+            value: "motorola-moto-buds-2"
+          - label: "Redmi Buds 6 (₹2,999)"
+            value: "redmi-buds-6"
+          - label: "CMF Buds 2 Plus (₹3,299)"
+            value: "cmf-buds-2-plus"
+          - label: "OPPO Enco Air5 (₹3,299)"
+            value: "oppo-enco-air5"
+          - label: "realme Buds Air7 (₹3,399)"
+            value: "realme-buds-air-7"
+          - label: "OnePlus Nord Buds 4 (₹3,499)"
+            value: "oneplus-nord-buds-4"
+          - label: "JBL Tune Beam 2 (₹4,999)"
+            value: "jbl-tune-beam-2"
+          - label: "OnePlus Buds 4 (₹6,499)"
+            value: "oneplus-buds-4"
+          - label: "Noise Master Buds 2 (₹6,999)"
+            value: "noise-master-buds-2"
+          - label: "Sony WF-C710N (₹7,490)"
+            value: "sony-wf-c710n"
+          - label: "Nothing Ear (a) (₹7,999 (street ~₹4,999 to ₹5,999))"
+            value: "nothing-ear-a"
+          - label: "Nothing Ear (3a) (₹9,999)"
+            value: "nothing-ear-3a"
+          - label: "Google Pixel Buds 2a (₹12,999)"
+            value: "google-pixel-buds-2a"
+          - label: "Apple AirPods 5 (Wireless Charging Case) (₹17,900)"
+            value: "apple-airpods-5-wcc"
+          - label: "Google Pixel Buds Pro 2 (₹22,900)"
+            value: "google-pixel-buds-pro-2"
+          - label: "Samsung Galaxy Buds4 Pro (₹22,999)"
+            value: "samsung-galaxy-buds4-pro"
+          - label: "Bose QuietComfort Ultra Earbuds (2nd Gen) (₹24,900 (MRP ₹32,900))"
+            value: "bose-qc-ultra-2nd-gen"
+          - label: "Apple AirPods Pro 3 (₹27,900)"
+            value: "apple-airpods-pro-3"
+          - label: "Sony WF-1000XM6 (₹27,990)"
+            value: "sony-wf-1000xm6"
+          - label: "Sennheiser MOMENTUM True Wireless 5 (₹29,990)"
+            value: "sennheiser-mtw5"
+      - label: Compare IDs
+        name: compareIds
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - label: "boAt Airdopes 141 Elite ANC (₹1,299)"
+            value: "boat-airdopes-141-elite-anc"
+          - label: "realme Buds T200 Lite (₹1,399 to ₹1,699)"
+            value: "realme-buds-t200-lite"
+          - label: "Noise Buds X2 (₹1,599)"
+            value: "noise-buds-x2"
+          - label: "Noise Buds N2 Pro (₹1,799)"
+            value: "noise-buds-n2-pro"
+          - label: "OnePlus Nord Buds 3r (₹1,799 to ₹1,999)"
+            value: "oneplus-nord-buds-3r"
+          - label: "boAt Nirvana Ion ANC (₹1,999)"
+            value: "boat-nirvana-ion-anc"
+          - label: "Motorola moto buds 2 (₹2,999)"
+            value: "motorola-moto-buds-2"
+          - label: "Redmi Buds 6 (₹2,999)"
+            value: "redmi-buds-6"
+          - label: "CMF Buds 2 Plus (₹3,299)"
+            value: "cmf-buds-2-plus"
+          - label: "OPPO Enco Air5 (₹3,299)"
+            value: "oppo-enco-air5"
+          - label: "realme Buds Air7 (₹3,399)"
+            value: "realme-buds-air-7"
+          - label: "OnePlus Nord Buds 4 (₹3,499)"
+            value: "oneplus-nord-buds-4"
+          - label: "JBL Tune Beam 2 (₹4,999)"
+            value: "jbl-tune-beam-2"
+          - label: "OnePlus Buds 4 (₹6,499)"
+            value: "oneplus-buds-4"
+          - label: "Noise Master Buds 2 (₹6,999)"
+            value: "noise-master-buds-2"
+          - label: "Sony WF-C710N (₹7,490)"
+            value: "sony-wf-c710n"
+          - label: "Nothing Ear (a) (₹7,999 (street ~₹4,999 to ₹5,999))"
+            value: "nothing-ear-a"
+          - label: "Nothing Ear (3a) (₹9,999)"
+            value: "nothing-ear-3a"
+          - label: "Google Pixel Buds 2a (₹12,999)"
+            value: "google-pixel-buds-2a"
+          - label: "Apple AirPods 5 (Wireless Charging Case) (₹17,900)"
+            value: "apple-airpods-5-wcc"
+          - label: "Google Pixel Buds Pro 2 (₹22,900)"
+            value: "google-pixel-buds-pro-2"
+          - label: "Samsung Galaxy Buds4 Pro (₹22,999)"
+            value: "samsung-galaxy-buds4-pro"
+          - label: "Bose QuietComfort Ultra Earbuds (2nd Gen) (₹24,900 (MRP ₹32,900))"
+            value: "bose-qc-ultra-2nd-gen"
+          - label: "Apple AirPods Pro 3 (₹27,900)"
+            value: "apple-airpods-pro-3"
+          - label: "Sony WF-1000XM6 (₹27,990)"
+            value: "sony-wf-1000xm6"
+          - label: "Sennheiser MOMENTUM True Wireless 5 (₹29,990)"
+            value: "sennheiser-mtw5"
+      - label: Body
+        name: body
+        widget: markdown
+        required: true
+
+  - name: blog
+    label: Blog
+    label_singular: Blog Post
+    folder: src/content/blog
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} ({{updated}})"
+    fields:
+      - label: Title
+        name: title
+        widget: string
+        required: true
+        hint: Minimum 5 characters.
+      - label: Description
+        name: description
+        widget: text
+        required: true
+        hint: Meta description for search results (minimum 20 characters).
+      - label: Publish date
+        name: date
+        widget: datetime
+        required: true
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        format: "YYYY-MM-DD"
+        picker_utc: true
+      - label: Last updated
+        name: updated
+        widget: datetime
+        required: true
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        format: "YYYY-MM-DD"
+        picker_utc: true
+        hint: Must be the same as or later than Publish date.
+      - label: Draft
+        name: draft
+        widget: boolean
+        required: false
+        default: false
+        hint: Keep checked to hide from the live site.
+      - label: Meta title
+        name: metaTitle
+        widget: string
+        required: false
+        hint: Optional SEO title override.
+      - label: Category
+        name: category
+        widget: string
+        required: false
+        default: "Notes"
+      - label: Reading time
+        name: readingTime
+        widget: string
+        required: false
+        default: "3 min read"
+      - label: Excerpt
+        name: excerpt
+        widget: text
+        required: false
+      - label: Key takeaways
+        name: keyTakeaways
+        widget: list
+        required: false
+        summary: "{{fields.item}}"
+        field:
+          label: Takeaway
+          name: item
+          widget: string
+      - label: Compare IDs
+        name: compareIds
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - label: "boAt Airdopes 141 Elite ANC (₹1,299)"
+            value: "boat-airdopes-141-elite-anc"
+          - label: "realme Buds T200 Lite (₹1,399 to ₹1,699)"
+            value: "realme-buds-t200-lite"
+          - label: "Noise Buds X2 (₹1,599)"
+            value: "noise-buds-x2"
+          - label: "Noise Buds N2 Pro (₹1,799)"
+            value: "noise-buds-n2-pro"
+          - label: "OnePlus Nord Buds 3r (₹1,799 to ₹1,999)"
+            value: "oneplus-nord-buds-3r"
+          - label: "boAt Nirvana Ion ANC (₹1,999)"
+            value: "boat-nirvana-ion-anc"
+          - label: "Motorola moto buds 2 (₹2,999)"
+            value: "motorola-moto-buds-2"
+          - label: "Redmi Buds 6 (₹2,999)"
+            value: "redmi-buds-6"
+          - label: "CMF Buds 2 Plus (₹3,299)"
+            value: "cmf-buds-2-plus"
+          - label: "OPPO Enco Air5 (₹3,299)"
+            value: "oppo-enco-air5"
+          - label: "realme Buds Air7 (₹3,399)"
+            value: "realme-buds-air-7"
+          - label: "OnePlus Nord Buds 4 (₹3,499)"
+            value: "oneplus-nord-buds-4"
+          - label: "JBL Tune Beam 2 (₹4,999)"
+            value: "jbl-tune-beam-2"
+          - label: "OnePlus Buds 4 (₹6,499)"
+            value: "oneplus-buds-4"
+          - label: "Noise Master Buds 2 (₹6,999)"
+            value: "noise-master-buds-2"
+          - label: "Sony WF-C710N (₹7,490)"
+            value: "sony-wf-c710n"
+          - label: "Nothing Ear (a) (₹7,999 (street ~₹4,999 to ₹5,999))"
+            value: "nothing-ear-a"
+          - label: "Nothing Ear (3a) (₹9,999)"
+            value: "nothing-ear-3a"
+          - label: "Google Pixel Buds 2a (₹12,999)"
+            value: "google-pixel-buds-2a"
+          - label: "Apple AirPods 5 (Wireless Charging Case) (₹17,900)"
+            value: "apple-airpods-5-wcc"
+          - label: "Google Pixel Buds Pro 2 (₹22,900)"
+            value: "google-pixel-buds-pro-2"
+          - label: "Samsung Galaxy Buds4 Pro (₹22,999)"
+            value: "samsung-galaxy-buds4-pro"
+          - label: "Bose QuietComfort Ultra Earbuds (2nd Gen) (₹24,900 (MRP ₹32,900))"
+            value: "bose-qc-ultra-2nd-gen"
+          - label: "Apple AirPods Pro 3 (₹27,900)"
+            value: "apple-airpods-pro-3"
+          - label: "Sony WF-1000XM6 (₹27,990)"
+            value: "sony-wf-1000xm6"
+          - label: "Sennheiser MOMENTUM True Wireless 5 (₹29,990)"
+            value: "sennheiser-mtw5"
+      - label: Body
+        name: body
+        widget: markdown
+        required: true
+
+  - name: comparisons
+    label: Top Comparisons
+    label_singular: Comparison
+    folder: src/content/comparisons
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} ({{updated}})"
+    fields:
+      - label: Title
+        name: title
+        widget: string
+        required: true
+        hint: Minimum 5 characters.
+      - label: Description
+        name: description
+        widget: text
+        required: true
+        hint: Meta description for search results (minimum 20 characters).
+      - label: Publish date
+        name: date
+        widget: datetime
+        required: true
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        format: "YYYY-MM-DD"
+        picker_utc: true
+      - label: Last updated
+        name: updated
+        widget: datetime
+        required: true
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        format: "YYYY-MM-DD"
+        picker_utc: true
+        hint: Must be the same as or later than Publish date.
+      - label: Draft
+        name: draft
+        widget: boolean
+        required: false
+        default: true
+        hint: Leave checked until ready to publish on the live site.
+      - label: Products
+        name: products
+        widget: select
+        multiple: true
+        required: true
+        min: 2
+        max: 4
+        hint: Pick 2 to 4 unique earbuds.
+        options:
+          - label: "boAt Airdopes 141 Elite ANC (₹1,299)"
+            value: "boat-airdopes-141-elite-anc"
+          - label: "realme Buds T200 Lite (₹1,399 to ₹1,699)"
+            value: "realme-buds-t200-lite"
+          - label: "Noise Buds X2 (₹1,599)"
+            value: "noise-buds-x2"
+          - label: "Noise Buds N2 Pro (₹1,799)"
+            value: "noise-buds-n2-pro"
+          - label: "OnePlus Nord Buds 3r (₹1,799 to ₹1,999)"
+            value: "oneplus-nord-buds-3r"
+          - label: "boAt Nirvana Ion ANC (₹1,999)"
+            value: "boat-nirvana-ion-anc"
+          - label: "Motorola moto buds 2 (₹2,999)"
+            value: "motorola-moto-buds-2"
+          - label: "Redmi Buds 6 (₹2,999)"
+            value: "redmi-buds-6"
+          - label: "CMF Buds 2 Plus (₹3,299)"
+            value: "cmf-buds-2-plus"
+          - label: "OPPO Enco Air5 (₹3,299)"
+            value: "oppo-enco-air5"
+          - label: "realme Buds Air7 (₹3,399)"
+            value: "realme-buds-air-7"
+          - label: "OnePlus Nord Buds 4 (₹3,499)"
+            value: "oneplus-nord-buds-4"
+          - label: "JBL Tune Beam 2 (₹4,999)"
+            value: "jbl-tune-beam-2"
+          - label: "OnePlus Buds 4 (₹6,499)"
+            value: "oneplus-buds-4"
+          - label: "Noise Master Buds 2 (₹6,999)"
+            value: "noise-master-buds-2"
+          - label: "Sony WF-C710N (₹7,490)"
+            value: "sony-wf-c710n"
+          - label: "Nothing Ear (a) (₹7,999 (street ~₹4,999 to ₹5,999))"
+            value: "nothing-ear-a"
+          - label: "Nothing Ear (3a) (₹9,999)"
+            value: "nothing-ear-3a"
+          - label: "Google Pixel Buds 2a (₹12,999)"
+            value: "google-pixel-buds-2a"
+          - label: "Apple AirPods 5 (Wireless Charging Case) (₹17,900)"
+            value: "apple-airpods-5-wcc"
+          - label: "Google Pixel Buds Pro 2 (₹22,900)"
+            value: "google-pixel-buds-pro-2"
+          - label: "Samsung Galaxy Buds4 Pro (₹22,999)"
+            value: "samsung-galaxy-buds4-pro"
+          - label: "Bose QuietComfort Ultra Earbuds (2nd Gen) (₹24,900 (MRP ₹32,900))"
+            value: "bose-qc-ultra-2nd-gen"
+          - label: "Apple AirPods Pro 3 (₹27,900)"
+            value: "apple-airpods-pro-3"
+          - label: "Sony WF-1000XM6 (₹27,990)"
+            value: "sony-wf-1000xm6"
+          - label: "Sennheiser MOMENTUM True Wireless 5 (₹29,990)"
+            value: "sennheiser-mtw5"
+      - label: BLUF paragraph
+        name: bluf
+        widget: text
+        required: true
+        hint: 2 to 4 plain sentences (minimum 40 characters) matching the balanced winner.
+      - label: Meta title
+        name: metaTitle
+        widget: string
+        required: false
+        hint: Optional SEO title override.
+      - label: Use cases
+        name: useCases
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - label: Calls
+            value: calls
+          - label: Music
+            value: music
+          - label: Gym & sweat
+            value: gym
+          - label: Gaming
+            value: gaming
+          - label: Travel & ANC
+            value: travel
+          - label: Battery life
+            value: battery
+      - label: Who should buy which
+        name: whoShouldBuy
+        widget: list
+        required: false
+        summary: "{{fields.productId}}"
+        fields:
+          - label: Product ID
+            name: productId
+            widget: select
+            required: true
+            options:
+              - label: "boAt Airdopes 141 Elite ANC (₹1,299)"
+                value: "boat-airdopes-141-elite-anc"
+              - label: "realme Buds T200 Lite (₹1,399 to ₹1,699)"
+                value: "realme-buds-t200-lite"
+              - label: "Noise Buds X2 (₹1,599)"
+                value: "noise-buds-x2"
+              - label: "Noise Buds N2 Pro (₹1,799)"
+                value: "noise-buds-n2-pro"
+              - label: "OnePlus Nord Buds 3r (₹1,799 to ₹1,999)"
+                value: "oneplus-nord-buds-3r"
+              - label: "boAt Nirvana Ion ANC (₹1,999)"
+                value: "boat-nirvana-ion-anc"
+              - label: "Motorola moto buds 2 (₹2,999)"
+                value: "motorola-moto-buds-2"
+              - label: "Redmi Buds 6 (₹2,999)"
+                value: "redmi-buds-6"
+              - label: "CMF Buds 2 Plus (₹3,299)"
+                value: "cmf-buds-2-plus"
+              - label: "OPPO Enco Air5 (₹3,299)"
+                value: "oppo-enco-air5"
+              - label: "realme Buds Air7 (₹3,399)"
+                value: "realme-buds-air-7"
+              - label: "OnePlus Nord Buds 4 (₹3,499)"
+                value: "oneplus-nord-buds-4"
+              - label: "JBL Tune Beam 2 (₹4,999)"
+                value: "jbl-tune-beam-2"
+              - label: "OnePlus Buds 4 (₹6,499)"
+                value: "oneplus-buds-4"
+              - label: "Noise Master Buds 2 (₹6,999)"
+                value: "noise-master-buds-2"
+              - label: "Sony WF-C710N (₹7,490)"
+                value: "sony-wf-c710n"
+              - label: "Nothing Ear (a) (₹7,999 (street ~₹4,999 to ₹5,999))"
+                value: "nothing-ear-a"
+              - label: "Nothing Ear (3a) (₹9,999)"
+                value: "nothing-ear-3a"
+              - label: "Google Pixel Buds 2a (₹12,999)"
+                value: "google-pixel-buds-2a"
+              - label: "Apple AirPods 5 (Wireless Charging Case) (₹17,900)"
+                value: "apple-airpods-5-wcc"
+              - label: "Google Pixel Buds Pro 2 (₹22,900)"
+                value: "google-pixel-buds-pro-2"
+              - label: "Samsung Galaxy Buds4 Pro (₹22,999)"
+                value: "samsung-galaxy-buds4-pro"
+              - label: "Bose QuietComfort Ultra Earbuds (2nd Gen) (₹24,900 (MRP ₹32,900))"
+                value: "bose-qc-ultra-2nd-gen"
+              - label: "Apple AirPods Pro 3 (₹27,900)"
+                value: "apple-airpods-pro-3"
+              - label: "Sony WF-1000XM6 (₹27,990)"
+                value: "sony-wf-1000xm6"
+              - label: "Sennheiser MOMENTUM True Wireless 5 (₹29,990)"
+                value: "sennheiser-mtw5"
+          - label: Reason
+            name: reason
+            widget: text
+            required: true
+            hint: Minimum 10 characters.
+      - label: FAQ
+        name: faq
+        widget: list
+        required: false
+        summary: "{{fields.question}}"
+        fields:
+          - label: Question
+            name: question
+            widget: string
+            required: true
+            hint: Minimum 5 characters.
+          - label: Answer
+            name: answer
+            widget: text
+            required: true
+            hint: Minimum 10 characters.
+      - label: Body
+        name: body
+        widget: markdown
+        required: false
