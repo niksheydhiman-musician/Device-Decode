@@ -1,0 +1,372 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WinnerCard from '../../components/WinnerCard.astro';
+import LatestComparisons from '../../components/LatestComparisons.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { SITE_CONFIG } from '../../config/site';
+import { getPublishedComparisons, type EnrichedComparison } from '../../lib/content';
+import { formatDateReadable } from '../../lib/format';
+import {
+  renderPriorityChipsHtml,
+  renderScoreBarsHtml,
+  renderSpecTableBodyHtml,
+  renderSpecTableHeadHtml,
+} from '../../lib/compare-dom';
+import type { ComparableProduct } from '../../lib/compare-verdict';
+
+export async function getStaticPaths() {
+  const comparisons = await getPublishedComparisons();
+  return comparisons.map((comparison) => ({
+    params: { slug: comparison.slug },
+    props: { comparison },
+  }));
+}
+
+interface Props {
+  comparison: EnrichedComparison;
+}
+
+const { comparison } = Astro.props;
+const { entry, slug, products, pricesCheckedOn, verdict } = comparison;
+const { Content } = await render(entry);
+
+const canonicalPath = `/comparisons/${slug}`;
+const pageTitle = entry.data.metaTitle || `${entry.data.title} | devicedecode`;
+const compareHref = `/compare?ids=${encodeURIComponent(products.map((p) => p.id).join(','))}`;
+
+const payload: ComparableProduct[] = products.map((e) => ({
+  id: e.id,
+  slug: e.slug,
+  brand: e.brand,
+  model: e.model,
+  fullName: e.fullName,
+  priceInr: e.priceInr,
+  priceDisplay: e.priceDisplay,
+  priceBand: e.priceBand,
+  accentHex: e.accentHex,
+  caseHex: e.caseHex,
+  launchDate: e.launchDate,
+  sourceName: e.sourceName,
+  sourceUrl: e.sourceUrl,
+  amazonUrl: e.amazonUrl || '',
+  flipkartUrl: e.flipkartUrl || '',
+  dateChecked: e.dateChecked,
+  limits: e.limits,
+  specs: e.specs,
+  scores: e.scores,
+}));
+
+const initialPrioHtml = renderPriorityChipsHtml([]);
+const initialScoreBarsHtml = renderScoreBarsHtml(verdict.ranked, verdict.winner.product.id);
+const initialTableHeadHtml = renderSpecTableHeadHtml(products);
+const initialTableBodyHtml = renderSpecTableBodyHtml(products, false);
+
+const whoMap = new Map((entry.data.whoShouldBuy || []).map((w) => [w.productId, w.reason]));
+const hasMarkdownBody = Boolean(entry.body && entry.body.trim().length > 0);
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={entry.data.description}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Top Comparisons', url: '/comparisons' },
+    { name: entry.data.title, url: canonicalPath },
+  ]}
+  articleSchema={{
+    headline: entry.data.title,
+    description: entry.data.description,
+    datePublished: entry.data.date,
+    dateModified: entry.data.updated,
+    url: `${SITE_CONFIG.url}${canonicalPath}`,
+  }}
+>
+  <article class="section-tight" data-editorial-comparison>
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <a href="/comparisons">Top Comparisons</a>
+        <span>/</span>
+        <span aria-current="page">{entry.data.title}</span>
+      </nav>
+
+      <!-- 1. Title -->
+      <header style="margin-bottom:20px;">
+        <div class="comparison-dates">
+          <span class="tag tag-accent">Head-to-head</span>
+          <span>Last updated: {formatDateReadable(entry.data.updated)}</span>
+          <span>Prices checked on: {formatDateReadable(pricesCheckedOn)}</span>
+        </div>
+        <h1 style="font-size:clamp(1.85rem,3.6vw,2.7rem);margin:8px 0 0;">{entry.data.title}</h1>
+      </header>
+
+      <!-- 2. BLUF paragraph -->
+      <p class="comparison-bluf" id="comparison-bluf">
+        {entry.data.bluf}
+      </p>
+
+      <!-- 3. Winner card immediately after BLUF (static HTML balanced default, updates live on priority change) -->
+      <div style="margin-bottom:28px;">
+        <WinnerCard verdict={verdict} id="comparison-winner" includeScoreBars={false} />
+      </div>
+
+      <!-- 4. Latest 4 comparisons (excluding current page) -->
+      <div style="margin-bottom:28px;">
+        <LatestComparisons excludeSlug={slug} limit={4} compact heading="Latest comparisons" />
+      </div>
+
+      <!-- 5. Priority selector with balanced defaults, budget, and reset -->
+      <section class="priority-card" id="comparison-priorities-section" style="margin-bottom:28px;" aria-label="Tailor your priorities">
+        <div class="priority-card-head">
+          <div>
+            <span class="section-eyebrow">Your priorities</span>
+            <h2 style="font-size:1.3rem;margin:0 0 4px;">What do you want these for?</h2>
+            <p style="font-size:0.9rem;margin:0;">
+              Balanced defaults are already applied so the winner above matches the balanced score. Tap options in order of importance to update the winner card.
+            </p>
+          </div>
+          <button type="button" id="cmp-page-reset" class="btn btn-secondary btn-sm" disabled>
+            Reset
+          </button>
+        </div>
+
+        <div class="priority-options-row">
+          <div class="priority-chip-grid" id="cmp-page-priorities" role="group" aria-label="Select priorities in order of importance" set:html={initialPrioHtml} />
+
+          <label class="field-label priority-budget-field">
+            <span>Your budget (INR)</span>
+            <select class="select" id="cmp-page-budget">
+              <option value="any">Any budget</option>
+              <option value="2000">Under ₹2,000</option>
+              <option value="5000">Under ₹5,000</option>
+              <option value="15000">Under ₹15,000</option>
+              <option value="35000">Above ₹15,000 (up to ₹35,000)</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <!-- 6. Score bars and full specs with "show only differences" -->
+      <section class="compare-step" id="comparison-specs" style="margin-bottom:32px;">
+        <div class="card" style="margin-bottom:12px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+            <h2 style="font-size:1.25rem;margin:0;">Score bars</h2>
+            <span class="tag" id="cmp-page-basis">{verdict.basisLabel}</span>
+          </div>
+          <div id="cmp-page-score-bars" set:html={initialScoreBarsHtml} />
+          <p style="font-size:0.8rem;color:var(--ink-subtle);margin:10px 0 0;">
+            Scores use disclosed specs only. Missing specs stay unknown, not zero. <a href="/how-we-score" style="color:var(--accent);text-decoration:underline;">How we score</a>.
+          </p>
+        </div>
+
+        <div class="compare-toolbar">
+          <div>
+            <h2 style="font-size:1.3rem;margin:0 0 2px;">Full spec comparison</h2>
+            <p style="font-size:0.88rem;margin:0;">
+              Differences are highlighted automatically. Battery, ANC dB, and latency numbers are brand claims.
+            </p>
+          </div>
+          <label class="toggle-wrap">
+            <input type="checkbox" id="cmp-page-diff-only" />
+            <span>Show only differences</span>
+          </label>
+        </div>
+
+        <div class="table-scroll" tabindex="0" aria-label="Scrollable comparison table">
+          <table class="spec-table" id="cmp-page-table">
+            <thead set:html={initialTableHeadHtml} />
+            <tbody set:html={initialTableBodyHtml} />
+          </table>
+        </div>
+      </section>
+
+      <AdSlot slotKey="inContentMid" format="banner" />
+
+      <!-- 7. Who should buy which, pros and limits, short FAQ -->
+      <section style="margin:32px 0;">
+        <h2>Who should buy which</h2>
+        <div class="grid-2" style="margin-top:14px;">
+          {products.map((p) => (
+            <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+              <div>
+                <span style="font-size:0.78rem;font-weight:700;color:var(--accent);">{p.brand}</span>
+                <h3 style="margin:2px 0 4px;font-size:1.18rem;">
+                  <a href={`/earbuds/${p.slug}`} style="text-decoration:underline;text-underline-offset:2px;">{p.fullName}</a>
+                </h3>
+                <strong style="font-size:0.96rem;color:var(--ink-muted);">{p.priceDisplay}</strong>
+              </div>
+
+              <p style="margin:0;color:var(--ink);font-size:0.94rem;">
+                {whoMap.get(p.id) || p.whoShouldBuy}
+              </p>
+
+              <div>
+                <strong style="font-size:0.86rem;display:block;margin-bottom:6px;">Pros</strong>
+                <ul style="margin:0;padding-left:1.2rem;font-size:0.9rem;color:var(--ink-muted);">
+                  {p.pros.map((pro) => <li style="margin-bottom:4px;">{pro}</li>)}
+                </ul>
+              </div>
+
+              <div>
+                <strong style="font-size:0.86rem;display:block;margin-bottom:6px;">Limits</strong>
+                <ul style="margin:0;padding-left:1.2rem;font-size:0.9rem;color:var(--ink-muted);">
+                  {p.limits.map((lim) => <li style="margin-bottom:4px;">{lim}</li>)}
+                </ul>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {hasMarkdownBody && (
+        <section class="prose" style="margin:28px 0;">
+          <Content />
+        </section>
+      )}
+
+      {entry.data.faq && entry.data.faq.length > 0 && (
+        <section style="margin:32px 0;">
+          <h2>Quick FAQ</h2>
+          <div class="faq-list" style="margin-top:14px;">
+            {entry.data.faq.map((item) => (
+              <details class="card faq-item">
+                <summary>{item.question}</summary>
+                <p>{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <!-- 8. Share link and "Change devices" button -->
+      <section class="card comparison-actions-bar" aria-label="Share or customize this comparison">
+        <div>
+          <h2 style="font-size:1.18rem;margin:0 0 4px;">Want to swap in another pair?</h2>
+          <p style="margin:0;font-size:0.9rem;">
+            Share this page or open the compare tool with these exact earbuds loaded.
+          </p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <button type="button" id="cmp-page-share" class="btn btn-secondary btn-sm">
+            Copy share link
+          </button>
+          <a href={compareHref} class="btn btn-primary btn-sm">
+            Change devices
+          </a>
+        </div>
+      </section>
+
+      <p style="font-size:0.82rem;color:var(--ink-subtle);margin-top:18px;">
+        We do not claim hands-on testing. All battery, ANC dB, and latency numbers are brand claims sourced from official brand pages.
+      </p>
+    </div>
+
+    <script type="application/json" data-editorial-config set:html={JSON.stringify({ payload, canonicalUrl: `${SITE_CONFIG.url}${canonicalPath}` })} />
+  </article>
+</BaseLayout>
+
+<script>
+  import { evaluateComparison, isBalancedState, type ComparableProduct } from '../../lib/compare-verdict';
+  import {
+    renderPriorityChipsHtml,
+    renderScoreBarsHtml,
+    renderSpecTableBodyHtml,
+    renderVerdictHtml,
+  } from '../../lib/compare-dom';
+
+  const root = document.querySelector<HTMLElement>('[data-editorial-comparison]');
+  const cfgEl = root?.querySelector('script[data-editorial-config]');
+  if (root && cfgEl?.textContent) {
+    const { payload, canonicalUrl } = JSON.parse(cfgEl.textContent) as {
+      payload: ComparableProduct[];
+      canonicalUrl: string;
+    };
+
+    const state = {
+      selectedPriorities: [] as string[],
+      budget: 'any',
+      diffOnly: false,
+    };
+
+    const winnerOut = root.querySelector<HTMLElement>('[data-verdict-output]');
+    const prioWrap = document.getElementById('cmp-page-priorities');
+    const budgetSel = document.getElementById('cmp-page-budget') as HTMLSelectElement | null;
+    const resetBtn = document.getElementById('cmp-page-reset') as HTMLButtonElement | null;
+    const basisBadge = document.getElementById('cmp-page-basis');
+    const barsWrap = document.getElementById('cmp-page-score-bars');
+    const diffToggle = document.getElementById('cmp-page-diff-only') as HTMLInputElement | null;
+    const tbody = document.querySelector('#cmp-page-table tbody');
+    const shareBtn = document.getElementById('cmp-page-share') as HTMLButtonElement | null;
+
+    function updateVerdict() {
+      const verdict = evaluateComparison(payload, state.selectedPriorities, state.budget);
+      if (!verdict) return;
+      if (winnerOut) {
+        winnerOut.innerHTML = renderVerdictHtml(verdict, { includeScoreBars: false });
+      }
+      if (barsWrap) {
+        barsWrap.innerHTML = renderScoreBarsHtml(verdict.ranked, verdict.winner.product.id);
+      }
+      if (basisBadge) {
+        basisBadge.textContent = verdict.basisLabel;
+      }
+      if (resetBtn) {
+        resetBtn.disabled = isBalancedState(state.selectedPriorities, state.budget);
+      }
+      if (prioWrap) {
+        prioWrap.innerHTML = renderPriorityChipsHtml(state.selectedPriorities);
+      }
+      if (budgetSel) {
+        budgetSel.value = state.budget;
+      }
+    }
+
+    prioWrap?.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement | null;
+      const btn = target?.closest?.('button[data-prio]');
+      if (!btn) return;
+      const key = btn.getAttribute('data-prio');
+      if (!key) return;
+      const exists = state.selectedPriorities.indexOf(key);
+      state.selectedPriorities =
+        exists >= 0
+          ? state.selectedPriorities.filter((k) => k !== key)
+          : [...state.selectedPriorities, key];
+      updateVerdict();
+    });
+
+    budgetSel?.addEventListener('change', () => {
+      state.budget = budgetSel.value;
+      updateVerdict();
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      state.selectedPriorities = [];
+      state.budget = 'any';
+      updateVerdict();
+    });
+
+    diffToggle?.addEventListener('change', () => {
+      state.diffOnly = Boolean(diffToggle.checked);
+      if (tbody) {
+        tbody.innerHTML = renderSpecTableBodyHtml(payload, state.diffOnly);
+      }
+    });
+
+    shareBtn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(canonicalUrl);
+        shareBtn.textContent = 'Link copied!';
+      } catch {
+        window.prompt('Copy this comparison link:', canonicalUrl);
+      }
+      setTimeout(() => {
+        shareBtn.textContent = 'Copy share link';
+      }, 1800);
+    });
+  }
+</script>

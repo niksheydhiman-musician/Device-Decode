@@ -1,13 +1,15 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AdSlot from '../../components/AdSlot.astro';
-import { guides } from '../../lib/data';
+import { getPublishedGuides } from '../../lib/content';
 import { formatDateReadable } from '../../lib/format';
+
+const guides = await getPublishedGuides();
 ---
 
 <BaseLayout
   title="Earbud Buying Guides for India | devicedecode"
-  description="Eight plain-language buying guides covering ANC, Bluetooth codecs, calls, gym IP ratings, gaming latency, battery claims, and INR price bands."
+  description="Plain-language buying guides covering ANC, Bluetooth codecs, calls, gym IP ratings, gaming latency, battery claims, and INR price bands."
   canonicalPath="/guides"
   breadcrumbs={[
     { name: 'Home', url: '/' },
@@ -29,14 +31,14 @@ import { formatDateReadable } from '../../lib/format';
 
       <div class="grid-2">
         {guides.map((g) => (
-          <a href={`/guides/${g.slug}`} class="card card-hover" style="display:flex;flex-direction:column;gap:10px;">
+          <a href={`/guides/${g.id}`} class="card card-hover" style="display:flex;flex-direction:column;gap:10px;">
             <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:0.8rem;color:var(--ink-subtle);">
-              <span class="tag tag-accent">{g.category}</span>
-              <span>{g.readingTime}</span>
-              <span>Updated {formatDateReadable(g.updatedDate)}</span>
+              <span class="tag tag-accent">{g.data.category}</span>
+              <span>{g.data.readingTime}</span>
+              <span>Updated {formatDateReadable(g.data.updated)}</span>
             </div>
-            <h2 style="font-size:1.25rem;margin:0;">{g.title}</h2>
-            <p style="margin:0;font-size:0.93rem;">{g.excerpt}</p>
+            <h2 style="font-size:1.25rem;margin:0;">{g.data.title}</h2>
+            <p style="margin:0;font-size:0.93rem;">{g.data.excerpt || g.data.description}</p>
             <span style="font-size:0.88rem;font-weight:700;color:var(--accent);margin-top:auto;">Read guide →</span>
           </a>
         ))}

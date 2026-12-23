@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CompareWidget from '../../components/CompareWidget.astro';
+import LatestComparisons from '../../components/LatestComparisons.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import { POPULAR_COMPARISONS } from '../../lib/data';
 ---
@@ -29,7 +30,9 @@ import { POPULAR_COMPARISONS } from '../../lib/data';
       <CompareWidget
         sectionId="main-compare"
         initialIds={['oneplus-buds-4', 'noise-master-buds-2', 'nothing-ear-3a']}
-      />
+      >
+        <LatestComparisons slot="after-winner" compact limit={4} heading="Latest comparisons" />
+      </CompareWidget>
 
       <AdSlot slotKey="inContentMid" format="banner" />
 

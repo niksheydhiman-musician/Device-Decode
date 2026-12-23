@@ -1,9 +1,7 @@
 import categoriesRaw from '../data/categories.json';
 import earbudsRaw from '../data/earbuds/products.json';
-import guidesRaw from '../data/guides/guides.json';
-import blogRaw from '../data/blog/posts.json';
 import { scoreEarbud } from './scoring';
-import type { ContentArticle, EarbudProduct, ProductScoreCard } from './types';
+import type { EarbudProduct, ProductScoreCard } from './types';
 
 export interface ScoredEarbud extends EarbudProduct {
   scores: ProductScoreCard;
@@ -27,9 +25,6 @@ export const earbuds: ScoredEarbud[] = (earbudsRaw as EarbudProduct[]).map((p) =
   ...p,
   scores: scoreEarbud(p),
 }));
-
-export const guides = guidesRaw as ContentArticle[];
-export const blogPosts = blogRaw as ContentArticle[];
 
 export function getEarbudById(id: string): ScoredEarbud | undefined {
   return earbuds.find((e) => e.id === id || e.slug === id);

@@ -1,37 +1,42 @@
 ---
+import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import { SITE_CONFIG } from '../../config/site';
-import { blogPosts } from '../../lib/data';
+import { getPublishedBlogPosts } from '../../lib/content';
 import { formatDateReadable } from '../../lib/format';
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
+  const blogPosts = await getPublishedBlogPosts();
   return blogPosts.map((post) => ({
-    params: { slug: post.slug },
+    params: { slug: post.id },
     props: { post },
   }));
 }
 
 const { post } = Astro.props;
-const canonicalPath = `/blog/${post.slug}`;
-const morePosts = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
+const { Content } = await render(post);
+const allPosts = await getPublishedBlogPosts();
+const canonicalPath = `/blog/${post.id}`;
+const morePosts = allPosts.filter((p) => p.id !== post.id).slice(0, 3);
+const pageTitle = post.data.metaTitle || `${post.data.title} | devicedecode`;
 ---
 
 <BaseLayout
-  title={post.metaTitle}
-  description={post.description}
+  title={pageTitle}
+  description={post.data.description}
   canonicalPath={canonicalPath}
   ogType="article"
   breadcrumbs={[
     { name: 'Home', url: '/' },
     { name: 'Blog', url: '/blog' },
-    { name: post.title, url: canonicalPath },
+    { name: post.data.title, url: canonicalPath },
   ]}
   articleSchema={{
-    headline: post.title,
-    description: post.description,
-    datePublished: post.publishedDate,
-    dateModified: post.updatedDate,
+    headline: post.data.title,
+    description: post.data.description,
+    datePublished: post.data.date,
+    dateModified: post.data.updated,
     url: `${SITE_CONFIG.url}${canonicalPath}`,
   }}
 >
@@ -42,42 +47,35 @@ const morePosts = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
         <span>/</span>
         <a href="/blog">Blog</a>
         <span>/</span>
-        <span aria-current="page">{post.category}</span>
+        <span aria-current="page">{post.data.category}</span>
       </nav>
 
       <div class="prose">
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:0.82rem;color:var(--ink-subtle);margin-bottom:12px;">
-          <span class="tag tag-accent">{post.category}</span>
-          <span>Published {formatDateReadable(post.publishedDate)}</span>
-          <span>{post.readingTime}</span>
+          <span class="tag tag-accent">{post.data.category}</span>
+          <span>Published {formatDateReadable(post.data.date)}</span>
+          <span>Updated {formatDateReadable(post.data.updated)}</span>
+          <span>{post.data.readingTime}</span>
         </div>
 
-        <h1 style="font-size:clamp(1.9rem,3.6vw,2.75rem);">{post.title}</h1>
-        <p style="font-size:1.08rem;">{post.excerpt}</p>
+        <h1 style="font-size:clamp(1.9rem,3.6vw,2.75rem);">{post.data.title}</h1>
+        <p style="font-size:1.08rem;">{post.data.excerpt || post.data.description}</p>
 
-        <div class="callout">
-          <strong style="display:block;margin-bottom:6px;">Short version</strong>
-          <ul style="margin:0;padding-left:1.2rem;color:var(--ink);">
-            {post.keyTakeaways.map((t) => <li>{t}</li>)}
-          </ul>
-        </div>
+        {post.data.keyTakeaways.length > 0 && (
+          <div class="callout">
+            <strong style="display:block;margin-bottom:6px;">Short version</strong>
+            <ul style="margin:0;padding-left:1.2rem;color:var(--ink);">
+              {post.data.keyTakeaways.map((t) => <li>{t}</li>)}
+            </ul>
+          </div>
+        )}
 
-        {post.sections.map((sec) => (
-          <>
-            <h2>{sec.heading}</h2>
-            {sec.paragraphs.map((p) => <p>{p}</p>)}
-            {sec.bullets && (
-              <ul>
-                {sec.bullets.map((b) => <li>{b}</li>)}
-              </ul>
-            )}
-          </>
-        ))}
+        <Content />
 
-        {post.compareIds && post.compareIds.length >= 2 && (
+        {post.data.compareIds.length >= 2 && (
           <div class="card" style="margin-top:28px;background:var(--bg-tint);">
             <h3 style="margin-top:0;">Compare the models discussed</h3>
-            <a href={`/compare?ids=${encodeURIComponent(post.compareIds.join(','))}`} class="btn btn-primary btn-sm">
+            <a href={`/compare?ids=${encodeURIComponent(post.data.compareIds.join(','))}`} class="btn btn-primary btn-sm">
               Open comparison →
             </a>
           </div>
@@ -90,10 +88,10 @@ const morePosts = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
         <h2>More from the blog</h2>
         <div class="grid-3" style="margin-top:16px;">
           {morePosts.map((mp) => (
-            <a href={`/blog/${mp.slug}`} class="card card-hover">
-              <span style="font-size:0.78rem;color:var(--ink-subtle);">{mp.category}</span>
-              <h3 style="margin:4px 0 6px;font-size:1.04rem;">{mp.title}</h3>
-              <p style="margin:0;font-size:0.88rem;">{mp.excerpt}</p>
+            <a href={`/blog/${mp.id}`} class="card card-hover">
+              <span style="font-size:0.78rem;color:var(--ink-subtle);">{mp.data.category}</span>
+              <h3 style="margin:4px 0 6px;font-size:1.04rem;">{mp.data.title}</h3>
+              <p style="margin:0;font-size:0.88rem;">{mp.data.excerpt || mp.data.description}</p>
             </a>
           ))}
         </div>

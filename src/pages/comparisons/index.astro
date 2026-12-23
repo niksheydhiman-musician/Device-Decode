@@ -1,0 +1,206 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { getPublishedComparisons } from '../../lib/content';
+import { PRICE_BAND_LABELS, formatDateReadable } from '../../lib/format';
+import { PRIORITY_LABELS } from '../../lib/scoring';
+
+const comparisons = await getPublishedComparisons();
+const allBrands = Array.from(new Set(comparisons.flatMap((c) => c.brands))).sort((a, b) =>
+  a.localeCompare(b)
+);
+const allBands = ['under-2k', '2k-5k', '5k-15k', 'above-15k'] as const;
+const allUseCases = ['calls', 'music', 'gym', 'gaming', 'travel', 'battery'] as const;
+---
+
+<BaseLayout
+  title="Top Comparisons: Earbuds Side by Side in India | devicedecode"
+  description="Browse plain-language head-to-head earbud comparisons for buyers in India. Search and filter by brand, INR price band, and daily use case."
+  canonicalPath="/comparisons"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Top Comparisons', url: '/comparisons' },
+  ]}
+>
+  <section class="section-tight">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <span aria-current="page">Top Comparisons</span>
+      </nav>
+
+      <div class="section-head">
+        <div>
+          <h1 style="font-size:clamp(1.9rem,3.5vw,2.75rem);margin-bottom:8px;">Top Comparisons</h1>
+          <p>
+            Head-to-head matchups between close rivals sold in India, sorted newest first. Every verdict agrees with our transparent balanced score.
+          </p>
+        </div>
+        <a href="/compare" class="btn btn-primary btn-sm">Open compare tool</a>
+      </div>
+
+      {comparisons.length === 0 ? (
+        <div class="card" style="text-align:center;padding:36px 24px;">
+          <span class="tag tag-accent" style="margin-bottom:10px;">Coming soon</span>
+          <h2 style="font-size:1.35rem;margin:0 0 8px;">New head-to-head comparisons are being reviewed</h2>
+          <p style="max-width:52ch;margin:0 auto 18px;">
+            While our first batch is in draft review, you can still pick any 2 to 4 earbuds side by side and get an instant verdict right now.
+          </p>
+          <a href="/compare" class="btn btn-primary">Compare earbuds now</a>
+        </div>
+      ) : (
+        <>
+          <!-- Search and filters -->
+          <div class="card" style="margin-bottom:24px;">
+            <div class="grid-4" style="gap:12px;">
+              <label class="field-label">
+                <span>Search</span>
+                <input id="cmp-search" class="input" type="search" placeholder="Brand, model, matchup..." />
+              </label>
+
+              <label class="field-label">
+                <span>Brand</span>
+                <select id="cmp-brand" class="select">
+                  <option value="all">All brands</option>
+                  {allBrands.map((b) => (
+                    <option value={b.toLowerCase()}>{b}</option>
+                  ))}
+                </select>
+              </label>
+
+              <label class="field-label">
+                <span>Price band</span>
+                <select id="cmp-band" class="select">
+                  <option value="all">All INR budgets</option>
+                  {allBands.map((band) => (
+                    <option value={band}>{PRICE_BAND_LABELS[band]}</option>
+                  ))}
+                </select>
+              </label>
+
+              <label class="field-label">
+                <span>Use case</span>
+                <select id="cmp-usecase" class="select">
+                  <option value="all">All use cases</option>
+                  {allUseCases.map((uc) => (
+                    <option value={uc}>{PRIORITY_LABELS[uc]}</option>
+                  ))}
+                </select>
+              </label>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+              <span id="cmp-count" style="font-size:0.88rem;font-weight:700;color:var(--ink-muted);">
+                Showing {comparisons.length} of {comparisons.length} comparisons
+              </span>
+              <button id="cmp-reset" type="button" class="btn btn-ghost btn-sm">Reset filters</button>
+            </div>
+          </div>
+
+          <div class="grid-2" id="cmp-grid">
+            {comparisons.map((cmp) => {
+              const searchBlob = [
+                cmp.entry.data.title,
+                cmp.entry.data.description,
+                cmp.brands.join(' '),
+                cmp.products.map((p) => p.fullName).join(' '),
+                cmp.useCases.join(' '),
+              ]
+                .join(' ')
+                .toLowerCase();
+              return (
+                <a
+                  href={`/comparisons/${cmp.slug}`}
+                  class="card card-hover comparison-card"
+                  data-cmp-card
+                  data-search={searchBlob}
+                  data-brands={cmp.brands.map((b) => b.toLowerCase()).join('|')}
+                  data-bands={cmp.priceBands.join('|')}
+                  data-usecases={cmp.useCases.join('|')}
+                >
+                  <div class="comparison-card-meta">
+                    {cmp.priceBands[0] && (
+                      <span class="tag tag-accent">{PRICE_BAND_LABELS[cmp.priceBands[0]]}</span>
+                    )}
+                    {cmp.verdict.isClose && <span class="tag tag-claim">Close call</span>}
+                    <span>Updated {formatDateReadable(cmp.entry.data.updated)}</span>
+                  </div>
+                  <h2 class="comparison-card-title" style="font-size:1.25rem;">{cmp.entry.data.title}</h2>
+                  <p class="comparison-card-desc">{cmp.entry.data.description}</p>
+                  <div class="comparison-card-footer">
+                    <span class="comparison-card-winner">
+                      Balanced pick: <strong>{cmp.verdict.winner.product.model}</strong> ({cmp.verdict.winner.match.toFixed(1)}/10)
+                    </span>
+                    <span class="comparison-card-cta">Read comparison →</span>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+
+          <div id="cmp-empty" class="compare-empty-box" hidden style="margin-top:16px;">
+            No comparisons match your current filters. Try clearing one filter or open the full compare tool to pair any earbuds.
+          </div>
+        </>
+      )}
+
+      <AdSlot slotKey="inContentMid" format="banner" />
+    </div>
+  </section>
+
+  {comparisons.length > 0 && (
+    <script>
+      const searchEl = document.getElementById('cmp-search') as HTMLInputElement | null;
+      const brandEl = document.getElementById('cmp-brand') as HTMLSelectElement | null;
+      const bandEl = document.getElementById('cmp-band') as HTMLSelectElement | null;
+      const useCaseEl = document.getElementById('cmp-usecase') as HTMLSelectElement | null;
+      const resetEl = document.getElementById('cmp-reset') as HTMLButtonElement | null;
+      const countEl = document.getElementById('cmp-count');
+      const emptyEl = document.getElementById('cmp-empty');
+      const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-cmp-card]'));
+
+      function applyFilters() {
+        const q = (searchEl?.value || '').trim().toLowerCase();
+        const brand = brandEl?.value || 'all';
+        const band = bandEl?.value || 'all';
+        const uc = useCaseEl?.value || 'all';
+        let visible = 0;
+
+        for (const card of cards) {
+          const s = card.dataset.search || '';
+          const brands = (card.dataset.brands || '').split('|');
+          const bands = (card.dataset.bands || '').split('|');
+          const ucs = (card.dataset.usecases || '').split('|');
+          const match =
+            (!q || s.includes(q)) &&
+            (brand === 'all' || brands.includes(brand)) &&
+            (band === 'all' || bands.includes(band)) &&
+            (uc === 'all' || ucs.includes(uc));
+          card.hidden = !match;
+          if (match) visible += 1;
+        }
+
+        if (countEl) {
+          countEl.textContent = `Showing ${visible} of ${cards.length} comparisons`;
+        }
+        if (emptyEl) {
+          emptyEl.hidden = visible > 0;
+        }
+      }
+
+      [searchEl, brandEl, bandEl, useCaseEl].forEach((el) => {
+        el?.addEventListener('input', applyFilters);
+        el?.addEventListener('change', applyFilters);
+      });
+
+      resetEl?.addEventListener('click', () => {
+        if (searchEl) searchEl.value = '';
+        if (brandEl) brandEl.value = 'all';
+        if (bandEl) bandEl.value = 'all';
+        if (useCaseEl) useCaseEl.value = 'all';
+        applyFilters();
+      });
+    </script>
+  )}
+</BaseLayout>

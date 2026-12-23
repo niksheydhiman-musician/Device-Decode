@@ -1,0 +1,17 @@
+---
+import { renderVerdictHtml } from '../lib/compare-dom';
+import type { VerdictResult } from '../lib/compare-verdict';
+
+interface Props {
+  verdict: VerdictResult;
+  id?: string;
+  includeScoreBars?: boolean;
+}
+
+const { verdict, id = 'comparison-winner', includeScoreBars = true } = Astro.props;
+const winnerHtml = renderVerdictHtml(verdict, { includeScoreBars });
+---
+
+<div class="verdict-panel" id={id} aria-live="polite">
+  <div class="verdict-winner" data-verdict-output set:html={winnerHtml} />
+</div>

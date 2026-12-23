@@ -1,38 +1,46 @@
 ---
+import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import { SITE_CONFIG } from '../../config/site';
-import { getEarbudById, guides } from '../../lib/data';
+import { getEarbudById } from '../../lib/data';
+import { getPublishedGuides } from '../../lib/content';
 import { formatDateReadable } from '../../lib/format';
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
+  const guides = await getPublishedGuides();
   return guides.map((guide) => ({
-    params: { slug: guide.slug },
+    params: { slug: guide.id },
     props: { guide },
   }));
 }
 
 const { guide } = Astro.props;
-const related = (guide.relatedSlugs || []).map((id) => getEarbudById(id)).filter((x): x is NonNullable<typeof x> => Boolean(x));
-const canonicalPath = `/guides/${guide.slug}`;
-const otherGuides = guides.filter((g) => g.slug !== guide.slug).slice(0, 3);
+const { Content } = await render(guide);
+const allGuides = await getPublishedGuides();
+const related = guide.data.relatedProducts
+  .map((id) => getEarbudById(id))
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+const canonicalPath = `/guides/${guide.id}`;
+const otherGuides = allGuides.filter((g) => g.id !== guide.id).slice(0, 3);
+const pageTitle = guide.data.metaTitle || `${guide.data.title} | devicedecode`;
 ---
 
 <BaseLayout
-  title={guide.metaTitle}
-  description={guide.description}
+  title={pageTitle}
+  description={guide.data.description}
   canonicalPath={canonicalPath}
   ogType="article"
   breadcrumbs={[
     { name: 'Home', url: '/' },
     { name: 'Guides', url: '/guides' },
-    { name: guide.title, url: canonicalPath },
+    { name: guide.data.title, url: canonicalPath },
   ]}
   articleSchema={{
-    headline: guide.title,
-    description: guide.description,
-    datePublished: guide.publishedDate,
-    dateModified: guide.updatedDate,
+    headline: guide.data.title,
+    description: guide.data.description,
+    datePublished: guide.data.date,
+    dateModified: guide.data.updated,
     url: `${SITE_CONFIG.url}${canonicalPath}`,
   }}
 >
@@ -43,51 +51,39 @@ const otherGuides = guides.filter((g) => g.slug !== guide.slug).slice(0, 3);
         <span>/</span>
         <a href="/guides">Guides</a>
         <span>/</span>
-        <span aria-current="page">{guide.category}</span>
+        <span aria-current="page">{guide.data.category}</span>
       </nav>
 
       <div class="prose">
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:0.82rem;color:var(--ink-subtle);margin-bottom:12px;">
-          <span class="tag tag-accent">{guide.category}</span>
-          <span>{guide.readingTime}</span>
-          <span>Updated {formatDateReadable(guide.updatedDate)}</span>
+          <span class="tag tag-accent">{guide.data.category}</span>
+          <span>{guide.data.readingTime}</span>
+          <span>Updated {formatDateReadable(guide.data.updated)}</span>
         </div>
 
-        <h1 style="font-size:clamp(1.9rem,3.6vw,2.75rem);">{guide.title}</h1>
-        <p style="font-size:1.08rem;color:var(--ink-muted);">{guide.excerpt}</p>
+        <h1 style="font-size:clamp(1.9rem,3.6vw,2.75rem);">{guide.data.title}</h1>
+        <p style="font-size:1.08rem;color:var(--ink-muted);">{guide.data.excerpt || guide.data.description}</p>
 
-        <div class="callout" style="margin:24px 0;">
-          <strong style="display:block;margin-bottom:6px;">Key takeaways</strong>
-          <ul style="margin:0;padding-left:1.2rem;color:var(--ink);">
-            {guide.keyTakeaways.map((t) => <li>{t}</li>)}
-          </ul>
-        </div>
+        {guide.data.keyTakeaways.length > 0 && (
+          <div class="callout" style="margin:24px 0;">
+            <strong style="display:block;margin-bottom:6px;">Key takeaways</strong>
+            <ul style="margin:0;padding-left:1.2rem;color:var(--ink);">
+              {guide.data.keyTakeaways.map((t) => <li>{t}</li>)}
+            </ul>
+          </div>
+        )}
 
-        {guide.sections.map((sec, idx) => (
-          <>
-            <h2>{sec.heading}</h2>
-            {sec.paragraphs.map((p) => <p>{p}</p>)}
-            {sec.bullets && (
-              <ul>
-                {sec.bullets.map((b) => <li>{b}</li>)}
-              </ul>
-            )}
-            {sec.tip && (
-              <div class="callout callout-amber">
-                <strong>Quick tip:</strong> {sec.tip}
-              </div>
-            )}
-            {idx === 1 && <AdSlot slotKey="inContentTop" format="banner" />}
-          </>
-        ))}
+        <Content />
 
-        {guide.compareIds && guide.compareIds.length >= 2 && (
+        <AdSlot slotKey="inContentTop" format="banner" />
+
+        {guide.data.compareIds.length >= 2 && (
           <div class="card" style="margin-top:32px;background:var(--bg-tint);">
             <h3 style="margin-top:0;">Compare the models mentioned above</h3>
             <p style="font-size:0.92rem;margin-bottom:14px;">
-              Open these pairs side by side and rank your priorities in the Verdict panel.
+              Open these pairs side by side and tailor your priorities in the Winner section.
             </p>
-            <a href={`/compare?ids=${encodeURIComponent(guide.compareIds.join(','))}`} class="btn btn-primary btn-sm">
+            <a href={`/compare?ids=${encodeURIComponent(guide.data.compareIds.join(','))}`} class="btn btn-primary btn-sm">
               Open comparison →
             </a>
           </div>
@@ -113,10 +109,10 @@ const otherGuides = guides.filter((g) => g.slug !== guide.slug).slice(0, 3);
         <h2>More buying guides</h2>
         <div class="grid-3" style="margin-top:16px;">
           {otherGuides.map((og) => (
-            <a href={`/guides/${og.slug}`} class="card card-hover">
-              <span class="tag" style="margin-bottom:8px;">{og.category}</span>
-              <h3 style="margin:0 0 6px;font-size:1.04rem;">{og.title}</h3>
-              <p style="margin:0;font-size:0.88rem;">{og.excerpt}</p>
+            <a href={`/guides/${og.id}`} class="card card-hover">
+              <span class="tag" style="margin-bottom:8px;">{og.data.category}</span>
+              <h3 style="margin:0 0 6px;font-size:1.04rem;">{og.data.title}</h3>
+              <p style="margin:0;font-size:0.88rem;">{og.data.excerpt || og.data.description}</p>
             </a>
           ))}
         </div>

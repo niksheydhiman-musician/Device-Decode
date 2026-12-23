@@ -2,16 +2,23 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroScene from '../components/HeroScene.astro';
 import CompareWidget from '../components/CompareWidget.astro';
+import LatestComparisons from '../components/LatestComparisons.astro';
 import AdSlot from '../components/AdSlot.astro';
 import {
   POPULAR_COMPARISONS,
   SHOP_BY_NEED,
-  blogPosts,
   categories,
   earbuds,
-  guides,
 } from '../lib/data';
+import { getLatestComparisons, getPublishedBlogPosts, getPublishedGuides } from '../lib/content';
 import { formatDateReadable } from '../lib/format';
+
+const [guides, blogPosts, latestPreview] = await Promise.all([
+  getPublishedGuides(),
+  getPublishedBlogPosts(),
+  getLatestComparisons(1),
+]);
+const hasComparisons = latestPreview.length > 0;
 ---
 
 <BaseLayout
@@ -131,13 +138,13 @@ import { formatDateReadable } from '../lib/format';
 
       <div class="grid-3">
         {guides.slice(0, 3).map((g) => (
-          <a href={`/guides/${g.slug}`} class="card card-hover" style="display:flex;flex-direction:column;gap:10px;">
+          <a href={`/guides/${g.id}`} class="card card-hover" style="display:flex;flex-direction:column;gap:10px;">
             <div style="display:flex;gap:8px;align-items:center;font-size:0.78rem;color:var(--ink-subtle);">
-              <span class="tag">{g.category}</span>
-              <span>{g.readingTime}</span>
+              <span class="tag">{g.data.category}</span>
+              <span>{g.data.readingTime}</span>
             </div>
-            <h3 style="margin:0;font-size:1.08rem;">{g.title}</h3>
-            <p style="margin:0;font-size:0.9rem;">{g.excerpt}</p>
+            <h3 style="margin:0;font-size:1.08rem;">{g.data.title}</h3>
+            <p style="margin:0;font-size:0.9rem;">{g.data.excerpt || g.data.description}</p>
             <span style="font-size:0.85rem;font-weight:700;color:var(--accent);margin-top:auto;">Read guide →</span>
           </a>
         ))}
@@ -159,10 +166,10 @@ import { formatDateReadable } from '../lib/format';
 
       <div class="grid-3">
         {blogPosts.slice(0, 3).map((post) => (
-          <a href={`/blog/${post.slug}`} class="card card-hover" style="display:flex;flex-direction:column;gap:8px;">
-            <span style="font-size:0.78rem;color:var(--ink-subtle);">{post.category} · {formatDateReadable(post.publishedDate)}</span>
-            <h3 style="margin:0;font-size:1.05rem;">{post.title}</h3>
-            <p style="margin:0;font-size:0.9rem;">{post.excerpt}</p>
+          <a href={`/blog/${post.id}`} class="card card-hover" style="display:flex;flex-direction:column;gap:8px;">
+            <span style="font-size:0.78rem;color:var(--ink-subtle);">{post.data.category} · {formatDateReadable(post.data.date)}</span>
+            <h3 style="margin:0;font-size:1.05rem;">{post.data.title}</h3>
+            <p style="margin:0;font-size:0.9rem;">{post.data.excerpt || post.data.description}</p>
           </a>
         ))}
       </div>
@@ -198,4 +205,13 @@ import { formatDateReadable } from '../lib/format';
       </div>
     </div>
   </section>
+
+  <!-- Latest 4 comparisons just before the footer -->
+  {hasComparisons && (
+    <section class="section-tight" style="border-top:1px solid var(--border);">
+      <div class="container">
+        <LatestComparisons limit={4} heading="Latest comparisons" />
+      </div>
+    </section>
+  )}
 </BaseLayout>

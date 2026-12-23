@@ -1353,6 +1353,124 @@ body {
   color: var(--ink-subtle);
 }
 
+/* Top Comparisons directory & editorial pages */
+.comparison-dates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: 0.84rem;
+  color: var(--ink-subtle);
+}
+
+.comparison-bluf {
+  font-size: clamp(1.02rem, 2vw, 1.15rem);
+  line-height: 1.6;
+  color: var(--ink);
+  max-width: 70ch;
+  margin: 0 0 22px;
+  padding: 16px 20px;
+  border-left: 4px solid var(--accent);
+  background: var(--bg-elev);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.latest-comparisons-inline {
+  padding: 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+}
+
+.comparison-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.comparison-card[hidden] {
+  display: none;
+}
+
+.comparison-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--ink-subtle);
+}
+
+.comparison-card-title {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.comparison-card-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.comparison-card-footer {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.84rem;
+}
+
+.comparison-card-winner {
+  color: var(--ink-muted);
+}
+
+.comparison-card-cta {
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.faq-item {
+  padding: 14px 18px;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.faq-item p {
+  margin: 10px 0 0;
+  font-size: 0.94rem;
+}
+
+.comparison-actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--bg-tint);
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--border));
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

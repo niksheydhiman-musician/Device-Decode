@@ -32,6 +32,7 @@ export const SITE_CONFIG = {
 
   nav: [
     { label: 'Compare', href: '/compare' },
+    { label: 'Top Comparisons', href: '/comparisons' },
     { label: 'Earbuds', href: '/earbuds' },
     { label: 'Guides', href: '/guides' },
     { label: 'Blog', href: '/blog' },
@@ -43,6 +44,7 @@ export const SITE_CONFIG = {
       title: 'Explore',
       links: [
         { label: 'Compare earbuds', href: '/compare' },
+        { label: 'Top Comparisons', href: '/comparisons' },
         { label: 'All earbuds', href: '/earbuds' },
         { label: 'Buying guides', href: '/guides' },
         { label: 'Blog', href: '/blog' },

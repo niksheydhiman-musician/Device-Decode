@@ -1,0 +1,59 @@
+---
+import { getLatestComparisons } from '../lib/content';
+import { PRICE_BAND_LABELS, formatDateReadable } from '../lib/format';
+
+interface Props {
+  excludeSlug?: string;
+  limit?: number;
+  heading?: string;
+  eyebrow?: string;
+  compact?: boolean;
+}
+
+const {
+  excludeSlug,
+  limit = 4,
+  heading = 'Latest comparisons',
+  eyebrow = 'Top Comparisons',
+  compact = false,
+} = Astro.props;
+
+const items = await getLatestComparisons(limit, excludeSlug);
+---
+
+{items.length > 0 && (
+  <section class={compact ? 'latest-comparisons-inline' : 'latest-comparisons-section'} aria-label={heading}>
+    <div class="section-head" style="margin-bottom:16px;">
+      <div>
+        <span class="section-eyebrow">{eyebrow}</span>
+        {compact ? (
+          <h3 style="font-size:1.3rem;margin:0;">{heading}</h3>
+        ) : (
+          <h2 style="margin:0;">{heading}</h2>
+        )}
+      </div>
+      <a href="/comparisons" class="btn btn-secondary btn-sm">See all comparisons</a>
+    </div>
+
+    <div class="grid-2 latest-comparisons-grid">
+      {items.map((cmp) => (
+        <a href={`/comparisons/${cmp.slug}`} class="card card-hover comparison-card">
+          <div class="comparison-card-meta">
+            {cmp.priceBands[0] && (
+              <span class="tag tag-accent">{PRICE_BAND_LABELS[cmp.priceBands[0]]}</span>
+            )}
+            <span>Updated {formatDateReadable(cmp.entry.data.updated)}</span>
+          </div>
+          <h3 class="comparison-card-title">{cmp.entry.data.title}</h3>
+          <p class="comparison-card-desc">{cmp.entry.data.description}</p>
+          <div class="comparison-card-footer">
+            <span class="comparison-card-winner">
+              Balanced pick: <strong>{cmp.verdict.winner.product.model}</strong> ({cmp.verdict.winner.match.toFixed(1)}/10)
+            </span>
+            <span class="comparison-card-cta">Read →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+)}

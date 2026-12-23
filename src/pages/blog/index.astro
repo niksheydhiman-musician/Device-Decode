@@ -1,8 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AdSlot from '../../components/AdSlot.astro';
-import { blogPosts } from '../../lib/data';
+import { getPublishedBlogPosts } from '../../lib/content';
 import { formatDateReadable } from '../../lib/format';
+
+const blogPosts = await getPublishedBlogPosts();
 ---
 
 <BaseLayout
@@ -29,14 +31,14 @@ import { formatDateReadable } from '../../lib/format';
 
       <div class="grid-2">
         {blogPosts.map((post) => (
-          <a href={`/blog/${post.slug}`} class="card card-hover" style="display:flex;flex-direction:column;gap:10px;">
+          <a href={`/blog/${post.id}`} class="card card-hover" style="display:flex;flex-direction:column;gap:10px;">
             <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:0.8rem;color:var(--ink-subtle);">
-              <span class="tag tag-accent">{post.category}</span>
-              <span>{formatDateReadable(post.publishedDate)}</span>
-              <span>{post.readingTime}</span>
+              <span class="tag tag-accent">{post.data.category}</span>
+              <span>{formatDateReadable(post.data.date)}</span>
+              <span>{post.data.readingTime}</span>
             </div>
-            <h2 style="font-size:1.25rem;margin:0;">{post.title}</h2>
-            <p style="margin:0;font-size:0.93rem;">{post.excerpt}</p>
+            <h2 style="font-size:1.25rem;margin:0;">{post.data.title}</h2>
+            <p style="margin:0;font-size:0.93rem;">{post.data.excerpt || post.data.description}</p>
             <span style="font-size:0.88rem;font-weight:700;color:var(--accent);margin-top:auto;">Read post →</span>
           </a>
         ))}

@@ -1,11 +1,19 @@
 import type { APIRoute } from 'astro';
 import { SITE_CONFIG } from '../config/site';
-import { blogPosts, earbuds, guides } from '../lib/data';
+import { earbuds } from '../lib/data';
+import { getPublishedBlogPosts, getPublishedComparisons, getPublishedGuides } from '../lib/content';
 
-export const GET: APIRoute = () => {
+export const GET: APIRoute = async () => {
+  const [guides, blogPosts, comparisons] = await Promise.all([
+    getPublishedGuides(),
+    getPublishedBlogPosts(),
+    getPublishedComparisons(),
+  ]);
+
   const staticPaths = [
     '/',
     '/compare',
+    '/comparisons',
     '/earbuds',
     '/guides',
     '/blog',
@@ -22,8 +30,9 @@ export const GET: APIRoute = () => {
   const allUrls = [
     ...staticPaths.map((p) => ({ loc: `${SITE_CONFIG.url}${p}`, lastmod: SITE_CONFIG.lastDataChecked })),
     ...earbuds.map((e) => ({ loc: `${SITE_CONFIG.url}/earbuds/${e.slug}`, lastmod: e.dateChecked })),
-    ...guides.map((g) => ({ loc: `${SITE_CONFIG.url}/guides/${g.slug}`, lastmod: g.updatedDate })),
-    ...blogPosts.map((b) => ({ loc: `${SITE_CONFIG.url}/blog/${b.slug}`, lastmod: b.updatedDate })),
+    ...comparisons.map((c) => ({ loc: `${SITE_CONFIG.url}/comparisons/${c.slug}`, lastmod: c.entry.data.updated })),
+    ...guides.map((g) => ({ loc: `${SITE_CONFIG.url}/guides/${g.id}`, lastmod: g.data.updated })),
+    ...blogPosts.map((b) => ({ loc: `${SITE_CONFIG.url}/blog/${b.id}`, lastmod: b.data.updated })),
   ];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
