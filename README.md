@@ -1,4 +1,4 @@
-# devicedecode
+# nikspec
 
 Plain-language gadget comparison site for buyers in India. Earbuds are live first (26 current models across 4 INR budget bands), with a modular JSON structure ready for phones, watches, and other categories.
 
@@ -64,10 +64,10 @@ This repo includes `wrangler.jsonc` configured for Cloudflare Workers static ass
 ## Connect your custom domain
 
 1. In Cloudflare, open your `device-decode` Worker and go to **Settings** -> **Domains & Routes**.
-2. Click **Add** -> **Custom Domain** and type your domain (for example, `devicedecode.in`).
+2. Click **Add** -> **Custom Domain** and type your domain (for example, `nikspec.com`).
 3. If your domain DNS is already on Cloudflare, Cloudflare adds the DNS record and free SSL automatically.
 4. If your domain was bought elsewhere (GoDaddy, Namecheap, Hostinger, BigRock), add it to Cloudflare (free plan) and update nameservers at your registrar so Custom Domains can route and issue SSL automatically.
-5. Update `site` in `astro.config.mjs` and `url` in `src/config/site.ts` (plus the `Sitemap:` line in `public/robots.txt`) if your final domain is different from `https://devicedecode.in`. Push to `main`.
+5. Update `url` in `src/config/site.ts` (which also drives `astro.config.mjs`, canonical tags, `sitemap.xml`, and `robots.txt`) if your final domain ever changes from `https://nikspec.com`. Push to `main`.
 
 ## Google Search Console setup
 
@@ -75,7 +75,7 @@ This repo includes `wrangler.jsonc` configured for Cloudflare Workers static ass
 2. Choose the **HTML tag** verification method and copy the `content="..."` value.
 3. Open `src/config/site.ts` and paste that string into `googleSiteVerification`.
 4. Commit and push to `main`, wait for Cloudflare to deploy, then click **Verify** in Search Console.
-5. Submit your sitemap URL: `https://your-domain/sitemap.xml`.
+5. Submit your sitemap URL: `https://nikspec.com/sitemap.xml`.
 
 ## Google AdSense setup (kept OFF by default)
 

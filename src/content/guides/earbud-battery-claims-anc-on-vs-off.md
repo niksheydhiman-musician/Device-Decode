@@ -4,7 +4,7 @@ description: "How brands measure 50h to 140h battery claims, why ANC and LDAC sl
 date: "2026-12-20"
 updated: "2026-12-22"
 draft: false
-metaTitle: "Earbud Battery Claims Explained (ANC On vs Off) | devicedecode"
+metaTitle: "Earbud Battery Claims Explained (ANC On vs Off) | nikspec"
 category: "Buying Tips"
 readingTime: "4 min read"
 excerpt: "A bold 54h badge on the box usually means 50% volume, AAC, and ANC turned off. Check single-charge ANC-on hours first."

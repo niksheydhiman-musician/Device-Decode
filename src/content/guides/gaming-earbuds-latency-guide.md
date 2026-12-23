@@ -4,7 +4,7 @@ description: "Can wireless earbuds keep up with BGMI, COD Mobile, and Valorant? 
 date: "2026-12-20"
 updated: "2026-12-22"
 draft: false
-metaTitle: "Gaming Earbuds Guide: Latency (ms) Explained | devicedecode"
+metaTitle: "Gaming Earbuds Guide: Latency (ms) Explained | nikspec"
 category: "Use Case"
 readingTime: "4 min read"
 excerpt: "Low-latency mode cuts audio delay enough for casual BGMI and movies, though brand numbers only tell half the story."

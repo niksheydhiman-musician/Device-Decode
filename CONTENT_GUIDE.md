@@ -1,6 +1,6 @@
-# Content Guide for devicedecode
+# Content Guide for nikspec
 
-This guide explains how to add, edit, unpublish, and preview content on **devicedecode** in plain language. You do not need to know how to code.
+This guide explains how to add, edit, unpublish, and preview content on **nikspec** in plain language. You do not need to know how to code.
 
 ## Where your content lives
 
@@ -154,7 +154,7 @@ Write short paragraphs that get straight to the answer.
 
 ## What this means for buyers
 
-Share practical tips or observations backed by the specs on devicedecode.
+Share practical tips or observations backed by the specs on nikspec.
 ```
 
 *(Optional fields: `category`, `readingTime`, `keyTakeaways`, `compareIds`, `metaTitle`, `excerpt`.)*

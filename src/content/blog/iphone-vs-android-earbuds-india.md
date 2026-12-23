@@ -4,7 +4,7 @@ description: "What features stop working when you mix Apple AirPods with Android
 date: "2026-12-19"
 updated: "2026-12-22"
 draft: false
-metaTitle: "iPhone vs Android Earbuds Guide (India) | devicedecode Blog"
+metaTitle: "iPhone vs Android Earbuds Guide (India) | nikspec Blog"
 category: "Compatibility"
 readingTime: "4 min read"
 excerpt: "Any Bluetooth earbud connects to any phone. The real difference is which smart features quietly disappear."

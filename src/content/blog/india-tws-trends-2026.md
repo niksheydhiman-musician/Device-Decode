@@ -4,7 +4,7 @@ description: "Bluetooth 6.0 and 6.1 under ₹3,500, dual drivers below ₹3,000,
 date: "2026-12-21"
 updated: "2026-12-22"
 draft: false
-metaTitle: "India Earbuds Market Trends 2026 | devicedecode Blog"
+metaTitle: "India Earbuds Market Trends 2026 | nikspec Blog"
 category: "Market Notes"
 readingTime: "4 min read"
 excerpt: "Checking 26 current India models side by side revealed a few surprises about how fast budget earbuds caught up."

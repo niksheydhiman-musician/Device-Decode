@@ -4,7 +4,7 @@ description: "Plain-language guide to Bluetooth audio codecs for iPhone, Samsung
 date: "2026-12-20"
 updated: "2026-12-22"
 draft: false
-metaTitle: "Bluetooth Codecs Explained: SBC, AAC, LDAC, LHDC, aptX | devicedecode"
+metaTitle: "Bluetooth Codecs Explained: SBC, AAC, LDAC, LHDC, aptX | nikspec"
 category: "Audio Tech"
 readingTime: "6 min read"
 excerpt: "Before paying extra for LDAC or aptX Lossless, check whether your phone even speaks that codec."

@@ -1,10 +1,10 @@
 ---
-title: "Why every battery and ANC number on devicedecode says brand claim"
-description: "Our plain-language explanation of why devicedecode never invents star ratings or hides missing manufacturer data."
+title: "Why every battery and ANC number on nikspec says brand claim"
+description: "Our plain-language explanation of why nikspec never invents star ratings or hides missing manufacturer data."
 date: "2026-12-21"
 updated: "2026-12-22"
 draft: false
-metaTitle: "Why We Label Battery & ANC Specs as Brand Claims | devicedecode"
+metaTitle: "Why We Label Battery & ANC Specs as Brand Claims | nikspec"
 category: "Editorial"
 readingTime: "3 min read"
 excerpt: "Spec sheets are marketing promises tested in quiet labs. Calling them brand claims keeps comparisons honest."
@@ -22,7 +22,7 @@ compareIds:
 
 Spend five minutes comparing earbuds online in India and you will notice something strange. Half the sites show made-up 4.6-star badges with zero explanation. Worse, they quietly fill blank specs with guesses so every row looks complete.
 
-When we started devicedecode, we made one simple rule: if a brand did not publish a number, we write Not disclosed. And if a brand did publish a battery, ANC dB, or latency number, we label it clearly as a brand claim.
+When we started nikspec, we made one simple rule: if a brand did not publish a number, we write Not disclosed. And if a brand did publish a battery, ANC dB, or latency number, we label it clearly as a brand claim.
 
 ## How this helps you choose better
 

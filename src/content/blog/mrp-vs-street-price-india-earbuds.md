@@ -4,7 +4,7 @@ description: "How massive 60% to 80% discount tags work on Indian audio listings
 date: "2026-12-20"
 updated: "2026-12-22"
 draft: false
-metaTitle: "Earbud MRP vs Street Price in India | devicedecode Blog"
+metaTitle: "Earbud MRP vs Street Price in India | nikspec Blog"
 category: "Shopping Smart"
 readingTime: "3 min read"
 excerpt: "Seeing ₹9,990 crossed out down to ₹1,999 does not mean you just grabbed a flagship killer."
@@ -22,7 +22,7 @@ compareIds:
 
 On several budget audio brands in India, the printed MRP is set far higher than the product ever sells for. A pair selling at ₹1,599 may display an MRP of ₹4,499, and a ₹1,999 pair may display ₹9,990.
 
-That is why devicedecode scores Value for Money strictly against current INR selling price, never MRP.
+That is why nikspec scores Value for Money strictly against current INR selling price, never MRP.
 
 ## When discounts actually signal a real deal
 

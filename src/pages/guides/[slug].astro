@@ -23,7 +23,7 @@ const related = guide.data.relatedProducts
   .filter((x): x is NonNullable<typeof x> => Boolean(x));
 const canonicalPath = `/guides/${guide.id}`;
 const otherGuides = allGuides.filter((g) => g.id !== guide.id).slice(0, 3);
-const pageTitle = guide.data.metaTitle || `${guide.data.title} | devicedecode`;
+const pageTitle = guide.data.metaTitle || `${guide.data.title} | nikspec`;
 ---
 
 <BaseLayout

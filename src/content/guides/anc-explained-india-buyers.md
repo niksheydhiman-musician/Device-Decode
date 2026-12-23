@@ -4,7 +4,7 @@ description: "Learn how Active Noise Cancellation works, why a 55 dB box claim d
 date: "2026-12-20"
 updated: "2026-12-22"
 draft: false
-metaTitle: "ANC Explained for Buyers in India | devicedecode"
+metaTitle: "ANC Explained for Buyers in India | nikspec"
 category: "Basics"
 readingTime: "5 min read"
 excerpt: "Every box shouts 50 dB or 55 dB ANC now. Here is what those numbers actually mean in a noisy auto, metro, or open office."

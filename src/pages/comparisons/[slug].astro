@@ -32,7 +32,7 @@ const { entry, slug, products, pricesCheckedOn, verdict } = comparison;
 const { Content } = await render(entry);
 
 const canonicalPath = `/comparisons/${slug}`;
-const pageTitle = entry.data.metaTitle || `${entry.data.title} | devicedecode`;
+const pageTitle = entry.data.metaTitle || `${entry.data.title} | nikspec`;
 const compareHref = `/compare?ids=${encodeURIComponent(products.map((p) => p.id).join(','))}`;
 
 const payload: ComparableProduct[] = products.map((e) => ({

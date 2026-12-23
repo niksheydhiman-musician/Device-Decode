@@ -1,12 +1,12 @@
 export const SITE_CONFIG = {
-  name: 'devicedecode',
+  name: 'nikspec',
   tagline: 'Clear gadget comparisons for Indian buyers',
   description:
     'Compare earbuds sold in India side by side in plain language. Filter by INR budget, see brand-claimed specs clearly, and get an instant verdict based on your priorities.',
-  url: 'https://devicedecode.in',
+  url: 'https://nikspec.com',
   locale: 'en_IN',
   currency: 'INR',
-  contactEmail: 'hello@devicedecode.in',
+  contactEmail: 'hello@nikspec.com',
   lastDataChecked: '2026-12-22',
 
   // Google Search Console verification tag slot.

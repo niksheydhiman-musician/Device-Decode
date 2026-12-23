@@ -4,7 +4,7 @@ description: "Understand IPX4, IP54, IP55, and IP57 ratings for Indian gyms, mon
 date: "2026-12-20"
 updated: "2026-12-22"
 draft: false
-metaTitle: "Gym & Workout Earbuds Guide: IP Ratings Explained | devicedecode"
+metaTitle: "Gym & Workout Earbuds Guide: IP Ratings Explained | nikspec"
 category: "Use Case"
 readingTime: "4 min read"
 excerpt: "Sweat kills earbuds faster than drops do. Here is what those IP numbers really protect you from."

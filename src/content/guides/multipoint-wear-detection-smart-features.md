@@ -4,7 +4,7 @@ description: "Multipoint pairing, wear detection, wireless charging, spatial aud
 date: "2026-12-20"
 updated: "2026-12-22"
 draft: false
-metaTitle: "Earbud Smart Features: Multipoint, Wear Detection & More | devicedecode"
+metaTitle: "Earbud Smart Features: Multipoint, Wear Detection & More | nikspec"
 category: "Buying Tips"
 readingTime: "4 min read"
 excerpt: "Some features save frustration every single day. Others get tried once and switched off forever."
