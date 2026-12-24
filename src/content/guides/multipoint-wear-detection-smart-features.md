@@ -1,17 +1,17 @@
 ---
-title: "Smart earbud features worth paying for (and which ones to skip)"
-description: "Multipoint pairing, wear detection, wireless charging, spatial audio, and custom EQ: which features actually help daily life in India?"
-date: "2026-12-20"
-updated: "2026-12-22"
+title: Smart earbud features worth paying for (and which ones to skip)
+description: 'Multipoint pairing, wear detection, wireless charging, spatial audio, and custom EQ: which features actually help daily life in India?'
+date: 2026-12-20
+updated: 2026-12-24
 draft: false
-metaTitle: "Earbud Smart Features: Multipoint, Wear Detection & More | nikspec"
-category: "Buying Tips"
-readingTime: "4 min read"
-excerpt: "Some features save frustration every single day. Others get tried once and switched off forever."
+metaTitle: 'Earbud Smart Features: Multipoint, Wear Detection & More | nikspec'
+category: Buying Tips
+readingTime: 4 min read
+excerpt: Some features save frustration every single day. Others get tried once and switched off forever.
 keyTakeaways:
-  - "Worth it daily: dual-device multipoint, wear detection, find-my-buds chime, and custom EQ."
-  - "Nice to have: wireless charging, camera shutter tap, and live translation."
-  - "Often overhyped: head-tracked spatial audio for normal stereo playlists."
+  - 'Worth it daily: dual-device multipoint, wear detection, find-my-buds chime, and custom EQ.'
+  - 'Nice to have: wireless charging, camera shutter tap, and live translation.'
+  - 'Often overhyped: head-tracked spatial audio for normal stereo playlists.'
 relatedProducts:
   - oneplus-nord-buds-4
   - nothing-ear-3a
