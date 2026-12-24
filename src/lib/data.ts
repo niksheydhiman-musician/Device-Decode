@@ -21,10 +21,148 @@ export interface CategoryMeta {
 
 export const categories = categoriesRaw as CategoryMeta[];
 
-export const earbuds: ScoredEarbud[] = (earbudsRaw as EarbudProduct[]).map((p) => ({
-  ...p,
-  scores: scoreEarbud(p),
-}));
+function toNumOrNull(value: unknown): number | null {
+  if (value === null || value === undefined || value === '') return null;
+  const num = typeof value === 'number' ? value : Number(value);
+  return Number.isFinite(num) ? num : null;
+}
+
+function toBoolOrNull(value: unknown): boolean | null {
+  if (value === null || value === undefined || value === '' || value === 'null') return null;
+  if (typeof value === 'boolean') return value;
+  if (value === 'true') return true;
+  if (value === 'false') return false;
+  return null;
+}
+
+function toStrOrNull(value: unknown): string | null {
+  if (typeof value !== 'string') return null;
+  const trimmed = value.trim();
+  return trimmed.length > 0 ? trimmed : null;
+}
+
+function toStr(value: unknown, fallback = 'Not disclosed'): string {
+  return toStrOrNull(value) ?? fallback;
+}
+
+function toStrList(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return value.map((item) => (typeof item === 'string' ? item.trim() : '')).filter(Boolean);
+}
+
+function toStrListOrNull(value: unknown): string[] | null {
+  const items = toStrList(value);
+  return items.length > 0 ? items : null;
+}
+
+/**
+ * Normalizes raw JSON entries so omitted optional fields (for example when saved
+ * by Sveltia CMS with omit_empty_optional_fields: true) behave identically to
+ * explicit null values across scoring, comparisons, and product pages.
+ */
+export function normalizeEarbud(raw: Partial<EarbudProduct>): EarbudProduct {
+  const rs = (raw.specs ?? {}) as Partial<EarbudProduct['specs']>;
+  const ranc = (rs.anc ?? {}) as Partial<EarbudProduct['specs']['anc']>;
+  const rmics = (rs.mics ?? {}) as Partial<EarbudProduct['specs']['mics']>;
+  const rbat = (rs.battery ?? {}) as Partial<EarbudProduct['specs']['battery']>;
+  const rchg = (rs.charging ?? {}) as Partial<EarbudProduct['specs']['charging']>;
+  const rgam = (rs.gaming ?? {}) as Partial<EarbudProduct['specs']['gaming']>;
+  const secondarySourceUrl = toStrOrNull(raw.secondarySourceUrl);
+
+  return {
+    id: toStr(raw.id, ''),
+    slug: toStr(raw.slug, toStr(raw.id, '')),
+    category: 'earbuds',
+    brand: toStr(raw.brand, ''),
+    model: toStr(raw.model, ''),
+    fullName: toStr(raw.fullName, ''),
+    launchDate: toStr(raw.launchDate),
+    priceInr: toNumOrNull(raw.priceInr) ?? 0,
+    priceDisplay: toStr(raw.priceDisplay, ''),
+    mrpInr: toNumOrNull(raw.mrpInr),
+    priceBand: (raw.priceBand ?? 'under-2k') as EarbudProduct['priceBand'],
+    accentHex: toStr(raw.accentHex, '#1F2937'),
+    caseHex: toStr(raw.caseHex, '#2D3748'),
+    shortTagline: toStr(raw.shortTagline, ''),
+    needs: toStrList(raw.needs) as EarbudProduct['needs'],
+    pros: toStrList(raw.pros),
+    limits: toStrList(raw.limits),
+    whoShouldBuy: toStr(raw.whoShouldBuy, ''),
+    alternatives: toStrList(raw.alternatives),
+    sourceUrl: toStr(raw.sourceUrl, ''),
+    sourceName: toStr(raw.sourceName, ''),
+    ...(secondarySourceUrl ? { secondarySourceUrl } : {}),
+    amazonUrl: toStrOrNull(raw.amazonUrl) ?? '',
+    flipkartUrl: toStrOrNull(raw.flipkartUrl) ?? '',
+    dateChecked: toStr(raw.dateChecked, ''),
+    specs: {
+      formFactor: toStr(rs.formFactor),
+      formStyle: (rs.formStyle ?? 'stem') as EarbudProduct['specs']['formStyle'],
+      driverSizeMm: toNumOrNull(rs.driverSizeMm),
+      driverType: toStr(rs.driverType),
+      hasDualDriver: Boolean(rs.hasDualDriver ?? false),
+      bluetoothVersion: toStrOrNull(rs.bluetoothVersion),
+      codecs: toStrListOrNull(rs.codecs),
+      anc: {
+        supported: Boolean(ranc.supported ?? false),
+        type: toStr(ranc.type, ranc.supported ? 'Active noise cancellation' : 'None'),
+        claimedDb: toNumOrNull(ranc.claimedDb),
+        adaptive: Boolean(ranc.adaptive ?? false),
+      },
+      transparencyMode: toBoolOrNull(rs.transparencyMode),
+      transparencyNote: toStr(rs.transparencyNote),
+      mics: {
+        count: toNumOrNull(rmics.count),
+        callNoiseReduction: toStr(rmics.callNoiseReduction),
+        hasBoneConductionOrVpu: Boolean(rmics.hasBoneConductionOrVpu ?? false),
+      },
+      battery: {
+        budsAncOffHours: toNumOrNull(rbat.budsAncOffHours),
+        totalAncOffHours: toNumOrNull(rbat.totalAncOffHours),
+        budsAncOnHours: toNumOrNull(rbat.budsAncOnHours),
+        totalAncOnHours: toNumOrNull(rbat.totalAncOnHours),
+        note: toStr(rbat.note, 'Brand claim.'),
+      },
+      charging: {
+        fullChargeMinutes: toNumOrNull(rchg.fullChargeMinutes),
+        chargingTimeText: toStr(rchg.chargingTimeText),
+        fastChargeText: toStr(rchg.fastChargeText),
+        fastChargeMinutesForHours: toNumOrNull(rchg.fastChargeMinutesForHours),
+        wirelessCharging: Boolean(rchg.wirelessCharging ?? false),
+      },
+      gaming: {
+        gamingMode: toBoolOrNull(rgam.gamingMode),
+        latencyMs: toNumOrNull(rgam.latencyMs),
+        note: toStr(rgam.note),
+      },
+      multipoint: toBoolOrNull(rs.multipoint),
+      multipointNote: toStr(rs.multipointNote),
+      appSupport: toBoolOrNull(rs.appSupport),
+      appAndEq: toStr(rs.appAndEq),
+      customEq: toBoolOrNull(rs.customEq),
+      spatialAudio: toBoolOrNull(rs.spatialAudio),
+      spatialAudioNote: toStr(rs.spatialAudioNote),
+      wearDetection: toBoolOrNull(rs.wearDetection),
+      controls: toStr(rs.controls),
+      ipRating: toStrOrNull(rs.ipRating),
+      ipDustRating: toNumOrNull(rs.ipDustRating),
+      ipWaterRating: toNumOrNull(rs.ipWaterRating),
+      weightPerBudG: toNumOrNull(rs.weightPerBudG),
+      weightCaseG: toNumOrNull(rs.weightCaseG),
+      weightDisplay: toStr(rs.weightDisplay),
+      colours: toStrListOrNull(rs.colours),
+      warranty: toStr(rs.warranty),
+    },
+  };
+}
+
+export const earbuds: ScoredEarbud[] = (earbudsRaw as Partial<EarbudProduct>[]).map((raw) => {
+  const p = normalizeEarbud(raw);
+  return {
+    ...p,
+    scores: scoreEarbud(p),
+  };
+});
 
 export function getEarbudById(id: string): ScoredEarbud | undefined {
   return earbuds.find((e) => e.id === id || e.slug === id);

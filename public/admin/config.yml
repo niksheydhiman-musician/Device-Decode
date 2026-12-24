@@ -5,6 +5,9 @@ backend:
 
 output:
   omit_empty_optional_fields: true
+  json:
+    indent_style: space
+    indent_size: 2
 
 media_folder: public/images/uploads
 public_folder: /images/uploads
@@ -556,3 +559,553 @@ collections:
         name: body
         widget: markdown
         required: false
+
+  - name: earbuds
+    label: Earbuds
+    label_singular: Earbud
+    file: src/data/earbuds/products.json
+    format: json
+    create: true
+    identifier_field: id
+    summary: "{{fullName}} ({{priceDisplay}})"
+    search_fields:
+      - fullName
+      - brand
+      - model
+      - id
+      - priceBand
+    editor:
+      preview: false
+    fields:
+      - label: Product ID
+        name: id
+        widget: string
+        required: true
+        unique: true
+        pattern:
+          - "^[a-z0-9-]+$"
+          - "Use lowercase letters, numbers, and hyphens only."
+        hint: Unique kebab-case ID (for example oneplus-buds-4).
+      - label: URL Slug
+        name: slug
+        widget: string
+        required: true
+        unique: true
+        pattern:
+          - "^[a-z0-9-]+$"
+          - "Use lowercase letters, numbers, and hyphens only."
+        hint: Usually identical to Product ID.
+      - label: Category
+        name: category
+        widget: select
+        required: true
+        default: earbuds
+        options:
+          - label: Earbuds
+            value: earbuds
+      - label: Brand
+        name: brand
+        widget: string
+        required: true
+      - label: Model
+        name: model
+        widget: string
+        required: true
+      - label: Full Name
+        name: fullName
+        widget: string
+        required: true
+        hint: Shown in titles, cards, and comparisons.
+      - label: Launch Date
+        name: launchDate
+        widget: string
+        required: true
+        default: "Not disclosed"
+        hint: "Examples: \"Mar 2025\", \"2026\", or \"Not disclosed\"."
+      - label: Price (INR)
+        name: priceInr
+        widget: number
+        value_type: int
+        min: 0
+        required: true
+        hint: Numeric street price used for filters, budgets, and scoring.
+      - label: Price Display
+        name: priceDisplay
+        widget: string
+        required: true
+        hint: Formatted price text (for example "₹3,499" or "₹1,399 to ₹1,699").
+      - label: MRP (INR)
+        name: mrpInr
+        widget: number
+        value_type: int
+        min: 0
+        required: false
+        hint: Optional list MRP in INR. Leave blank if unknown.
+      - label: Price Band
+        name: priceBand
+        widget: select
+        required: true
+        options:
+          - label: "Under ₹2,000"
+            value: under-2k
+          - label: "₹2,000 to ₹5,000"
+            value: 2k-5k
+          - label: "₹5,000 to ₹15,000"
+            value: 5k-15k
+          - label: "Above ₹15,000"
+            value: above-15k
+      - label: Accent Colour (Hex)
+        name: accentHex
+        widget: color
+        required: true
+        default: "#1F2937"
+        allow_input: true
+      - label: Case Colour (Hex)
+        name: caseHex
+        widget: color
+        required: true
+        default: "#2D3748"
+        allow_input: true
+      - label: Short Tagline
+        name: shortTagline
+        widget: string
+        required: true
+        hint: One-line plain-language summary.
+      - label: Use Cases (Needs)
+        name: needs
+        widget: select
+        multiple: true
+        required: true
+        options:
+          - label: Calls
+            value: calls
+          - label: Music
+            value: music
+          - label: Gym & sweat
+            value: gym
+          - label: Gaming
+            value: gaming
+          - label: Travel & ANC
+            value: travel
+          - label: Battery life
+            value: battery
+      - label: Pros
+        name: pros
+        widget: list
+        required: true
+        summary: "{{fields.item}}"
+        field:
+          label: Pro
+          name: item
+          widget: string
+      - label: Limits to Know
+        name: limits
+        widget: list
+        required: true
+        summary: "{{fields.item}}"
+        field:
+          label: Limit
+          name: item
+          widget: string
+      - label: Who Should Buy It
+        name: whoShouldBuy
+        widget: text
+        required: true
+      - label: Close Alternatives (Product IDs)
+        name: alternatives
+        widget: list
+        required: false
+        summary: "{{fields.item}}"
+        hint: Enter existing earbud IDs (for example cmf-buds-2-plus).
+        field:
+          label: Product ID
+          name: item
+          widget: string
+      - label: Primary Source URL
+        name: sourceUrl
+        widget: string
+        required: true
+        hint: Official brand specification page URL.
+      - label: Primary Source Name
+        name: sourceName
+        widget: string
+        required: true
+        hint: "Example: \"OnePlus India official page\"."
+      - label: Secondary Source URL
+        name: secondarySourceUrl
+        widget: string
+        required: false
+        hint: Optional cross-check India listing URL.
+      - label: Amazon Affiliate URL
+        name: amazonUrl
+        widget: string
+        required: false
+        hint: Leave blank to hide the Amazon button. Commissions never affect scores.
+      - label: Flipkart Affiliate URL
+        name: flipkartUrl
+        widget: string
+        required: false
+        hint: Leave blank to hide the Flipkart button. Commissions never affect scores.
+      - label: Date Checked
+        name: dateChecked
+        widget: datetime
+        required: true
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        format: "YYYY-MM-DD"
+        picker_utc: true
+      - label: Specifications
+        name: specs
+        widget: object
+        required: true
+        collapsed: false
+        fields:
+          - label: Form Factor
+            name: formFactor
+            widget: string
+            required: true
+            hint: "Example: \"In-ear stem (sealed)\"."
+          - label: Illustration Form Style
+            name: formStyle
+            widget: select
+            required: true
+            options:
+              - label: Stem
+                value: stem
+              - label: Stemless
+                value: stemless
+              - label: Open-fit
+                value: open-fit
+              - label: Blade
+                value: blade
+          - label: Driver Size (mm)
+            name: driverSizeMm
+            widget: number
+            value_type: float
+            min: 0
+            required: false
+            hint: Leave blank if not disclosed.
+          - label: Driver Type
+            name: driverType
+            widget: string
+            required: true
+            default: "Not disclosed"
+          - label: Dual Driver
+            name: hasDualDriver
+            widget: boolean
+            required: true
+            default: false
+          - label: Bluetooth Version
+            name: bluetoothVersion
+            widget: string
+            required: false
+            hint: "Example: \"5.4\". Leave blank if not disclosed."
+          - label: Audio Codecs
+            name: codecs
+            widget: list
+            required: false
+            summary: "{{fields.item}}"
+            hint: "Examples: SBC, AAC, LDAC, LHDC 5.0. Leave empty if not disclosed."
+            field:
+              label: Codec
+              name: item
+              widget: string
+          - label: Active Noise Cancellation (ANC)
+            name: anc
+            widget: object
+            required: true
+            collapsed: false
+            fields:
+              - label: ANC Supported
+                name: supported
+                widget: boolean
+                required: true
+                default: false
+              - label: ANC Type
+                name: type
+                widget: string
+                required: true
+                default: "None"
+                hint: "Examples: \"Hybrid ANC\", \"Adaptive ANC\", or \"None\"."
+              - label: Claimed ANC Depth (dB)
+                name: claimedDb
+                widget: number
+                value_type: int
+                min: 0
+                required: false
+                hint: Brand claim only. Leave blank if not disclosed.
+              - label: Adaptive ANC
+                name: adaptive
+                widget: boolean
+                required: true
+                default: false
+          - label: Transparency Mode
+            name: transparencyMode
+            widget: select
+            required: true
+            default: null
+            options:
+              - label: "Yes"
+                value: true
+              - label: "No"
+                value: false
+              - label: "Unknown (Not disclosed)"
+                value: null
+          - label: Transparency Mode Note
+            name: transparencyNote
+            widget: string
+            required: true
+            default: "Not disclosed"
+          - label: Microphones & Calls
+            name: mics
+            widget: object
+            required: true
+            collapsed: false
+            fields:
+              - label: Mic Count (Total)
+                name: count
+                widget: number
+                value_type: int
+                min: 0
+                required: false
+                hint: Leave blank if not disclosed.
+              - label: Call Noise Reduction
+                name: callNoiseReduction
+                widget: string
+                required: true
+                default: "Not disclosed"
+              - label: Bone Conduction or VPU
+                name: hasBoneConductionOrVpu
+                widget: boolean
+                required: true
+                default: false
+          - label: Battery (Brand Claims)
+            name: battery
+            widget: object
+            required: true
+            collapsed: false
+            fields:
+              - label: Buds Playback, ANC Off (hours)
+                name: budsAncOffHours
+                widget: number
+                value_type: float
+                min: 0
+                required: false
+              - label: Total Playback w/ Case, ANC Off (hours)
+                name: totalAncOffHours
+                widget: number
+                value_type: float
+                min: 0
+                required: false
+              - label: Buds Playback, ANC On (hours)
+                name: budsAncOnHours
+                widget: number
+                value_type: float
+                min: 0
+                required: false
+              - label: Total Playback w/ Case, ANC On (hours)
+                name: totalAncOnHours
+                widget: number
+                value_type: float
+                min: 0
+                required: false
+              - label: Battery Note
+                name: note
+                widget: text
+                required: true
+                default: "Brand claim."
+          - label: Charging
+            name: charging
+            widget: object
+            required: true
+            collapsed: false
+            fields:
+              - label: Full Charge Time (minutes)
+                name: fullChargeMinutes
+                widget: number
+                value_type: int
+                min: 0
+                required: false
+              - label: Charging Time Text
+                name: chargingTimeText
+                widget: string
+                required: true
+                default: "Not disclosed"
+              - label: Fast Charging Text
+                name: fastChargeText
+                widget: string
+                required: true
+                default: "Not disclosed"
+              - label: Fast Charge Hours (per quick charge)
+                name: fastChargeMinutesForHours
+                widget: number
+                value_type: float
+                min: 0
+                required: false
+                hint: Numeric hours gained from a quick charge (used for battery score).
+              - label: Wireless Charging
+                name: wirelessCharging
+                widget: boolean
+                required: true
+                default: false
+          - label: Gaming & Latency
+            name: gaming
+            widget: object
+            required: true
+            collapsed: false
+            fields:
+              - label: Dedicated Gaming Mode
+                name: gamingMode
+                widget: select
+                required: true
+                default: null
+                options:
+                  - label: "Yes"
+                    value: true
+                  - label: "No"
+                    value: false
+                  - label: "Unknown (Not disclosed)"
+                    value: null
+              - label: Claimed Latency (ms)
+                name: latencyMs
+                widget: number
+                value_type: int
+                min: 0
+                required: false
+                hint: Brand claim only. Leave blank if not disclosed.
+              - label: Gaming Note
+                name: note
+                widget: string
+                required: true
+                default: "Not disclosed"
+          - label: Multipoint Connectivity
+            name: multipoint
+            widget: select
+            required: true
+            default: null
+            options:
+              - label: "Yes"
+                value: true
+              - label: "No"
+                value: false
+              - label: "Unknown (Not disclosed)"
+                value: null
+          - label: Multipoint Note
+            name: multipointNote
+            widget: string
+            required: true
+            default: "Not disclosed"
+          - label: Companion App Support
+            name: appSupport
+            widget: select
+            required: true
+            default: null
+            options:
+              - label: "Yes"
+                value: true
+              - label: "No"
+                value: false
+              - label: "Unknown (Not disclosed)"
+                value: null
+          - label: App & EQ Details
+            name: appAndEq
+            widget: string
+            required: true
+            default: "Not disclosed"
+          - label: Custom EQ
+            name: customEq
+            widget: select
+            required: true
+            default: null
+            options:
+              - label: "Yes"
+                value: true
+              - label: "No"
+                value: false
+              - label: "Unknown (Not disclosed)"
+                value: null
+          - label: Spatial Audio
+            name: spatialAudio
+            widget: select
+            required: true
+            default: null
+            options:
+              - label: "Yes"
+                value: true
+              - label: "No"
+                value: false
+              - label: "Unknown (Not disclosed)"
+                value: null
+          - label: Spatial Audio Note
+            name: spatialAudioNote
+            widget: string
+            required: true
+            default: "Not disclosed"
+          - label: Wear Detection
+            name: wearDetection
+            widget: select
+            required: true
+            default: null
+            options:
+              - label: "Yes"
+                value: true
+              - label: "No"
+                value: false
+              - label: "Unknown (Not disclosed)"
+                value: null
+          - label: Controls
+            name: controls
+            widget: string
+            required: true
+            default: "Not disclosed"
+          - label: IP Rating Text
+            name: ipRating
+            widget: string
+            required: false
+            hint: "Examples: \"IP55 (buds)\", \"IPX4\". Leave blank if not disclosed."
+          - label: IP Dust Rating (0 to 6)
+            name: ipDustRating
+            widget: number
+            value_type: int
+            min: 0
+            max: 6
+            required: false
+            hint: Leave blank for X (for example IPX5).
+          - label: IP Water Rating (0 to 9)
+            name: ipWaterRating
+            widget: number
+            value_type: int
+            min: 0
+            max: 9
+            required: false
+          - label: Weight per Bud (g)
+            name: weightPerBudG
+            widget: number
+            value_type: float
+            min: 0
+            required: false
+          - label: Case Weight (g)
+            name: weightCaseG
+            widget: number
+            value_type: float
+            min: 0
+            required: false
+          - label: Weight Display Text
+            name: weightDisplay
+            widget: string
+            required: true
+            default: "Not disclosed"
+          - label: Colours
+            name: colours
+            widget: list
+            required: false
+            summary: "{{fields.item}}"
+            field:
+              label: Colour
+              name: item
+              widget: string
+          - label: Warranty
+            name: warranty
+            widget: string
+            required: true
+            default: "1 year"
