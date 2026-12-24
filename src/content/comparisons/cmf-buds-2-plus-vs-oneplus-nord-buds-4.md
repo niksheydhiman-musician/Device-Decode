@@ -1,13 +1,13 @@
 ---
-title: "CMF Buds 2 Plus vs OnePlus Nord Buds 4"
-description: "CMF Buds 2 Plus (₹3,299) vs OnePlus Nord Buds 4 (₹3,499): LDAC and 61.5h battery claim against Bluetooth 6.1, lighter disclosed fit, and transparency mode."
-date: "2026-12-23"
-updated: "2026-12-23"
-draft: true
+title: CMF Buds 2 Plus vs OnePlus Nord Buds 4
+description: 'CMF Buds 2 Plus (₹3,299) vs OnePlus Nord Buds 4 (₹3,499): LDAC and 61.5h battery claim against Bluetooth 6.1, lighter disclosed fit, and transparency mode.'
+date: 2026-12-23
+updated: 2026-12-23
+draft: false
 products:
   - cmf-buds-2-plus
   - oneplus-nord-buds-4
-bluf: "CMF Buds 2 Plus wins our balanced comparison at 8.8 versus 8.2 for the OnePlus Nord Buds 4, and costs ₹200 less at ₹3,299. Pick CMF if you want LDAC audio, a massive 61.5-hour claimed ANC-off battery, very quick 10-minute charging (8.5h claimed), and Nothing X personal EQ. Pick the OnePlus Nord Buds 4 if you want transparency mode, Microsoft Swift Pair for Windows laptops, disclosed ANC-on battery numbers (27h total), and a light 4.3 g per bud weight."
+bluf: CMF Buds 2 Plus wins our balanced comparison at 8.8 versus 8.2 for the OnePlus Nord Buds 4, and costs ₹200 less at ₹3,299. Pick CMF if you want LDAC audio, a massive 61.5-hour claimed ANC-off battery, very quick 10-minute charging (8.5h claimed), and Nothing X personal EQ. Pick the OnePlus Nord Buds 4 if you want transparency mode, Microsoft Swift Pair for Windows laptops, disclosed ANC-on battery numbers (27h total), and a light 4.3 g per bud weight.
 useCases:
   - music
   - calls
@@ -15,16 +15,16 @@ useCases:
   - gym
 whoShouldBuy:
   - productId: cmf-buds-2-plus
-    reason: "Buy the CMF Buds 2 Plus if you stream music over LDAC on Android, hate frequent charging, and want Audiodo Personal Sound inside the Nothing X app for ₹3,299."
+    reason: Buy the CMF Buds 2 Plus if you stream music over LDAC on Android, hate frequent charging, and want Audiodo Personal Sound inside the Nothing X app for ₹3,299.
   - productId: oneplus-nord-buds-4
-    reason: "Buy the OnePlus Nord Buds 4 if you pair with a Windows laptop via Swift Pair, want confirmed transparency mode, and prefer clear 4.3 g weight and 27h ANC-on battery disclosures."
+    reason: Buy the OnePlus Nord Buds 4 if you pair with a Windows laptop via Swift Pair, want confirmed transparency mode, and prefer clear 4.3 g weight and 27h ANC-on battery disclosures.
 faq:
-  - question: "Which one is better for long flights or multi-day trips?"
-    answer: "On paper, CMF Buds 2 Plus claims 14 hours per bud and 61.5 hours total with ANC off, plus 8.5 hours from a 10-minute charge. However, CMF does not disclose ANC-on runtime, whereas OnePlus clearly states 6.5 hours / 27 hours with ANC on."
-  - question: "Do both support high-resolution Bluetooth codecs?"
-    answer: "No. CMF Buds 2 Plus lists LDAC alongside SBC and AAC. The OnePlus Nord Buds 4 specs page lists only SBC and AAC."
-  - question: "How do they compare for workouts?"
-    answer: "Both carry an IP55 rating for dust and sweat protection on the buds. CMF adds an IPX2 splash rating for the case, while OnePlus discloses an exact 4.3 g weight per bud."
+  - question: Which one is better for long flights or multi-day trips?
+    answer: On paper, CMF Buds 2 Plus claims 14 hours per bud and 61.5 hours total with ANC off, plus 8.5 hours from a 10-minute charge. However, CMF does not disclose ANC-on runtime, whereas OnePlus clearly states 6.5 hours / 27 hours with ANC on.
+  - question: Do both support high-resolution Bluetooth codecs?
+    answer: No. CMF Buds 2 Plus lists LDAC alongside SBC and AAC. The OnePlus Nord Buds 4 specs page lists only SBC and AAC.
+  - question: How do they compare for workouts?
+    answer: Both carry an IP55 rating for dust and sweat protection on the buds. CMF adds an IPX2 splash rating for the case, while OnePlus discloses an exact 4.3 g weight per bud.
 ---
 
 ## Why CMF pulls ahead on paper
