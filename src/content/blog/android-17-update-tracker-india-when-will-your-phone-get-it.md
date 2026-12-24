@@ -9,11 +9,11 @@ category: Mobile
 readingTime: 3 min read
 excerpt: Android 17 is already rolling out in India. Eligible Google Pixel phones have had it since 16 June 2026, and Samsung, Xiaomi, OnePlus, Oppo, Realme, Vivo, iQOO, Motorola and Nothing have all started on their own versions.
 keyTakeaways:
-  - • Android 17 is rolling out in India. Eligible Google Pixel phones, Pixel 6 and newer, have had it since 16 June 2026.
-  - • Each brand uses its own name for Android 17. Samsung has One UI 9, Xiaomi has HyperOS 4, OnePlus, Oppo and Realme use ColorOS 17, Vivo and iQOO use OriginOS 7, and Nothing has Nothing OS 5.0.
-  - • Your Android 17 date depends on your brand and model. As of 24 December 2026, several brands have rollouts planned into early 2027.
-  - • OnePlus phones see a big change with Android 17. ColorOS 17 replaces OxygenOS.
-  - • To check for Android 17, open Settings and look for Software update or System update. Back up your phone before you install it.
+  - Android 17 is rolling out in India. Eligible Google Pixel phones, Pixel 6 and newer, have had it since 16 June 2026.
+  - Each brand uses its own name for Android 17. Samsung has One UI 9, Xiaomi has HyperOS 4, OnePlus, Oppo and Realme use ColorOS 17, Vivo and iQOO use OriginOS 7, and Nothing has Nothing OS 5.0.
+  - Your Android 17 date depends on your brand and model. As of 24 December 2026, several brands have rollouts planned into early 2027.
+  - OnePlus phones see a big change with Android 17. ColorOS 17 replaces OxygenOS.
+  - To check for Android 17, open Settings and look for Software update or System update. Back up your phone before you install it.
 compareIds:
   - samsung-galaxy-buds4-pro
   - sennheiser-mtw5
