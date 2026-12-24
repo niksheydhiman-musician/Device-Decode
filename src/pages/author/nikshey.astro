@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../../config/site';
+import { getPublishedBlogPosts, getPublishedComparisons, getPublishedGuides } from '../../lib/content';
+import { formatDateReadable } from '../../lib/format';
+
+const [guides, blogPosts, comparisons] = await Promise.all([
+  getPublishedGuides(),
+  getPublishedBlogPosts(),
+  getPublishedComparisons(),
+]);
+
+const authorUrl = `${SITE_CONFIG.url}${SITE_CONFIG.author.path}`;
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: authorUrl,
+  mainEntity: {
+    '@type': 'Person',
+    name: SITE_CONFIG.author.name,
+    jobTitle: SITE_CONFIG.author.role,
+    description: SITE_CONFIG.author.bio,
+    url: authorUrl,
+    homeLocation: {
+      '@type': 'Place',
+      name: SITE_CONFIG.author.location,
+    },
+    worksFor: {
+      '@type': 'Organization',
+      name: SITE_CONFIG.name,
+      url: `${SITE_CONFIG.url}/`,
+    },
+  },
+};
+---
+
+<BaseLayout
+  title={`${SITE_CONFIG.author.name}, ${SITE_CONFIG.author.role} | nikspec`}
+  description={SITE_CONFIG.author.bio}
+  canonicalPath={SITE_CONFIG.author.path}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: SITE_CONFIG.author.name, url: SITE_CONFIG.author.path },
+  ]}
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(personSchema)} />
+
+  <section class="section-tight">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <span aria-current="page">{SITE_CONFIG.author.name}</span>
+      </nav>
+
+      <div class="card author-hero" style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-bottom:36px;">
+        <div
+          aria-hidden="true"
+          style="width:76px;height:76px;border-radius:999px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:2rem;font-weight:800;flex-shrink:0;"
+        >
+          N
+        </div>
+        <div style="flex:1;min-width:220px;">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px;">
+            <span class="tag tag-accent">{SITE_CONFIG.author.role}</span>
+            <span class="tag">{SITE_CONFIG.author.location}</span>
+          </div>
+          <h1 style="font-size:clamp(1.8rem,3.2vw,2.4rem);margin:0 0 8px;">{SITE_CONFIG.author.name}</h1>
+          <p style="margin:0;color:var(--ink);font-size:1rem;max-width:65ch;">
+            {SITE_CONFIG.author.bio}
+          </p>
+        </div>
+      </div>
+
+      {comparisons.length > 0 && (
+        <section style="margin-bottom:40px;">
+          <h2>Top Comparisons by {SITE_CONFIG.author.name}</h2>
+          <div class="grid-2" style="margin-top:16px;">
+            {comparisons.map((cmp) => (
+              <a href={`/comparisons/${cmp.slug}/`} class="card card-hover" style="display:flex;flex-direction:column;gap:10px;">
+                <img
+                  src={`/og/comparisons/${cmp.slug}.png`}
+                  alt={`${cmp.entry.data.title} head-to-head comparison on nikspec`}
+                  width="1200"
+                  height="630"
+                  loading="lazy"
+                  decoding="async"
+                  style="width:100%;height:auto;aspect-ratio:1200 / 630;border-radius:10px;border:1px solid var(--border);display:block;"
+                />
+                <span style="font-size:0.78rem;color:var(--ink-subtle);">Updated {formatDateReadable(cmp.entry.data.updated)}</span>
+                <h3 style="margin:0;font-size:1.1rem;">{cmp.entry.data.title}</h3>
+                <p style="margin:0;font-size:0.88rem;">{cmp.entry.data.description}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section style="margin-bottom:40px;">
+        <h2>Buying guides by {SITE_CONFIG.author.name}</h2>
+        <div class="grid-3" style="margin-top:16px;">
+          {guides.map((g) => (
+            <a href={`/guides/${g.id}/`} class="card card-hover" style="display:flex;flex-direction:column;gap:10px;">
+              <img
+                src={`/og/guides/${g.id}.png`}
+                alt={`${g.data.title} (${g.data.category} guide on nikspec)`}
+                width="1200"
+                height="630"
+                loading="lazy"
+                decoding="async"
+                style="width:100%;height:auto;aspect-ratio:1200 / 630;border-radius:10px;border:1px solid var(--border);display:block;"
+              />
+              <span style="font-size:0.78rem;color:var(--ink-subtle);">{g.data.category} · {g.data.readingTime}</span>
+              <h3 style="margin:0;font-size:1.04rem;">{g.data.title}</h3>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2>Blog posts by {SITE_CONFIG.author.name}</h2>
+        <div class="grid-3" style="margin-top:16px;">
+          {blogPosts.map((post) => (
+            <a href={`/blog/${post.id}/`} class="card card-hover" style="display:flex;flex-direction:column;gap:10px;">
+              <img
+                src={`/og/blog/${post.id}.png`}
+                alt={`${post.data.title} (${post.data.category} post on nikspec)`}
+                width="1200"
+                height="630"
+                loading="lazy"
+                decoding="async"
+                style="width:100%;height:auto;aspect-ratio:1200 / 630;border-radius:10px;border:1px solid var(--border);display:block;"
+              />
+              <span style="font-size:0.78rem;color:var(--ink-subtle);">{post.data.category} · {formatDateReadable(post.data.date)}</span>
+              <h3 style="margin:0;font-size:1.04rem;">{post.data.title}</h3>
+            </a>
+          ))}
+        </div>
+      </section>
+    </div>
+  </section>
+</BaseLayout>

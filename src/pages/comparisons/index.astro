@@ -16,10 +16,10 @@ const allUseCases = ['calls', 'music', 'gym', 'gaming', 'travel', 'battery'] as 
 <BaseLayout
   title="Top Comparisons: Earbuds Side by Side in India | nikspec"
   description="Browse plain-language head-to-head earbud comparisons for buyers in India. Search and filter by brand, INR price band, and daily use case."
-  canonicalPath="/comparisons"
+  canonicalPath="/comparisons/"
   breadcrumbs={[
     { name: 'Home', url: '/' },
-    { name: 'Top Comparisons', url: '/comparisons' },
+    { name: 'Top Comparisons', url: '/comparisons/' },
   ]}
 >
   <section class="section-tight">
@@ -37,7 +37,7 @@ const allUseCases = ['calls', 'music', 'gym', 'gaming', 'travel', 'battery'] as 
             Head-to-head matchups between close rivals sold in India, sorted newest first. Every verdict agrees with our transparent balanced score.
           </p>
         </div>
-        <a href="/compare" class="btn btn-primary btn-sm">Open compare tool</a>
+        <a href="/compare/" class="btn btn-primary btn-sm">Open compare tool</a>
       </div>
 
       {comparisons.length === 0 ? (
@@ -47,7 +47,7 @@ const allUseCases = ['calls', 'music', 'gym', 'gaming', 'travel', 'battery'] as 
           <p style="max-width:52ch;margin:0 auto 18px;">
             While our first batch is in draft review, you can still pick any 2 to 4 earbuds side by side and get an instant verdict right now.
           </p>
-          <a href="/compare" class="btn btn-primary">Compare earbuds now</a>
+          <a href="/compare/" class="btn btn-primary">Compare earbuds now</a>
         </div>
       ) : (
         <>
@@ -111,7 +111,7 @@ const allUseCases = ['calls', 'music', 'gym', 'gaming', 'travel', 'battery'] as 
                 .toLowerCase();
               return (
                 <a
-                  href={`/comparisons/${cmp.slug}`}
+                  href={`/comparisons/${cmp.slug}/`}
                   class="card card-hover comparison-card"
                   data-cmp-card
                   data-search={searchBlob}
@@ -119,6 +119,15 @@ const allUseCases = ['calls', 'music', 'gym', 'gaming', 'travel', 'battery'] as 
                   data-bands={cmp.priceBands.join('|')}
                   data-usecases={cmp.useCases.join('|')}
                 >
+                  <img
+                    src={`/og/comparisons/${cmp.slug}.png`}
+                    alt={`${cmp.entry.data.title} head-to-head comparison on nikspec`}
+                    width="1200"
+                    height="630"
+                    loading="lazy"
+                    decoding="async"
+                    style="width:100%;height:auto;aspect-ratio:1200 / 630;border-radius:10px;border:1px solid var(--border);display:block;margin-bottom:6px;"
+                  />
                   <div class="comparison-card-meta">
                     {cmp.priceBands[0] && (
                       <span class="tag tag-accent">{PRICE_BAND_LABELS[cmp.priceBands[0]]}</span>

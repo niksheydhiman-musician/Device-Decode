@@ -22,7 +22,9 @@ const allGuides = await getPublishedGuides();
 const related = guide.data.relatedProducts
   .map((id) => getEarbudById(id))
   .filter((x): x is NonNullable<typeof x> => Boolean(x));
-const canonicalPath = `/guides/${guide.id}`;
+const canonicalPath = `/guides/${guide.id}/`;
+const ogImage = `/og/guides/${guide.id}.png`;
+const ogImageAlt = `${guide.data.title} (${guide.data.category} guide on nikspec)`;
 const otherGuides = allGuides.filter((g) => g.id !== guide.id).slice(0, 3);
 const pageTitle = guide.data.metaTitle || `${guide.data.title} | nikspec`;
 ---
@@ -32,9 +34,11 @@ const pageTitle = guide.data.metaTitle || `${guide.data.title} | nikspec`;
   description={guide.data.description}
   canonicalPath={canonicalPath}
   ogType="article"
+  ogImage={ogImage}
+  ogImageAlt={ogImageAlt}
   breadcrumbs={[
     { name: 'Home', url: '/' },
-    { name: 'Guides', url: '/guides' },
+    { name: 'Guides', url: '/guides/' },
     { name: guide.data.title, url: canonicalPath },
   ]}
   articleSchema={{
@@ -43,6 +47,7 @@ const pageTitle = guide.data.metaTitle || `${guide.data.title} | nikspec`;
     datePublished: guide.data.date,
     dateModified: guide.data.updated,
     url: `${SITE_CONFIG.url}${canonicalPath}`,
+    image: ogImage,
   }}
 >
   <article class="section-tight">
@@ -50,7 +55,7 @@ const pageTitle = guide.data.metaTitle || `${guide.data.title} | nikspec`;
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href="/">Home</a>
         <span>/</span>
-        <a href="/guides">Guides</a>
+        <a href="/guides/">Guides</a>
         <span>/</span>
         <span aria-current="page">{guide.data.category}</span>
       </nav>
@@ -58,12 +63,25 @@ const pageTitle = guide.data.metaTitle || `${guide.data.title} | nikspec`;
       <div class="prose">
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:0.82rem;color:var(--ink-subtle);margin-bottom:12px;">
           <span class="tag tag-accent">{guide.data.category}</span>
+          <span>By <a href={SITE_CONFIG.author.path} style="color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:2px;">{SITE_CONFIG.author.name}</a></span>
           <span>{guide.data.readingTime}</span>
           <span>Updated {formatDateReadable(guide.data.updated)}</span>
         </div>
 
         <h1 style="font-size:clamp(1.9rem,3.6vw,2.75rem);">{guide.data.title}</h1>
         <p style="font-size:1.08rem;color:var(--ink-muted);">{guide.data.excerpt || guide.data.description}</p>
+
+        <figure style="margin:20px 0 24px;">
+          <img
+            src={ogImage}
+            alt={ogImageAlt}
+            width="1200"
+            height="630"
+            loading="eager"
+            decoding="async"
+            style="width:100%;height:auto;aspect-ratio:1200 / 630;border-radius:var(--radius-md);border:1px solid var(--border);display:block;"
+          />
+        </figure>
 
         {guide.data.keyTakeaways.length > 0 && (
           <div class="callout" style="margin:24px 0;">
@@ -86,7 +104,7 @@ const pageTitle = guide.data.metaTitle || `${guide.data.title} | nikspec`;
             <p style="font-size:0.92rem;margin-bottom:14px;">
               Open these pairs side by side and tailor your priorities in the Winner section.
             </p>
-            <a href={`/compare?ids=${encodeURIComponent(guide.data.compareIds.join(','))}`} class="btn btn-primary btn-sm">
+            <a href={`/compare/?ids=${encodeURIComponent(guide.data.compareIds.join(','))}`} class="btn btn-primary btn-sm">
               Open comparison →
             </a>
           </div>
@@ -98,9 +116,18 @@ const pageTitle = guide.data.metaTitle || `${guide.data.title} | nikspec`;
           <h2>Earbuds mentioned in this guide</h2>
           <div class="grid-4" style="margin-top:16px;">
             {related.map((p) => (
-              <a href={`/earbuds/${p.slug}`} class="card card-hover">
+              <a href={`/earbuds/${p.slug}/`} class="card card-hover" style="display:flex;flex-direction:column;gap:8px;">
+                <img
+                  src={`/og/earbuds/${p.slug}.png`}
+                  alt={`${p.fullName} specs card on nikspec`}
+                  width="1200"
+                  height="630"
+                  loading="lazy"
+                  decoding="async"
+                  style="width:100%;height:auto;aspect-ratio:1200 / 630;border-radius:10px;border:1px solid var(--border);display:block;"
+                />
                 <span style="font-size:0.76rem;font-weight:700;color:var(--accent);">{p.brand}</span>
-                <h3 style="margin:4px 0;font-size:1.02rem;">{p.model}</h3>
+                <h3 style="margin:0;font-size:1.02rem;">{p.model}</h3>
                 <strong style="font-size:0.94rem;">{p.priceDisplay}</strong>
               </a>
             ))}
@@ -112,9 +139,18 @@ const pageTitle = guide.data.metaTitle || `${guide.data.title} | nikspec`;
         <h2>More buying guides</h2>
         <div class="grid-3" style="margin-top:16px;">
           {otherGuides.map((og) => (
-            <a href={`/guides/${og.id}`} class="card card-hover">
-              <span class="tag" style="margin-bottom:8px;">{og.data.category}</span>
-              <h3 style="margin:0 0 6px;font-size:1.04rem;">{og.data.title}</h3>
+            <a href={`/guides/${og.id}/`} class="card card-hover" style="display:flex;flex-direction:column;gap:10px;">
+              <img
+                src={`/og/guides/${og.id}.png`}
+                alt={`${og.data.title} (${og.data.category} guide on nikspec)`}
+                width="1200"
+                height="630"
+                loading="lazy"
+                decoding="async"
+                style="width:100%;height:auto;aspect-ratio:1200 / 630;border-radius:10px;border:1px solid var(--border);display:block;"
+              />
+              <span class="tag" style="align-self:flex-start;">{og.data.category}</span>
+              <h3 style="margin:0;font-size:1.04rem;">{og.data.title}</h3>
               <p style="margin:0;font-size:0.88rem;">{og.data.excerpt || og.data.description}</p>
             </a>
           ))}

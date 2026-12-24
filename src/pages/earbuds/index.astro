@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import EarbudIllustration from '../../components/EarbudIllustration.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import { earbuds, getAllBrands, getAllCodecs } from '../../lib/data';
 import { PRICE_BAND_LABELS, formatScore } from '../../lib/format';
@@ -12,10 +11,10 @@ const codecs = getAllCodecs();
 <BaseLayout
   title="All Earbuds in India (Prices, Specs & Scores) | nikspec"
   description="Browse and filter 26 earbuds currently sold in India by INR budget, brand, ANC, battery claim, codec, IP rating, and spec score."
-  canonicalPath="/earbuds"
+  canonicalPath="/earbuds/"
   breadcrumbs={[
     { name: 'Home', url: '/' },
-    { name: 'Earbuds', url: '/earbuds' },
+    { name: 'Earbuds', url: '/earbuds/' },
   ]}
 >
   <section class="section-tight">
@@ -33,7 +32,7 @@ const codecs = getAllCodecs();
             Search and filter {earbuds.length} models sold in India. Prices are in INR. Battery, ANC dB, and latency numbers are brand claims.
           </p>
         </div>
-        <a href="/how-we-score" class="btn btn-secondary btn-sm">How scores work</a>
+        <a href="/how-we-score/" class="btn btn-secondary btn-sm">How scores work</a>
       </div>
 
       <!-- Filter toolbar -->
@@ -141,13 +140,15 @@ const codecs = getAllCodecs();
               data-name={e.fullName.toLowerCase()}
               style="display:flex;flex-direction:column;gap:12px;"
             >
-              <a href={`/earbuds/${e.slug}`} style="display:block;background:var(--bg-soft);border-radius:12px;padding:14px;">
-                <EarbudIllustration
-                  formStyle={e.specs.formStyle}
-                  accentHex={e.accentHex}
-                  caseHex={e.caseHex}
-                  size={150}
-                  label={`${e.fullName} illustration`}
+              <a href={`/earbuds/${e.slug}/`} style="display:block;border-radius:12px;overflow:hidden;border:1px solid var(--border);">
+                <img
+                  src={`/og/earbuds/${e.slug}.png`}
+                  alt={`${e.fullName} specs card on nikspec`}
+                  width="1200"
+                  height="630"
+                  loading="lazy"
+                  decoding="async"
+                  style="width:100%;height:auto;aspect-ratio:1200 / 630;display:block;"
                 />
               </a>
 
@@ -155,7 +156,7 @@ const codecs = getAllCodecs();
                 <div>
                   <span style="font-size:0.78rem;font-weight:700;color:var(--accent);">{e.brand}</span>
                   <h2 style="font-size:1.15rem;margin:2px 0 0;">
-                    <a href={`/earbuds/${e.slug}`}>{e.model}</a>
+                    <a href={`/earbuds/${e.slug}/`}>{e.model}</a>
                   </h2>
                 </div>
                 <span class="tag tag-accent" title="Calculated from disclosed specs only">
@@ -191,7 +192,7 @@ const codecs = getAllCodecs();
               <p style="font-size:0.86rem;margin:0;color:var(--ink-muted);">{e.shortTagline}</p>
 
               <div style="display:flex;gap:8px;margin-top:auto;padding-top:6px;">
-                <a href={`/earbuds/${e.slug}`} class="btn btn-ghost btn-sm" style="flex:1;">Specs & verdict</a>
+                <a href={`/earbuds/${e.slug}/`} class="btn btn-ghost btn-sm" style="flex:1;">Specs & verdict</a>
                 <button
                   type="button"
                   class="btn btn-secondary btn-sm"

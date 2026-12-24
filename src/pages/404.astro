@@ -5,7 +5,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <BaseLayout
   title="Page Not Found | nikspec"
   description="That page does not exist on nikspec. Jump back to the earbud comparison tool or browse all models."
-  canonicalPath="/404"
+  canonicalPath="/404/"
+  robots="noindex, follow"
 >
   <section class="section">
     <div class="container" style="text-align:center;max-width:560px;">
@@ -15,8 +16,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         The link may be old, or a model slug may have changed. Start fresh with the comparison tool or browse all earbuds.
       </p>
       <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px;">
-        <a href="/compare" class="btn btn-primary">Start comparing</a>
-        <a href="/earbuds" class="btn btn-secondary">All earbuds</a>
+        <a href="/compare/" class="btn btn-primary">Start comparing</a>
+        <a href="/earbuds/" class="btn btn-secondary">All earbuds</a>
         <a href="/" class="btn btn-ghost">Home</a>
       </div>
     </div>

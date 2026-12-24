@@ -32,9 +32,11 @@ const { comparison } = Astro.props;
 const { entry, slug, products, pricesCheckedOn, verdict } = comparison;
 const { Content } = await render(entry);
 
-const canonicalPath = `/comparisons/${slug}`;
+const canonicalPath = `/comparisons/${slug}/`;
+const ogImage = `/og/comparisons/${slug}.png`;
+const ogImageAlt = `${entry.data.title} head-to-head comparison on nikspec`;
 const pageTitle = entry.data.metaTitle || `${entry.data.title} | nikspec`;
-const compareHref = `/compare?ids=${encodeURIComponent(products.map((p) => p.id).join(','))}`;
+const compareHref = `/compare/?ids=${encodeURIComponent(products.map((p) => p.id).join(','))}`;
 
 const payload: ComparableProduct[] = products.map((e) => ({
   id: e.id,
@@ -72,9 +74,11 @@ const hasMarkdownBody = Boolean(entry.body && entry.body.trim().length > 0);
   description={entry.data.description}
   canonicalPath={canonicalPath}
   ogType="article"
+  ogImage={ogImage}
+  ogImageAlt={ogImageAlt}
   breadcrumbs={[
     { name: 'Home', url: '/' },
-    { name: 'Top Comparisons', url: '/comparisons' },
+    { name: 'Top Comparisons', url: '/comparisons/' },
     { name: entry.data.title, url: canonicalPath },
   ]}
   articleSchema={{
@@ -83,6 +87,7 @@ const hasMarkdownBody = Boolean(entry.body && entry.body.trim().length > 0);
     datePublished: entry.data.date,
     dateModified: entry.data.updated,
     url: `${SITE_CONFIG.url}${canonicalPath}`,
+    image: ogImage,
   }}
 >
   <article class="section-tight" data-editorial-comparison>
@@ -90,7 +95,7 @@ const hasMarkdownBody = Boolean(entry.body && entry.body.trim().length > 0);
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href="/">Home</a>
         <span>/</span>
-        <a href="/comparisons">Top Comparisons</a>
+        <a href="/comparisons/">Top Comparisons</a>
         <span>/</span>
         <span aria-current="page">{entry.data.title}</span>
       </nav>
@@ -99,11 +104,24 @@ const hasMarkdownBody = Boolean(entry.body && entry.body.trim().length > 0);
       <header style="margin-bottom:20px;">
         <div class="comparison-dates">
           <span class="tag tag-accent">Head-to-head</span>
+          <span>By <a href={SITE_CONFIG.author.path} style="color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:2px;">{SITE_CONFIG.author.name}</a></span>
           <span>Last updated: {formatDateReadable(entry.data.updated)}</span>
           <span>Prices checked on: {formatDateReadable(pricesCheckedOn)}</span>
         </div>
         <h1 style="font-size:clamp(1.85rem,3.6vw,2.7rem);margin:8px 0 0;">{entry.data.title}</h1>
       </header>
+
+      <figure style="margin:0 0 22px;max-width:760px;">
+        <img
+          src={ogImage}
+          alt={ogImageAlt}
+          width="1200"
+          height="630"
+          loading="eager"
+          decoding="async"
+          style="width:100%;height:auto;aspect-ratio:1200 / 630;border-radius:var(--radius-md);border:1px solid var(--border);display:block;"
+        />
+      </figure>
 
       <!-- 2. BLUF paragraph -->
       <p class="comparison-bluf" id="comparison-bluf">
@@ -160,7 +178,7 @@ const hasMarkdownBody = Boolean(entry.body && entry.body.trim().length > 0);
           </div>
           <div id="cmp-page-score-bars" set:html={initialScoreBarsHtml} />
           <p style="font-size:0.8rem;color:var(--ink-subtle);margin:10px 0 0;">
-            Scores use disclosed specs only. Missing specs stay unknown, not zero. <a href="/how-we-score" style="color:var(--accent);text-decoration:underline;">How we score</a>.
+            Scores use disclosed specs only. Missing specs stay unknown, not zero. <a href="/how-we-score/" style="color:var(--accent);text-decoration:underline;">How we score</a>.
           </p>
         </div>
 
@@ -196,7 +214,7 @@ const hasMarkdownBody = Boolean(entry.body && entry.body.trim().length > 0);
               <div>
                 <span style="font-size:0.78rem;font-weight:700;color:var(--accent);">{p.brand}</span>
                 <h3 style="margin:2px 0 4px;font-size:1.18rem;">
-                  <a href={`/earbuds/${p.slug}`} style="text-decoration:underline;text-underline-offset:2px;">{p.fullName}</a>
+                  <a href={`/earbuds/${p.slug}/`} style="text-decoration:underline;text-underline-offset:2px;">{p.fullName}</a>
                 </h3>
                 <strong style="font-size:0.96rem;color:var(--ink-muted);">{p.priceDisplay}</strong>
               </div>

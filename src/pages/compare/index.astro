@@ -9,10 +9,10 @@ import { POPULAR_COMPARISONS } from '../../lib/data';
 <BaseLayout
   title="Compare Earbuds Side by Side (India) | nikspec"
   description="Pick 2 to 4 earbuds sold in India, highlight every spec difference, filter out matching rows, share your link, and get an instant verdict for your budget."
-  canonicalPath="/compare"
+  canonicalPath="/compare/"
   breadcrumbs={[
     { name: 'Home', url: '/' },
-    { name: 'Compare', url: '/compare' },
+    { name: 'Compare', url: '/compare/' },
   ]}
 >
   <section class="section-tight">
@@ -41,7 +41,7 @@ import { POPULAR_COMPARISONS } from '../../lib/data';
         <div class="grid-2" style="margin-top:16px;">
           {POPULAR_COMPARISONS.map((cmp) => (
             <a
-              href={`/compare?ids=${encodeURIComponent(cmp.ids.join(','))}`}
+              href={`/compare/?ids=${encodeURIComponent(cmp.ids.join(','))}`}
               class="card card-hover"
             >
               <span class="tag tag-accent" style="margin-bottom:8px;">{cmp.subtitle}</span>

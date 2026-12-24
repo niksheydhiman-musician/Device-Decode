@@ -22,7 +22,40 @@ When you push a change to `main` on GitHub:
 
 ---
 
-## Option A: Ask Antigravity (fastest)
+## Option A: Use the admin panel at `/admin` (recommended on phone or desktop)
+
+You can add, edit, publish, and unpublish blog posts, buying guides, comparisons, and earbuds directly from **`https://nikspec.com/admin/`** without editing code or uploading images.
+
+### Step 1: Create your GitHub token (one-time setup)
+
+1. Sign in to GitHub (`github.com`) and tap your profile picture in the top right.
+2. Go to **Settings** > scroll down the left menu to **Developer settings**.
+3. Open **Personal access tokens** > **Fine-grained tokens** > **Generate new token**.
+4. Give it a simple name like `nikspec-admin` and pick an expiration (for example 90 days or 1 year).
+5. Under **Repository access**, choose **Only select repositories** and pick **`niksheydhiman-musician/Device-Decode`**.
+6. Under **Permissions** > **Repository permissions**, find **Contents** and set it to **Read and write**. Leave everything else as **No access**.
+7. Scroll down, tap **Generate token**, and **copy the token immediately** (GitHub only shows it once). Keep it private like a password.
+
+### Step 2: Sign in at `/admin`
+
+1. Open **`https://nikspec.com/admin/`** in your browser.
+2. Tap **Sign In with Token** (or **Use Personal Access Token**).
+3. Paste the token you copied and sign in. Your browser remembers it on that device so you do not have to paste it every time.
+
+### Step 3: Add, edit, publish, and unpublish
+
+- **Add a new post, guide, comparison, or earbud:** pick the collection in the sidebar (**Buying Guides**, **Blog**, **Top Comparisons**, or **Earbuds**), tap **New**, fill in the fields, and tap **Save**.
+- **Edit an existing item:** open the item, update the text, price, or specs, and tap **Save**.
+- **Publish a draft:** turn **Draft** **off** (`false`) and tap **Save**. Cloudflare automatically rebuilds and puts it live in about a minute.
+- **Unpublish a live page:** turn **Draft** **on** (`true`) and tap **Save**. Nothing is deleted, so you can publish it again anytime.
+- **Automatic images:** you never need to upload images. Every time you save and Cloudflare rebuilds, `nikspec` automatically generates fresh `1200x630` PNG images using the site colours, fonts, logo, and your latest title, category, specs, or product names.
+- **Reminder for new earbuds:** after adding a new earbud in **Earbuds**, ask me if you want its ID added to the product dropdown menus inside **Buying Guides**, **Blog**, and **Top Comparisons** (or type its ID directly).
+
+*(If your token ever expires, just create a new one using Step 1 and sign in again.)*
+
+---
+
+## Option B: Ask Antigravity
 
 Just tell me what you want in plain words. Examples:
 
@@ -37,7 +70,7 @@ I will edit the right file, run the validation and build checks, show you what c
 
 ---
 
-## Option B: Edit on GitHub from your phone browser
+## Option C: Edit on GitHub from your phone browser
 
 You can manage the whole site from Chrome or Safari on your phone:
 

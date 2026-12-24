@@ -73,16 +73,20 @@ const specRows: Array<{ label: string; value: string; claim?: boolean }> = [
   { label: 'Colours', value: s.colours ? s.colours.join(', ') : 'Not disclosed' },
   { label: 'Warranty', value: s.warranty },
 ];
+const ogImage = `/og/earbuds/${product.slug}.png`;
+const ogImageAlt = `${product.fullName} specs card on nikspec (${product.priceDisplay})`;
 ---
 
 <BaseLayout
   title={`${product.fullName} Specs, Price in India & Alternatives | nikspec`}
   description={`${product.fullName} (${product.priceDisplay}): verified India specs, brand-claimed battery and ANC, pros, limits, who should buy it, and close alternatives.`}
-  canonicalPath={`/earbuds/${product.slug}`}
+  canonicalPath={`/earbuds/${product.slug}/`}
+  ogImage={ogImage}
+  ogImageAlt={ogImageAlt}
   breadcrumbs={[
     { name: 'Home', url: '/' },
-    { name: 'Earbuds', url: '/earbuds' },
-    { name: product.fullName, url: `/earbuds/${product.slug}` },
+    { name: 'Earbuds', url: '/earbuds/' },
+    { name: product.fullName, url: `/earbuds/${product.slug}/` },
   ]}
 >
   <section class="section-tight">
@@ -90,20 +94,22 @@ const specRows: Array<{ label: string; value: string; claim?: boolean }> = [
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href="/">Home</a>
         <span>/</span>
-        <a href="/earbuds">Earbuds</a>
+        <a href="/earbuds/">Earbuds</a>
         <span>/</span>
         <span aria-current="page">{product.fullName}</span>
       </nav>
 
       <!-- Top hero summary -->
       <div class="grid-2" style="align-items:center;gap:28px;margin-bottom:32px;">
-        <div class="card" style="background:var(--bg-soft);display:flex;align-items:center;justify-content:center;min-height:240px;">
-          <EarbudIllustration
-            formStyle={s.formStyle}
-            accentHex={product.accentHex}
-            caseHex={product.caseHex}
-            size={240}
-            label={`Original illustration of ${product.fullName}`}
+        <div class="card" style="background:var(--bg-soft);padding:10px;overflow:hidden;">
+          <img
+            src={ogImage}
+            alt={ogImageAlt}
+            width="1200"
+            height="630"
+            loading="eager"
+            decoding="async"
+            style="width:100%;height:auto;aspect-ratio:1200 / 630;border-radius:12px;display:block;"
           />
         </div>
 
@@ -122,7 +128,7 @@ const specRows: Array<{ label: string; value: string; claim?: boolean }> = [
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:10px;">
             <a
-              href={`/compare?ids=${encodeURIComponent([product.id, ...product.alternatives.slice(0, 2)].join(','))}`}
+              href={`/compare/?ids=${encodeURIComponent([product.id, ...product.alternatives.slice(0, 2)].join(','))}`}
               class="btn btn-primary"
             >
               Compare with alternatives
@@ -168,7 +174,7 @@ const specRows: Array<{ label: string; value: string; claim?: boolean }> = [
         <div class="card">
           <h2 style="font-size:1.25rem;margin-bottom:6px;">Spec scores (out of 10)</h2>
           <p style="font-size:0.86rem;margin-bottom:16px;">
-            Based on {product.scores.dataCompletenessPct}% disclosed metrics. Missing specs stay unknown, not zero. <a href="/how-we-score" style="color:var(--accent);text-decoration:underline;">How we score</a>.
+            Based on {product.scores.dataCompletenessPct}% disclosed metrics. Missing specs stay unknown, not zero. <a href="/how-we-score/" style="color:var(--accent);text-decoration:underline;">How we score</a>.
           </p>
           <ScoreBars scores={product.scores} />
         </div>
@@ -233,7 +239,16 @@ const specRows: Array<{ label: string; value: string; claim?: boolean }> = [
           <h2>Close alternatives</h2>
           <div class="grid-3" style="margin-top:16px;">
             {alternatives.map((alt) => (
-              <a href={`/earbuds/${alt.slug}`} class="card card-hover" style="display:flex;flex-direction:column;gap:8px;">
+              <a href={`/earbuds/${alt.slug}/`} class="card card-hover" style="display:flex;flex-direction:column;gap:8px;">
+                <img
+                  src={`/og/earbuds/${alt.slug}.png`}
+                  alt={`${alt.fullName} specs card on nikspec`}
+                  width="1200"
+                  height="630"
+                  loading="lazy"
+                  decoding="async"
+                  style="width:100%;height:auto;aspect-ratio:1200 / 630;border-radius:10px;border:1px solid var(--border);display:block;"
+                />
                 <span style="font-size:0.78rem;font-weight:700;color:var(--accent);">{alt.brand}</span>
                 <h3 style="margin:0;font-size:1.1rem;">{alt.model}</h3>
                 <strong style="font-size:0.98rem;">{alt.priceDisplay}</strong>

@@ -15,12 +15,11 @@ keyTakeaways:
 compareIds:
   - jbl-tune-beam-2
   - nothing-ear-a
-  - boat-nirvana-ion-anc
 ---
 
 # You Should Never Judge an Earbud by Its Crossed-Out MRP
 
-Comparing **earbuds MRP vs selling price** is the single quickest way to avoid overpaying for budget wireless earphones in India. Seeing ₹9,990 crossed out down to ₹1,999 on an online listing does not mean you just grabbed a flagship killer—it usually means the printed box price was inflated from day one.
+Comparing **earbuds MRP vs selling price** is the single quickest way to avoid overpaying for budget wireless earphones in India. Seeing ₹9,990 crossed out down to ₹1,999 on an online listing does not mean you just grabbed a flagship killer. It usually means the printed box price was inflated from day one.
 
 ## The ₹9,990 MRP Illusion in India's Audio Market
 
@@ -45,12 +44,12 @@ That is why nikspec scores Value for Money strictly against current INR selling 
 
 ## When Discounts Actually Signal a Real Deal
 
-**Global audio brands usually hold closer to launch prices, so steep price drops on those models represent genuine savings.** When an older generation from a global brand drops during major Indian e-commerce sales, you are getting mid-tier drivers, better tuning, and cleaner call hardware for budget money.
+**Global audio brands usually hold closer to launch prices, so steep price drops on those models represent genuine savings.** When an older generation from a global brand drops during major Indian e-commerce sales, you often get mid-tier driver specs, fuller companion app features, and more disclosed call hardware for budget money.
 
 Two clear examples in India show how checking **earbuds MRP vs selling price** pays off:
 
-- **JBL Tune Beam 2:** Sitting around ₹4,999 against its ₹11,999 MRP gives you proven JBL tuning and reliable ANC at a true mid-range discount.
-- **Nothing Ear (a):** Dipping near ₹5,000 during major sales turns an established mid-range pair into a genuine upgrade over newer ₹3,500 budget releases.
+- **JBL Tune Beam 2:** Sitting around ₹4,999 against its ₹11,999 MRP gives you JBL's 10 mm dynamic driver setup, disclosed 40-hour ANC-on battery claim, and 6-mic call array at a true mid-range discount.
+- **Nothing Ear (a):** Dipping near ₹5,000 during major sales turns an established mid-range pair into a genuine value option compared with newer ₹3,500 budget releases.
 
 Before hitting buy on any listing, ignore the slashed MRP banner, check the actual rupee amount leaving your account, and compare that exact figure against rival pairs selling at the same street price on nikspec.
 
@@ -66,4 +65,4 @@ Always compare earbuds by their actual selling price. Checking **earbuds MRP vs 
 
 ### How can I spot a genuine earbuds discount during Indian sales?
 
-Look for global or mid-range brands that normally sell close to their launch price throughout the year—such as Nothing Ear (a) or JBL Tune Beam 2—and verify that the sale price is genuinely lower than their regular non-sale street price.
+Look for global or mid-range brands that normally sell close to their launch price throughout the year, such as Nothing Ear (a) or JBL Tune Beam 2, and verify that the sale price is genuinely lower than their regular non-sale street price.

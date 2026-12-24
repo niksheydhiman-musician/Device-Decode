@@ -56,7 +56,7 @@ When we built nikspec, we set one hard rule: if a brand did not publish a spec, 
 
 ## 4. How does seeing Not disclosed help you buy better?
 
-**Honest blanks show you which brands are transparent before you spend a rupee.** When you line two earbuds up in our [interactive earbuds comparison tool](/compare) or read through [Top Comparisons](/comparisons), patterns jump right off the page:
+**Honest blanks show you which brands are transparent before you spend a rupee.** When you line two earbuds up in our [interactive earbuds comparison tool](/compare/) or read through [Top Comparisons](/comparisons/), patterns jump right off the page:
 
 * Some brands clearly list ANC-on battery, ANC-off battery, exact weight per bud, IP rating, and supported Bluetooth codecs.
 * Other brands shout one giant total battery number while leaving ANC-on playback, water resistance, and weight completely blank.

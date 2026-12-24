@@ -12,27 +12,28 @@ export const GET: APIRoute = async () => {
 
   const staticPaths = [
     '/',
-    '/compare',
-    '/comparisons',
-    '/earbuds',
-    '/guides',
-    '/blog',
-    '/how-we-score',
-    '/about',
-    '/contact',
-    '/privacy-policy',
-    '/terms',
-    '/disclaimer',
-    '/cookie-policy',
-    '/editorial-policy',
+    '/compare/',
+    '/comparisons/',
+    '/earbuds/',
+    '/guides/',
+    '/blog/',
+    '/how-we-score/',
+    '/about/',
+    '/author/nikshey/',
+    '/contact/',
+    '/privacy-policy/',
+    '/terms/',
+    '/disclaimer/',
+    '/cookie-policy/',
+    '/editorial-policy/',
   ];
 
   const allUrls = [
     ...staticPaths.map((p) => ({ loc: `${SITE_CONFIG.url}${p}`, lastmod: SITE_CONFIG.lastDataChecked })),
-    ...earbuds.map((e) => ({ loc: `${SITE_CONFIG.url}/earbuds/${e.slug}`, lastmod: e.dateChecked })),
-    ...comparisons.map((c) => ({ loc: `${SITE_CONFIG.url}/comparisons/${c.slug}`, lastmod: c.entry.data.updated })),
-    ...guides.map((g) => ({ loc: `${SITE_CONFIG.url}/guides/${g.id}`, lastmod: g.data.updated })),
-    ...blogPosts.map((b) => ({ loc: `${SITE_CONFIG.url}/blog/${b.id}`, lastmod: b.data.updated })),
+    ...earbuds.map((e) => ({ loc: `${SITE_CONFIG.url}/earbuds/${e.slug}/`, lastmod: e.dateChecked })),
+    ...comparisons.map((c) => ({ loc: `${SITE_CONFIG.url}/comparisons/${c.slug}/`, lastmod: c.entry.data.updated })),
+    ...guides.map((g) => ({ loc: `${SITE_CONFIG.url}/guides/${g.id}/`, lastmod: g.data.updated })),
+    ...blogPosts.map((b) => ({ loc: `${SITE_CONFIG.url}/blog/${b.id}/`, lastmod: b.data.updated })),
   ];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

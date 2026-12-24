@@ -18,7 +18,9 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const allPosts = await getPublishedBlogPosts();
-const canonicalPath = `/blog/${post.id}`;
+const canonicalPath = `/blog/${post.id}/`;
+const ogImage = `/og/blog/${post.id}.png`;
+const ogImageAlt = `${post.data.title} (${post.data.category} post on nikspec)`;
 const morePosts = allPosts.filter((p) => p.id !== post.id).slice(0, 3);
 const pageTitle = post.data.metaTitle || `${post.data.title} | nikspec`;
 ---
@@ -28,9 +30,11 @@ const pageTitle = post.data.metaTitle || `${post.data.title} | nikspec`;
   description={post.data.description}
   canonicalPath={canonicalPath}
   ogType="article"
+  ogImage={ogImage}
+  ogImageAlt={ogImageAlt}
   breadcrumbs={[
     { name: 'Home', url: '/' },
-    { name: 'Blog', url: '/blog' },
+    { name: 'Blog', url: '/blog/' },
     { name: post.data.title, url: canonicalPath },
   ]}
   articleSchema={{
@@ -39,6 +43,7 @@ const pageTitle = post.data.metaTitle || `${post.data.title} | nikspec`;
     datePublished: post.data.date,
     dateModified: post.data.updated,
     url: `${SITE_CONFIG.url}${canonicalPath}`,
+    image: ogImage,
   }}
 >
   <article class="section-tight">
@@ -46,7 +51,7 @@ const pageTitle = post.data.metaTitle || `${post.data.title} | nikspec`;
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href="/">Home</a>
         <span>/</span>
-        <a href="/blog">Blog</a>
+        <a href="/blog/">Blog</a>
         <span>/</span>
         <span aria-current="page">{post.data.category}</span>
       </nav>
@@ -54,6 +59,7 @@ const pageTitle = post.data.metaTitle || `${post.data.title} | nikspec`;
       <div class="prose">
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:0.82rem;color:var(--ink-subtle);margin-bottom:12px;">
           <span class="tag tag-accent">{post.data.category}</span>
+          <span>By <a href={SITE_CONFIG.author.path} style="color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:2px;">{SITE_CONFIG.author.name}</a></span>
           <span>Published {formatDateReadable(post.data.date)}</span>
           <span>Updated {formatDateReadable(post.data.updated)}</span>
           <span>{post.data.readingTime}</span>
@@ -61,6 +67,18 @@ const pageTitle = post.data.metaTitle || `${post.data.title} | nikspec`;
 
         <h1 style="font-size:clamp(1.9rem,3.6vw,2.75rem);">{post.data.title}</h1>
         <p style="font-size:1.08rem;">{post.data.excerpt || post.data.description}</p>
+
+        <figure style="margin:20px 0 24px;">
+          <img
+            src={ogImage}
+            alt={ogImageAlt}
+            width="1200"
+            height="630"
+            loading="eager"
+            decoding="async"
+            style="width:100%;height:auto;aspect-ratio:1200 / 630;border-radius:var(--radius-md);border:1px solid var(--border);display:block;"
+          />
+        </figure>
 
         {post.data.keyTakeaways.length > 0 && (
           <div class="callout">
@@ -78,7 +96,7 @@ const pageTitle = post.data.metaTitle || `${post.data.title} | nikspec`;
         {post.data.compareIds.length >= 2 && (
           <div class="card" style="margin-top:28px;background:var(--bg-tint);">
             <h3 style="margin-top:0;">Compare the models discussed</h3>
-            <a href={`/compare?ids=${encodeURIComponent(post.data.compareIds.join(','))}`} class="btn btn-primary btn-sm">
+            <a href={`/compare/?ids=${encodeURIComponent(post.data.compareIds.join(','))}`} class="btn btn-primary btn-sm">
               Open comparison →
             </a>
           </div>
@@ -91,7 +109,16 @@ const pageTitle = post.data.metaTitle || `${post.data.title} | nikspec`;
         <h2>More from the blog</h2>
         <div class="grid-3" style="margin-top:16px;">
           {morePosts.map((mp) => (
-            <a href={`/blog/${mp.id}`} class="card card-hover">
+            <a href={`/blog/${mp.id}/`} class="card card-hover" style="display:flex;flex-direction:column;gap:10px;">
+              <img
+                src={`/og/blog/${mp.id}.png`}
+                alt={`${mp.data.title} (${mp.data.category} post on nikspec)`}
+                width="1200"
+                height="630"
+                loading="lazy"
+                decoding="async"
+                style="width:100%;height:auto;aspect-ratio:1200 / 630;border-radius:10px;border:1px solid var(--border);display:block;"
+              />
               <span style="font-size:0.78rem;color:var(--ink-subtle);">{mp.data.category}</span>
               <h3 style="margin:4px 0 6px;font-size:1.04rem;">{mp.data.title}</h3>
               <p style="margin:0;font-size:0.88rem;">{mp.data.excerpt || mp.data.description}</p>

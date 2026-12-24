@@ -10,7 +10,7 @@ readingTime: "4 min read"
 excerpt: "Low-latency mode cuts audio delay enough for casual BGMI and movies, though brand numbers only tell half the story."
 keyTakeaways:
   - "Standard Bluetooth audio often trails visuals by 150 ms to 250 ms."
-  - "Dedicated gaming modes claiming 45 ms to 60 ms tighten sync noticeably for casual play."
+  - "Dedicated gaming modes claiming 45 ms to 60 ms aim to tighten sync for casual play."
   - "Remember that ms claims are end-to-end brand lab figures, usually tested with the brand's own phone."
   - "For competitive tournaments, wired earphones still deliver near-zero delay."
 relatedProducts:

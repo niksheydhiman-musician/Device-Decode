@@ -18,10 +18,6 @@ relatedProducts:
   - sony-wf-1000xm6
   - bose-qc-ultra-2nd-gen
   - motorola-moto-buds-2
-compareIds:
-  - oneplus-buds-4
-  - motorola-moto-buds-2
-  - sony-wf-1000xm6
 ---
 
 ## How Active Noise Cancellation works in plain English

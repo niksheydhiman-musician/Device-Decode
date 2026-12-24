@@ -10,10 +10,10 @@ const blogPosts = await getPublishedBlogPosts();
 <BaseLayout
   title="Blog: Gadget Notes & Tips for India | nikspec"
   description="Practical notes on India's earbud market, MRP vs street pricing, iPhone vs Android compatibility, and how nikspec verifies specs."
-  canonicalPath="/blog"
+  canonicalPath="/blog/"
   breadcrumbs={[
     { name: 'Home', url: '/' },
-    { name: 'Blog', url: '/blog' },
+    { name: 'Blog', url: '/blog/' },
   ]}
 >
   <section class="section-tight">
@@ -31,7 +31,16 @@ const blogPosts = await getPublishedBlogPosts();
 
       <div class="grid-2">
         {blogPosts.map((post) => (
-          <a href={`/blog/${post.id}`} class="card card-hover" style="display:flex;flex-direction:column;gap:10px;">
+          <a href={`/blog/${post.id}/`} class="card card-hover" style="display:flex;flex-direction:column;gap:10px;">
+            <img
+              src={`/og/blog/${post.id}.png`}
+              alt={`${post.data.title} (${post.data.category} post on nikspec)`}
+              width="1200"
+              height="630"
+              loading="lazy"
+              decoding="async"
+              style="width:100%;height:auto;aspect-ratio:1200 / 630;border-radius:10px;border:1px solid var(--border);display:block;"
+            />
             <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:0.8rem;color:var(--ink-subtle);">
               <span class="tag tag-accent">{post.data.category}</span>
               <span>{formatDateReadable(post.data.date)}</span>

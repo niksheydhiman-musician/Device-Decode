@@ -13,10 +13,6 @@ keyTakeaways:
   - "Clean silicone tips and speaker mesh gently every two weeks."
   - "Wipe sweat off the stem contacts before docking the buds."
   - "Avoid draining the case completely to 0% for weeks at a time."
-compareIds:
-  - sennheiser-mtw5
-  - oneplus-nord-buds-3r
-  - nothing-ear-3a
 ---
 
 ## Heat is the quiet battery killer

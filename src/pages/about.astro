@@ -6,10 +6,10 @@ import { SITE_CONFIG } from '../config/site';
 <BaseLayout
   title="About nikspec | Honest Gadget Comparisons for India"
   description="Why we built nikspec: faster answers, plain language, INR prices, and zero fake ratings or guessed specifications."
-  canonicalPath="/about"
+  canonicalPath="/about/"
   breadcrumbs={[
     { name: 'Home', url: '/' },
-    { name: 'About', url: '/about' },
+    { name: 'About', url: '/about/' },
   ]}
 >
   <section class="section-tight">
@@ -29,6 +29,11 @@ import { SITE_CONFIG } from '../config/site';
           nikspec gives you fast, clean comparisons built around INR prices and models currently sold in India. Pick 2 to 4 pairs, tell us your budget and what matters most, and we give you a plain-language verdict right away.
         </p>
 
+        <h2>Who writes nikspec</h2>
+        <p>
+          {SITE_CONFIG.author.bio} <a href={SITE_CONFIG.author.path}>View {SITE_CONFIG.author.name}'s author profile and articles</a>.
+        </p>
+
         <h2>What makes us different</h2>
         <ul>
           <li><strong>No invented ratings:</strong> We never publish fake star scores or claim we tested a pair we did not touch.</li>
@@ -43,7 +48,7 @@ import { SITE_CONFIG } from '../config/site';
         </p>
 
         <p style="font-size:0.9rem;color:var(--ink-subtle);margin-top:24px;">
-          Last data check: {SITE_CONFIG.lastDataChecked}. Spot a wrong price or updated spec? <a href="/contact">Let us know</a>.
+          Last data check: {SITE_CONFIG.lastDataChecked}. Spot a wrong price or updated spec? <a href="/contact/">Let us know</a>.
         </p>
       </div>
     </div>

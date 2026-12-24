@@ -85,7 +85,7 @@ export function renderVerdictHtml(verdict: VerdictResult, options: { includeScor
     `</div>` +
     `</div>` +
     barsSection +
-    `<p style="font-size:0.78rem;color:var(--ink-subtle);margin:12px 0 0;">Scores use disclosed specs only. Missing specs stay unknown, not zero. Commissions never affect scores or winners. <a href="/how-we-score" style="color:var(--accent);text-decoration:underline;">See the exact formula</a>.</p>`
+    `<p style="font-size:0.78rem;color:var(--ink-subtle);margin:12px 0 0;">Scores use disclosed specs only. Missing specs stay unknown, not zero. Commissions never affect scores or winners. <a href="/how-we-score/" style="color:var(--accent);text-decoration:underline;">See the exact formula</a>.</p>`
   );
 }
 
@@ -109,7 +109,7 @@ export function renderSpecTableHeadHtml(items: ComparableProduct[]): string {
       .map(
         (p) =>
           `<th>` +
-          `<a href="/earbuds/${encodeURIComponent(p.slug)}" style="display:block;">` +
+          `<a href="/earbuds/${encodeURIComponent(p.slug)}/" style="display:block;">` +
           `<span style="font-size:0.76rem;color:var(--accent);font-weight:700;">${escapeHtml(p.brand)}</span><br/>` +
           `<span style="font-size:1rem;color:var(--ink);">${escapeHtml(p.model)}</span>` +
           `</a>` +

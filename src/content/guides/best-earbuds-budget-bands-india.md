@@ -11,7 +11,7 @@ excerpt: "Spending 10x more does not mean 10x better sound. Here is what each IN
 keyTakeaways:
   - "Under ₹2,000 gives you big battery, IPX4/IP55, multipoint, and basic ANC or no ANC."
   - "₹2,000 to ₹5,000 is the sweet spot in India: dual drivers, LDAC/LHDC, 6 mics, and real adaptive ANC."
-  - "₹5,000 to ₹15,000 adds better build, cleaner apps, spatial head tracking, and unique extras like call recording."
+  - "₹5,000 to ₹15,000 adds higher IP ratings, fuller companion apps, spatial head tracking, and extras like call recording."
   - "Above ₹15,000 buys flagship ecosystem magic, bone-conduction mics, wireless charging, IP57, or replaceable batteries."
 relatedProducts:
   - oneplus-nord-buds-3r
@@ -35,7 +35,7 @@ Honestly, most buyers do not need to spend past this bracket. Models like Motoro
 
 ## ₹5,000 to ₹15,000: polish and niche strengths
 
-Here you start getting dual-driver refinement (OnePlus Buds 4), Bose-tuned head tracking (Noise Master Buds 2), compact Sony comfort (WF-C710N), built-in call recording (Nothing Ear (3a)), or tight Pixel integration (Pixel Buds 2a).
+Here you start getting dual-driver refinement (OnePlus Buds 4), Bose-tuned head tracking (Noise Master Buds 2), compact stemless Sony design (WF-C710N), built-in call recording (Nothing Ear (3a)), or tight Pixel integration (Pixel Buds 2a).
 
 ## Above ₹15,000: flagship finish and ecosystems
 

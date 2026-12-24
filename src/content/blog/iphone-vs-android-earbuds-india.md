@@ -15,13 +15,13 @@ keyTakeaways:
   - "Brand-neutral apps like Sony Sound Connect, JBL Headphones, Nothing X, and HeyMelody work nicely on both iOS and Android."
 compareIds:
   - apple-airpods-pro-3
+  - apple-airpods-5-wcc
   - samsung-galaxy-buds4-pro
-  - sony-wf-1000xm6
 ---
 
 ## If you use an iPhone
 
-If your budget allows ₹17,900 to ₹27,900, AirPods 5 (open-fit) or AirPods Pro 3 (sealed in-ear) remain the smoothest match because everything works natively inside iOS.
+If your budget allows ₹17,900 to ₹27,900, AirPods 5 (open-fit) or AirPods Pro 3 (sealed in-ear) keep all native iOS features enabled out of the box.
 
 If you want to spend ₹3,000 to ₹10,000 instead, prioritize comfort, mic count, ANC, and a clean iOS companion app (like Nothing X, JBL Headphones, or Sony Sound Connect) rather than paying extra for LDAC.
 

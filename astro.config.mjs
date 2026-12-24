@@ -12,7 +12,7 @@ const siteUrl = urlMatch[1];
 export default defineConfig({
   site: siteUrl,
   output: 'static',
-  trailingSlash: 'ignore',
+  trailingSlash: 'always',
   compressHTML: true,
   build: {
     format: 'directory',

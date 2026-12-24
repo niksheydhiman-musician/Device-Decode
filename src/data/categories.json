@@ -4,8 +4,8 @@
     "name": "Earbuds",
     "shortName": "TWS Earbuds",
     "description": "True wireless earbuds sold in India, compared on real published specs and INR value.",
-    "href": "/earbuds",
-    "compareHref": "/compare",
+    "href": "/earbuds/",
+    "compareHref": "/compare/",
     "dataPath": "src/data/earbuds/products.json",
     "status": "active",
     "currency": "INR"

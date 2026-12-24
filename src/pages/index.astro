@@ -79,13 +79,13 @@ const hasComparisons = latestPreview.length > 0;
           <h2>Popular comparisons</h2>
           <p>Start with the matchups Indian buyers ask about most.</p>
         </div>
-        <a href="/compare" class="btn btn-secondary btn-sm">Open full compare tool</a>
+        <a href="/compare/" class="btn btn-secondary btn-sm">Open full compare tool</a>
       </div>
 
       <div class="grid-2">
         {POPULAR_COMPARISONS.map((cmp) => (
           <a
-            href={`/compare?ids=${encodeURIComponent(cmp.ids.join(','))}`}
+            href={`/compare/?ids=${encodeURIComponent(cmp.ids.join(','))}`}
             class="card card-hover"
             style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;"
           >
@@ -109,7 +109,7 @@ const hasComparisons = latestPreview.length > 0;
           <h2>Shop by need</h2>
           <p>Each shortcut loads a tailored comparison and pre-ranks your priorities for the verdict panel.</p>
         </div>
-        <a href="/earbuds" class="btn btn-secondary btn-sm">Browse all {earbuds.length} earbuds</a>
+        <a href="/earbuds/" class="btn btn-secondary btn-sm">Browse all {earbuds.length} earbuds</a>
       </div>
 
       <div class="grid-3">
@@ -133,12 +133,21 @@ const hasComparisons = latestPreview.length > 0;
           <h2>Latest buying guides</h2>
           <p>Short, practical reads that explain specs without turning them into sales talk.</p>
         </div>
-        <a href="/guides" class="btn btn-secondary btn-sm">All {guides.length} guides</a>
+        <a href="/guides/" class="btn btn-secondary btn-sm">All {guides.length} guides</a>
       </div>
 
       <div class="grid-3">
         {guides.slice(0, 3).map((g) => (
-          <a href={`/guides/${g.id}`} class="card card-hover" style="display:flex;flex-direction:column;gap:10px;">
+          <a href={`/guides/${g.id}/`} class="card card-hover" style="display:flex;flex-direction:column;gap:10px;">
+            <img
+              src={`/og/guides/${g.id}.png`}
+              alt={`${g.data.title} (${g.data.category} guide on nikspec)`}
+              width="1200"
+              height="630"
+              loading="lazy"
+              decoding="async"
+              style="width:100%;height:auto;aspect-ratio:1200 / 630;border-radius:10px;border:1px solid var(--border);display:block;"
+            />
             <div style="display:flex;gap:8px;align-items:center;font-size:0.78rem;color:var(--ink-subtle);">
               <span class="tag">{g.data.category}</span>
               <span>{g.data.readingTime}</span>
@@ -161,12 +170,21 @@ const hasComparisons = latestPreview.length > 0;
           <h2>Market notes and practical tips</h2>
           <p>Quick observations from checking real Indian brand pages and specs.</p>
         </div>
-        <a href="/blog" class="btn btn-secondary btn-sm">Visit blog</a>
+        <a href="/blog/" class="btn btn-secondary btn-sm">Visit blog</a>
       </div>
 
       <div class="grid-3">
         {blogPosts.slice(0, 3).map((post) => (
-          <a href={`/blog/${post.id}`} class="card card-hover" style="display:flex;flex-direction:column;gap:8px;">
+          <a href={`/blog/${post.id}/`} class="card card-hover" style="display:flex;flex-direction:column;gap:10px;">
+            <img
+              src={`/og/blog/${post.id}.png`}
+              alt={`${post.data.title} (${post.data.category} post on nikspec)`}
+              width="1200"
+              height="630"
+              loading="lazy"
+              decoding="async"
+              style="width:100%;height:auto;aspect-ratio:1200 / 630;border-radius:10px;border:1px solid var(--border);display:block;"
+            />
             <span style="font-size:0.78rem;color:var(--ink-subtle);">{post.data.category} · {formatDateReadable(post.data.date)}</span>
             <h3 style="margin:0;font-size:1.05rem;">{post.data.title}</h3>
             <p style="margin:0;font-size:0.9rem;">{post.data.excerpt || post.data.description}</p>

@@ -23,7 +23,7 @@ const compactList = earbuds.map((e) => ({
       </svg>
     </button>
     <span class="tray-divider" aria-hidden="true"></span>
-    <a id="tray-go-mobile" href="/compare" class="tray-mobile-action tray-mobile-primary">Compare</a>
+    <a id="tray-go-mobile" href="/compare/" class="tray-mobile-action tray-mobile-primary">Compare</a>
     <span class="tray-divider" aria-hidden="true"></span>
     <button type="button" id="tray-clear-mobile" class="tray-mobile-action">Clear</button>
   </div>
@@ -36,7 +36,7 @@ const compactList = earbuds.map((e) => ({
     </div>
     <div class="tray-actions">
       <button type="button" id="tray-clear" class="btn btn-secondary btn-sm">Clear all</button>
-      <a id="tray-go" href="/compare" class="btn btn-primary btn-sm">Go to comparison</a>
+      <a id="tray-go" href="/compare/" class="btn btn-primary btn-sm">Go to comparison</a>
     </div>
   </div>
 </div>
@@ -130,7 +130,7 @@ const compactList = earbuds.map((e) => ({
       chips.appendChild(chip);
     });
 
-    const targetHref = ids.length > 0 ? '/compare?ids=' + encodeURIComponent(ids.join(',')) : '/compare';
+    const targetHref = ids.length > 0 ? '/compare/?ids=' + encodeURIComponent(ids.join(',')) : '/compare/';
     go.setAttribute('href', targetHref);
     if (goMobile) goMobile.setAttribute('href', targetHref);
 

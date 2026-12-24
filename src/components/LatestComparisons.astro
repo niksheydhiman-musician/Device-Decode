@@ -32,12 +32,21 @@ const items = await getLatestComparisons(limit, excludeSlug);
           <h2 style="margin:0;">{heading}</h2>
         )}
       </div>
-      <a href="/comparisons" class="btn btn-secondary btn-sm">See all comparisons</a>
+      <a href="/comparisons/" class="btn btn-secondary btn-sm">See all comparisons</a>
     </div>
 
     <div class="grid-2 latest-comparisons-grid">
       {items.map((cmp) => (
-        <a href={`/comparisons/${cmp.slug}`} class="card card-hover comparison-card">
+        <a href={`/comparisons/${cmp.slug}/`} class="card card-hover comparison-card">
+          <img
+            src={`/og/comparisons/${cmp.slug}.png`}
+            alt={`${cmp.entry.data.title} head-to-head comparison on nikspec`}
+            width="1200"
+            height="630"
+            loading="lazy"
+            decoding="async"
+            style="width:100%;height:auto;aspect-ratio:1200 / 630;border-radius:10px;border:1px solid var(--border);display:block;margin-bottom:6px;"
+          />
           <div class="comparison-card-meta">
             {cmp.priceBands[0] && (
               <span class="tag tag-accent">{PRICE_BAND_LABELS[cmp.priceBands[0]]}</span>

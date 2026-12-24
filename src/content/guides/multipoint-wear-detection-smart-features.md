@@ -17,10 +17,6 @@ relatedProducts:
   - nothing-ear-3a
   - google-pixel-buds-pro-2
   - noise-master-buds-2
-compareIds:
-  - oneplus-nord-buds-4
-  - nothing-ear-3a
-  - noise-master-buds-2
 ---
 
 ## Features you will appreciate every day
