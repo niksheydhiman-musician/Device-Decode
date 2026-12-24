@@ -39,6 +39,7 @@ A stem can bring a mic closer to your mouth, but its shape alone doesn't guarant
 ### Earbuds to consider for calls
 
 | Earbuds | Price | Call features | Consider it if |
+| --- | --- | --- | --- |
 | [OnePlus Nord Buds 3r](https://nikspec.com/earbuds/oneplus-nord-buds-3r/) | ₹1,799 to ₹1,999 | 4 mics, AI call noise reduction | Your budget is under ₹2,000 |
 | [CMF Buds 2 Plus](https://nikspec.com/earbuds/cmf-buds-2-plus/) | ₹3,299 | 6 mics, wind noise reduction | You often call from the road |
 | [OnePlus Nord Buds 4](https://nikspec.com/earbuds/oneplus-nord-buds-4/) | ₹3,499 | 6 mics, AI call noise reduction | You switch between phone and laptop |

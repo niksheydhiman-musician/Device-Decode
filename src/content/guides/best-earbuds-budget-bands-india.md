@@ -30,6 +30,7 @@ For most people, the best earbuds in India cost between ₹2,000 and ₹5,000. O
 ### Quick picks
 
 | Your budget | Start with | Why |
+| --- | --- | --- |
 | Under ₹2,000 | [OnePlus Nord Buds 3r](https://nikspec.com/earbuds/oneplus-nord-buds-3r/) | Long battery and dust protection, but no ANC |
 | ₹2,000 to ₹5,000 | [CMF Buds 2 Plus](https://nikspec.com/earbuds/cmf-buds-2-plus/) | Strong all-round features |
 | ₹5,000 to ₹15,000 | [OnePlus Buds 4](https://nikspec.com/earbuds/oneplus-buds-4/) | Dual drivers, ANC and detailed battery figures |

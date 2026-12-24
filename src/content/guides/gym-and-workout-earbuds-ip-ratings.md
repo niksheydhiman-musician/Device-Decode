@@ -31,6 +31,7 @@ Good gym and running earbuds need two things: **water resistance and a secure, c
 In a rating such as IP55, the first digit is for dust and the second is for water. An X means there's no rating for that category.
 
 | Rating | Dust | Water | Suits |
+| --- | --- | --- | --- |
 | IPX4 | Not rated | Splashes | Indoor workouts |
 | IP54 | Limited dust entry | Splashes | Outdoor runs |
 | IP55 | Limited dust entry | Low-pressure jets | Sweaty, dusty routines |
@@ -61,6 +62,7 @@ If a bud shifts or you keep pushing it in, change the tip or the model. A lighte
 ### Gym and running earbuds to compare
 
 | Earbuds | Price | IP rating | Weight per bud | Per charge with ANC on |
+| --- | --- | --- | --- | --- |
 | [OnePlus Nord Buds 3r](https://nikspec.com/earbuds/oneplus-nord-buds-3r/) | ₹1,799 to ₹1,999 | IP55 | 4.5 g | No ANC (12 hours playback) |
 | [OnePlus Nord Buds 4](https://nikspec.com/earbuds/oneplus-nord-buds-4/) | ₹3,499 | IP55 | 4.3 g | 6.5 hours |
 | [Samsung Galaxy Buds4 Pro](https://nikspec.com/earbuds/samsung-galaxy-buds4-pro/) | ₹22,999 | IP57, buds only | 5.1 g | 6 hours |

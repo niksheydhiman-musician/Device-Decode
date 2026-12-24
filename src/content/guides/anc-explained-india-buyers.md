@@ -37,6 +37,7 @@ Brands also test in different ways, so 50 dB from one may not be weaker than 55 
 ### ANC vs passive isolation vs ENC
 
 | Feature | What it does | Who benefits |
+| --- | --- | --- |
 | ANC | Electronically reduces noise, mainly low sounds | You |
 | Passive isolation | Ear tip physically blocks sound, even with ANC off | You |
 | ENC | Reduces background noise on your microphone | Your caller |
@@ -48,10 +49,11 @@ They can soften fan noise and office hum, but with no silicone tip, more sound g
 ### ANC claims on four popular earbuds
 
 | Earbuds | Price | ANC claim | Battery per charge, ANC on |
-| [OnePlus Buds 4](https://nikspec.com/earbuds/oneplus-buds-4) | ₹6,499 | Up to 55 dB | Up to 6 hours |
-| [Motorola moto buds 2](https://nikspec.com/earbuds/motorola-moto-buds-2) | ₹2,999 | Up to 55 dB | Not disclosed |
-| [Sony WF-1000XM6](https://nikspec.com/earbuds/sony-wf-1000xm6) | ₹27,990 | No dB figure listed | Up to 8 hours |
-| [Bose QuietComfort Ultra Earbuds (2nd Gen)](https://nikspec.com/earbuds/bose-qc-ultra-2nd-gen) | ₹24,900 | No dB figure listed | Up to 6 hours |
+| --- | --- | --- | --- |
+| [OnePlus Buds 4](https://nikspec.com/earbuds/oneplus-buds-4/) | ₹6,499 | Up to 55 dB | Up to 6 hours |
+| [Motorola moto buds 2](https://nikspec.com/earbuds/motorola-moto-buds-2/) | ₹2,999 | Up to 55 dB | Not disclosed |
+| [Sony WF-1000XM6](https://nikspec.com/earbuds/sony-wf-1000xm6/) | ₹27,990 | No dB figure listed | Up to 8 hours |
+| [Bose QuietComfort Ultra Earbuds (2nd Gen)](https://nikspec.com/earbuds/bose-qc-ultra-2nd-gen/) | ₹24,900 | No dB figure listed | Up to 6 hours |
 
 Prices and brand claims were checked on 22 December 2026. We haven't tested these models.
 

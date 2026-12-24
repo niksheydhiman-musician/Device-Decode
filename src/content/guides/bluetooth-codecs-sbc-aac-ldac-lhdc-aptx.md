@@ -33,6 +33,7 @@ Your phone shrinks the audio, sends it wirelessly, and your earbuds unpack it. B
 ### Bluetooth codecs compared
 
 | Codec | Typical top bitrate | Where you'll find it | Good to know |
+| --- | --- | --- | --- |
 | SBC | About 328 kbps | Almost all Bluetooth audio devices | The basic fallback |
 | AAC | About 256 kbps | iPhone and most Android phones | Quality can vary on Android |
 | LDAC | 990 kbps | Many phones on Android 8 or later | Can drop to 660 or 330 kbps |
@@ -82,6 +83,7 @@ Lossless streaming also doesn't mean lossless Bluetooth. LDAC and LHDC still com
 It depends on the earbuds. OnePlus gives a useful example for the Buds 4:
 
 | Total battery claim | AAC | LHDC |
+| --- | --- | --- |
 | ANC off | 45 hours | 37 hours |
 | ANC on | 24 hours | 22 hours |
 
@@ -90,6 +92,7 @@ These are brand claims. They work out to about 18% less with ANC off and 8% less
 ### Earbuds by codec
 
 | Earbuds | Price | Advanced codec | Consider it if |
+| --- | --- | --- | --- |
 | [Motorola moto buds 2](https://nikspec.com/earbuds/motorola-moto-buds-2/) | ₹2,999 | LDAC | Your Android phone supports LDAC |
 | [CMF Buds 2 Plus](https://nikspec.com/earbuds/cmf-buds-2-plus/) | ₹3,299 | LDAC | You want another lower-priced LDAC option |
 | [OnePlus Buds 4](https://nikspec.com/earbuds/oneplus-buds-4/) | ₹6,499 | LHDC 5.0 | Your phone supports LHDC |

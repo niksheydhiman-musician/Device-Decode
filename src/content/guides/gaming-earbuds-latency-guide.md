@@ -31,6 +31,7 @@ Latency is the delay between something happening on screen and you hearing it. *
 At 60 frames per second, a new frame appears about every 17 milliseconds.
 
 | Audio delay | Roughly how far sound trails at 60 fps |
+| --- | --- |
 | 45 ms | 3 frames |
 | 60 ms | 4 frames |
 | 200 ms | 12 frames |
@@ -46,6 +47,7 @@ Look for it in your earbuds' app or touch controls. Brands may call it game mode
 ### Earbuds with a stated latency
 
 | Earbuds | Price | Claimed latency | Keep in mind |
+| --- | --- | --- | --- |
 | [boAt Airdopes 141 Elite ANC](https://nikspec.com/earbuds/boat-airdopes-141-elite-anc/) | ₹1,299 | 50 ms | Lowest price here |
 | [OnePlus Nord Buds 3r](https://nikspec.com/earbuds/oneplus-nord-buds-3r/) | ₹1,799 to ₹1,999 | 47 ms | No noise cancellation |
 | [boAt Nirvana Ion ANC](https://nikspec.com/earbuds/boat-nirvana-ion-anc/) | ₹1,999 | 60 ms | Has noise cancellation |
