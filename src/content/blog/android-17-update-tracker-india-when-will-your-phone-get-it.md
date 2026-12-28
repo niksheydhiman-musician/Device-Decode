@@ -32,7 +32,7 @@ Every brand gives the update its own name, which makes things confusing. Here’
 | --- | --- | --- | --- |
 | Google Pixel | Android 17 | Out since 16 June | Already on eligible Pixels |
 | Samsung | One UI 9 | Rolling out, now on Galaxy M34 and A16 5G | More A, M and F models |
-| Xiaomi, Redmi, Poco | HyperOS 4 | India rollout began 14 December with Xiaomi 17 Ultra | More models, dates not given |
+| Xiaomi, Redmi, Poco | HyperOS 4 | India rollout began 14 December with Xiaomi 17 Ultra | Other eligible models listed for December |
 | OnePlus | ColorOS 17 | Rolling out, Nord 5 and Nord CE5 added | Older OnePlus and Nord phones |
 | Oppo | ColorOS 17 | Rolling out since 29 October | Finishes by March 2027 |
 | Realme | ColorOS 17 | Rolling out since 29 October | Last batch by March 2027 |
@@ -51,7 +51,7 @@ Samsung has confirmed One UI 9 for the Galaxy S23 series and newer, foldables fr
 
 ## What about Xiaomi, Redmi and Poco?
 
-The global HyperOS 4 rollout started on 3 November. India’s started later, on 14 December, with the Xiaomi 17 Ultra first. Other Xiaomi, Redmi and Poco phones are due to follow, but Xiaomi hasn’t shared an India date for each one.
+The global HyperOS 4 rollout started on 3 November. India’s started later, on 14 December, with the Xiaomi 17 Ultra first. Other eligible Xiaomi, Redmi and Poco phones are listed for December, but there’s no India date for each model.
 
 That means a date you read for the global version may not apply to your phone.
 
@@ -96,6 +96,10 @@ The Pixel 6 and newer, including the A series, the Pixel Fold models and the Pix
 **Privacy and family controls** get one-time location access and built-in parental controls on more phones.
 
 There’s also a gaming layout for foldables, the option to hide app names on the home screen and better support for hearing aids that use the newer Bluetooth audio standard. Your brand may change how some of these look, or add them later.
+
+## What did the December 2026 Android 17 update add?
+
+Google started rolling out a further Android 17 update in early December, and it will reach supported phones and tablets over the coming months. It adds a colour hue slider, easier ways to join Auracast audio broadcasts (sound shared over Bluetooth with people nearby), more hearing aid controls and a three hour pause for Advanced Protection, Android’s stricter security mode. Your phone may not show these yet, even if it already has Android 17. 
 
 ## How do you update your phone to Android 17?
 
