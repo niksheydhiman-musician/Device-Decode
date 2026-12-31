@@ -99,6 +99,8 @@ It can take the edge off steady noise from fans and engines. Voices and horns wi
 
 [Compare all four ANC pairs](https://nikspec.com/compare/?ids=boat-airdopes-141-elite-anc%2Cnoise-buds-x2%2Cnoise-buds-n2-pro%2Cboat-nirvana-ion-anc)
 
+**Final Showdown:** Stuck between OnePlus, boAt and Noise? Read [OnePlus Nord Buds 3r vs boAt Nirvana Ion ANC vs Noise Buds N2 Pro](https://nikspec.com/comparisons/oneplus-nord-buds-3r-vs-boat-nirvana-ion-anc-vs-noise-buds-n2-pro/).
+
 ### Which is good for calls, gaming and the gym?
 
 - **Calls:** all six list call noise reduction, but that doesn't tell you which sounds best. Learn how to [test earbuds for clear calls](https://nikspec.com/guides/best-earbuds-for-calls-india/).
