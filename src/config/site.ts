@@ -32,10 +32,12 @@ export const SITE_CONFIG = {
 
   author: {
     name: 'Nikshey',
+    fullName: 'Nikshey Dhiman',
     role: 'Senior Technical Content Writer',
     location: 'Delhi NCR',
     bio: 'Nikshey is a Senior Technical Content Writer based in Delhi NCR who writes about gadgets and how to choose them.',
     path: '/author/nikshey/',
+    schemaUrl: '/about/',
   },
 
   nav: [

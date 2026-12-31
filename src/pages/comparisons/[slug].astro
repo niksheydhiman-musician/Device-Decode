@@ -8,6 +8,7 @@ import ProseContent from '../../components/ProseContent.astro';
 import { SITE_CONFIG } from '../../config/site';
 import { getPublishedComparisons, type EnrichedComparison } from '../../lib/content';
 import { formatDateReadable } from '../../lib/format';
+import { resolvePageFaqs } from '../../lib/schema';
 import {
   renderPriorityChipsHtml,
   renderScoreBarsHtml,
@@ -67,6 +68,7 @@ const initialTableBodyHtml = renderSpecTableBodyHtml(products, false);
 
 const whoMap = new Map((entry.data.whoShouldBuy || []).map((w) => [w.productId, w.reason]));
 const hasMarkdownBody = Boolean(entry.body && entry.body.trim().length > 0);
+const schemaFaqs = resolvePageFaqs(entry.data.faq, entry.body);
 ---
 
 <BaseLayout
@@ -82,13 +84,14 @@ const hasMarkdownBody = Boolean(entry.body && entry.body.trim().length > 0);
     { name: entry.data.title, url: canonicalPath },
   ]}
   articleSchema={{
+    type: 'TechArticle',
     headline: entry.data.title,
     description: entry.data.description,
     datePublished: entry.data.date,
     dateModified: entry.data.updated,
     url: `${SITE_CONFIG.url}${canonicalPath}`,
-    image: ogImage,
   }}
+  faqItems={schemaFaqs}
 >
   <article class="section-tight" data-editorial-comparison>
     <div class="container">

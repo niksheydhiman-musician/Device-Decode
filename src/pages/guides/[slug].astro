@@ -7,6 +7,7 @@ import { SITE_CONFIG } from '../../config/site';
 import { getEarbudById } from '../../lib/data';
 import { getPublishedGuides } from '../../lib/content';
 import { formatDateReadable } from '../../lib/format';
+import { resolvePageFaqs } from '../../lib/schema';
 
 export async function getStaticPaths() {
   const guides = await getPublishedGuides();
@@ -27,6 +28,8 @@ const ogImage = `/og/guides/${guide.id}.png`;
 const ogImageAlt = `${guide.data.title} (${guide.data.category} guide on nikspec)`;
 const otherGuides = allGuides.filter((g) => g.id !== guide.id).slice(0, 3);
 const pageTitle = guide.data.metaTitle || `${guide.data.title} | nikspec`;
+const frontmatterFaqs = guide.data.faqs || [];
+const schemaFaqs = resolvePageFaqs(frontmatterFaqs, guide.body);
 ---
 
 <BaseLayout
@@ -42,13 +45,14 @@ const pageTitle = guide.data.metaTitle || `${guide.data.title} | nikspec`;
     { name: guide.data.title, url: canonicalPath },
   ]}
   articleSchema={{
+    type: 'TechArticle',
     headline: guide.data.title,
     description: guide.data.description,
     datePublished: guide.data.date,
     dateModified: guide.data.updated,
     url: `${SITE_CONFIG.url}${canonicalPath}`,
-    image: ogImage,
   }}
+  faqItems={schemaFaqs}
 >
   <article class="section-tight">
     <div class="container">
@@ -95,6 +99,20 @@ const pageTitle = guide.data.metaTitle || `${guide.data.title} | nikspec`;
         <ProseContent>
           <Content />
         </ProseContent>
+
+        {frontmatterFaqs.length > 0 && (
+          <section style="margin:32px 0;">
+            <h2>FAQs</h2>
+            <div class="faq-list" style="margin-top:14px;">
+              {frontmatterFaqs.map((item) => (
+                <details class="card faq-item">
+                  <summary>{item.question}</summary>
+                  <p>{item.answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
 
         <AdSlot slotKey="inContentTop" format="banner" />
 

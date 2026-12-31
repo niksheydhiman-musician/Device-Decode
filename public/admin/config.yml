@@ -200,6 +200,23 @@ collections:
             value: "sony-wf-1000xm6"
           - label: "Sennheiser MOMENTUM True Wireless 5 (₹29,990)"
             value: "sennheiser-mtw5"
+      - label: FAQs (optional)
+        name: faqs
+        widget: list
+        required: false
+        summary: "{{fields.question}}"
+        hint: Optional visible FAQ items shown at the end of the guide. Also emits FAQPage JSON-LD for semantic clarity when present.
+        fields:
+          - label: Question
+            name: question
+            widget: string
+            required: true
+            hint: Minimum 5 characters.
+          - label: Answer
+            name: answer
+            widget: text
+            required: true
+            hint: Minimum 10 characters.
       - label: Body
         name: body
         widget: markdown
@@ -334,6 +351,23 @@ collections:
             value: "sony-wf-1000xm6"
           - label: "Sennheiser MOMENTUM True Wireless 5 (₹29,990)"
             value: "sennheiser-mtw5"
+      - label: FAQs (optional)
+        name: faqs
+        widget: list
+        required: false
+        summary: "{{fields.question}}"
+        hint: Optional visible FAQ items shown at the end of the post. Also emits FAQPage JSON-LD for semantic clarity when present.
+        fields:
+          - label: Question
+            name: question
+            widget: string
+            required: true
+            hint: Minimum 5 characters.
+          - label: Answer
+            name: answer
+            widget: text
+            required: true
+            hint: Minimum 10 characters.
       - label: Body
         name: body
         widget: markdown

@@ -47,6 +47,13 @@ const validateDateOrder = (data: { date: string; updated: string }, ctx: z.Refin
   }
 };
 
+const faqListSchema = z.array(
+  z.object({
+    question: z.string().min(5, 'Each FAQ question must be at least 5 characters.'),
+    answer: z.string().min(10, 'Each FAQ answer must be at least 10 characters.'),
+  })
+);
+
 const guideSchema = z
   .object({
     title: z.string().min(5, 'title must be at least 5 characters.'),
@@ -61,6 +68,7 @@ const guideSchema = z
     keyTakeaways: z.array(z.string().min(1)).default([]),
     relatedProducts: z.array(productIdSchema).default([]),
     compareIds: z.array(productIdSchema).default([]),
+    faqs: faqListSchema.optional(),
   })
   .superRefine(validateDateOrder);
 
@@ -77,6 +85,7 @@ const blogSchema = z
     excerpt: z.string().optional(),
     keyTakeaways: z.array(z.string().min(1)).default([]),
     compareIds: z.array(productIdSchema).default([]),
+    faqs: faqListSchema.optional(),
   })
   .superRefine(validateDateOrder);
 

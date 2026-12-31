@@ -5,11 +5,16 @@ import '../styles/global.css';
 import BrandLogo from '../components/BrandLogo.astro';
 import CompareTray from '../components/CompareTray.astro';
 import { ADS_ARE_ACTIVE, SITE_CONFIG } from '../config/site';
-
-interface BreadcrumbItem {
-  name: string;
-  url: string;
-}
+import {
+  buildArticleJsonLd,
+  buildBreadcrumbJsonLd,
+  buildCanonicalUrl,
+  buildFaqJsonLd,
+  ensureTrailingSlash,
+  type ArticleSchemaInput,
+  type BreadcrumbItem,
+  type FaqItem,
+} from '../lib/schema';
 
 interface Props {
   title: string;
@@ -20,23 +25,8 @@ interface Props {
   ogImageAlt?: string;
   robots?: string;
   breadcrumbs?: BreadcrumbItem[];
-  articleSchema?: {
-    headline: string;
-    description: string;
-    datePublished: string;
-    dateModified: string;
-    url: string;
-    image?: string;
-  };
-}
-
-function ensureTrailingSlash(pathOrUrl: string): string {
-  if (!pathOrUrl) return '/';
-  const [withoutHash, hash] = pathOrUrl.split('#');
-  const [base, query] = withoutHash.split('?');
-  const hasFileExt = /\.[a-z0-9]+$/i.test(base);
-  const normalizedBase = base === '/' || hasFileExt || base.endsWith('/') ? base : `${base}/`;
-  return `${normalizedBase}${query ? `?${query}` : ''}${hash ? `#${hash}` : ''}`;
+  articleSchema?: ArticleSchemaInput;
+  faqItems?: FaqItem[];
 }
 
 const {
@@ -49,54 +39,16 @@ const {
   robots = 'index, follow, max-image-preview:large',
   breadcrumbs,
   articleSchema,
+  faqItems = [],
 } = Astro.props;
 
-const canonicalUrl = new URL(ensureTrailingSlash(canonicalPath), SITE_CONFIG.url).toString();
+const canonicalUrl = buildCanonicalUrl(canonicalPath);
 const ogImageUrl = new URL(ogImage, SITE_CONFIG.url).toString();
-const authorUrl = new URL(SITE_CONFIG.author.path, SITE_CONFIG.url).toString();
 const currentPath = ensureTrailingSlash(Astro.url.pathname);
 
-const breadcrumbJsonLd = breadcrumbs
-  ? {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: breadcrumbs.map((b, idx) => ({
-        '@type': 'ListItem',
-        position: idx + 1,
-        name: b.name,
-        item: new URL(ensureTrailingSlash(b.url), SITE_CONFIG.url).toString(),
-      })),
-    }
-  : null;
-
-const articleJsonLd = articleSchema
-  ? {
-      '@context': 'https://schema.org',
-      '@type': 'Article',
-      headline: articleSchema.headline,
-      description: articleSchema.description,
-      image: [new URL(articleSchema.image || ogImage, SITE_CONFIG.url).toString()],
-      datePublished: articleSchema.datePublished,
-      dateModified: articleSchema.dateModified,
-      mainEntityOfPage: ensureTrailingSlash(articleSchema.url),
-      author: {
-        '@type': 'Person',
-        name: SITE_CONFIG.author.name,
-        jobTitle: SITE_CONFIG.author.role,
-        description: SITE_CONFIG.author.bio,
-        url: authorUrl,
-      },
-      publisher: {
-        '@type': 'Organization',
-        name: SITE_CONFIG.name,
-        url: `${SITE_CONFIG.url}/`,
-        logo: {
-          '@type': 'ImageObject',
-          url: new URL('/icon-512.png', SITE_CONFIG.url).toString(),
-        },
-      },
-    }
-  : null;
+const breadcrumbJsonLd = breadcrumbs ? buildBreadcrumbJsonLd(breadcrumbs) : null;
+const articleJsonLd = articleSchema ? buildArticleJsonLd(articleSchema) : null;
+const faqJsonLd = buildFaqJsonLd(faqItems);
 ---
 
 <!doctype html>
@@ -161,10 +113,13 @@ const articleJsonLd = articleSchema
     </script>
 
     {breadcrumbJsonLd && (
-      <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
+      <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c')} />
     )}
     {articleJsonLd && (
-      <script type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} />
+      <script type="application/ld+json" set:html={JSON.stringify(articleJsonLd).replace(/</g, '\\u003c')} />
+    )}
+    {faqJsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd).replace(/</g, '\\u003c')} />
     )}
     <slot name="head" />
   </head>
