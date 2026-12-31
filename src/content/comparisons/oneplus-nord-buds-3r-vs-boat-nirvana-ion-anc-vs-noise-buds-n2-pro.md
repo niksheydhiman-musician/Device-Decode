@@ -78,7 +78,7 @@ Still deciding? See all six options in Best Earbuds Under ₹2,000 in India.
 - [Noise Buds N2 Pro product page](https://www.gonoise.com/products/noise-buds-n2-pro-truly-wireless-bluetooth-earbuds)
 - [Noise Buds N2 Pro Amazon listing](https://www.amazon.in/Noise-Launched-Wireless-Playtime-Instacharge/dp/B0FN7J4997)
 
-Prices checked on [date]. Prices change often.
+Prices checked on [31 December]. Prices change often.
 
 ## Product entry data (check these in the backend)
 
