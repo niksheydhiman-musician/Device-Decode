@@ -2,7 +2,7 @@
 title: 'Best Earbuds Under ₹2,000 in India: 6 Options Compared'
 description: Looking for the best earbuds under 2000? Compare six pairs on ANC, battery, calls, gaming and sweat protection, with clear picks and honest drawbacks.
 date: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 draft: false
 metaTitle: Best Earbuds Under ₹2,000 in India
 category: Guide
