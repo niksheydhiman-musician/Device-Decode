@@ -70,7 +70,7 @@ A voice recorder can help, but it may use your phone's mic. Tap an earbud gently
 
 - **Reseat the buds.** Keep stems angled towards your mouth.
 - **Turn away from the wind.** Try not to let it hit the mics directly.
-- **Clean the mic openings.** Use a soft, dry brush. See our [earbud care guide](https://nikspec.com/blog/how-to-care-for-tws-earbuds-india).
+- **Clean the mic openings.** Use a soft, dry brush. See our [earbud care guide](https://nikspec.com/blog/how-to-care-for-tws-earbuds-india/).
 - **Update the earbuds.** Check the companion app for new firmware.
 - **Check the selected mic.** This is important in laptop meeting apps.
 - **On iPhone, try Voice Isolation.** During a call, open Control Centre and look under the microphone mode options.

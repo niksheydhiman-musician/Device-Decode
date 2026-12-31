@@ -90,11 +90,11 @@ In the gym, [noise cancellation](https://nikspec.com/guides/anc-explained-india-
 3. Let damp buds air dry before putting them in the case.
 4. Wipe the charging contacts and make sure they're dry.
 
-Don't rinse them or use a hair dryer. For more, read our [earbud care tips for Indian weather](https://nikspec.com/blog/how-to-care-for-tws-earbuds-india).
+Don't rinse them or use a hair dryer. For more, read our [earbud care tips for Indian weather](https://nikspec.com/blog/how-to-care-for-tws-earbuds-india/).
 
 ### Before you buy
 
 - Taking calls outdoors? Read our guide to [earbuds for calls in traffic and wind](https://nikspec.com/guides/best-earbuds-for-calls-india/).
 - Setting a budget? See [what each price band gets you](https://nikspec.com/guides/best-earbuds-budget-bands-india/).
 - Check which features you'd [actually use](https://nikspec.com/guides/multipoint-wear-detection-smart-features/).
-- Confirm what works with [your iPhone or Android phone](https://nikspec.com/blog/iphone-vs-android-earbuds-india).
+- Confirm what works with [your iPhone or Android phone](https://nikspec.com/blog/iphone-vs-android-earbuds-india/).

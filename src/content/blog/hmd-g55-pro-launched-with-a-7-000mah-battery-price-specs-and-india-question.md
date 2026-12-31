@@ -97,4 +97,4 @@ It hasn’t been revealed.
 
 ## More from nikspec
 
-Picking up earbuds too? [Compare them side by side](https://nikspec.com/compare), or read [what works with iPhone and Android](https://nikspec.com/blog/iphone-vs-android-earbuds-india).
+Picking up earbuds too? [Compare them side by side](https://nikspec.com/compare/), or read [what works with iPhone and Android](https://nikspec.com/blog/iphone-vs-android-earbuds-india/).

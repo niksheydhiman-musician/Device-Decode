@@ -57,7 +57,7 @@ They can soften fan noise and office hum, but with no silicone tip, more sound g
 
 Prices and brand claims were checked on 22 December 2026. We haven't tested these models.
 
-[Compare all four side by side](https://nikspec.com/compare?ids=oneplus-buds-4%2Cmotorola-moto-buds-2%2Csony-wf-1000xm6%2Cbose-qc-ultra-2nd-gen)
+[Compare all four side by side](https://nikspec.com/compare/?ids=oneplus-buds-4%2Cmotorola-moto-buds-2%2Csony-wf-1000xm6%2Cbose-qc-ultra-2nd-gen)
 
 ### How to test ANC in one minute
 

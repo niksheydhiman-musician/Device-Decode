@@ -118,9 +118,9 @@ For most people, installing the final version is a sensible choice, especially f
 
 ## Will your earbuds still work after the update?
 
-They should, though it’s worth opening your earbud app afterwards to check your sound settings and controls. If you use an iPhone and an Android phone, or plan to switch, read [what changes when you use earbuds with an iPhone or Android](https://nikspec.com/blog/iphone-vs-android-earbuds-india).
+They should, though it’s worth opening your earbud app afterwards to check your sound settings and controls. If you use an iPhone and an Android phone, or plan to switch, read [what changes when you use earbuds with an iPhone or Android](https://nikspec.com/blog/iphone-vs-android-earbuds-india/).
 
-Shopping for a new pair as well? You can [compare earbuds side by side](https://nikspec.com/compare), see [what changed in India’s earbud market in 2026](https://nikspec.com/blog/india-tws-trends-2026), or learn [how to make your earbuds last longer](https://nikspec.com/blog/how-to-care-for-tws-earbuds-india).
+Shopping for a new pair as well? You can [compare earbuds side by side](https://nikspec.com/compare/), see [what changed in India’s earbud market in 2026](https://nikspec.com/blog/india-tws-trends-2026/), or learn [how to make your earbuds last longer](https://nikspec.com/blog/how-to-care-for-tws-earbuds-india/).
 
 ## Android 17 update FAQs
 
@@ -146,4 +146,4 @@ Not necessarily. Many phones from the last few years are eligible, so check your
 
 ## How we keep this page updated
 
-Dates here come from brand plans as reported by [GizBot’s Android 17 tracker](https://www.gizbot.com/features/android-17-update-tracker-india-eligible-phones-rollout-dates-every-brand-130049.html), and feature details from coverage such as [Android Authority’s launch report](https://www.androidauthority.com/android-17-stable-rollout-features-3675016/). We haven’t tested these updates ourselves. Plans can change, so your phone’s update screen is the final word. You can also read [how nikspec handles brand claims](https://nikspec.com/blog/why-we-label-brand-claims).
+Dates here come from brand plans as reported by [GizBot’s Android 17 tracker](https://www.gizbot.com/features/android-17-update-tracker-india-eligible-phones-rollout-dates-every-brand-130049.html), and feature details from coverage such as [Android Authority’s launch report](https://www.androidauthority.com/android-17-stable-rollout-features-3675016/). We haven’t tested these updates ourselves. Plans can change, so your phone’s update screen is the final word. You can also read [how nikspec handles brand claims](https://nikspec.com/blog/why-we-label-brand-claims/).

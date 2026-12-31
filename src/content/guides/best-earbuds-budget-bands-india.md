@@ -123,4 +123,4 @@ Spending this much? Start with your phone, because some of the best features onl
 - **For music:** check which [Bluetooth codec your phone supports](https://nikspec.com/guides/bluetooth-codecs-sbc-aac-ldac-lhdc-aptx/).
 - **For long days:** see why [ANC battery life is different](https://nikspec.com/guides/earbud-battery-claims-anc-on-vs-off/).
 
-Before ordering, compare the selling price rather than [the crossed-out MRP](https://nikspec.com/blog/mrp-vs-street-price-india-earbuds), and check [iPhone or Android compatibility](https://nikspec.com/blog/iphone-vs-android-earbuds-india).
+Before ordering, compare the selling price rather than [the crossed-out MRP](https://nikspec.com/blog/mrp-vs-street-price-india-earbuds/), and check [iPhone or Android compatibility](https://nikspec.com/blog/iphone-vs-android-earbuds-india/).

@@ -109,4 +109,4 @@ It can take the edge off steady noise from fans and engines. Voices and horns wi
 
 ### Before you pay
 
-Compare the actual selling price, not the discount from [MRP](https://nikspec.com/blog/mrp-vs-street-price-india-earbuds). Check the seller's return and warranty terms. If you can spend more, see the [best earbuds in India by budget](https://nikspec.com/guides/best-earbuds-budget-bands-india/).
+Compare the actual selling price, not the discount from [MRP](https://nikspec.com/blog/mrp-vs-street-price-india-earbuds/). Check the seller's return and warranty terms. If you can spend more, see the [best earbuds in India by budget](https://nikspec.com/guides/best-earbuds-budget-bands-india/).

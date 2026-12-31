@@ -101,4 +101,4 @@ No. The Max is expected to be a bigger phone with a different chip.
 
 ## More from nikspec
 
-Phone software updating this month? See [what works between your phone and earbuds](https://nikspec.com/blog/iphone-vs-android-earbuds-india), or [compare earbuds side by side](https://nikspec.com/compare) if you’re buying a pair with your next phone.
+Phone software updating this month? See [what works between your phone and earbuds](https://nikspec.com/blog/iphone-vs-android-earbuds-india/), or [compare earbuds side by side](https://nikspec.com/compare/) if you’re buying a pair with your next phone.

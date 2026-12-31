@@ -53,11 +53,11 @@ iPhones use AAC or the basic SBC for Bluetooth earbuds. Many Android phones also
 
 AirPods are the easiest choice. In India, Apple lists [AirPods 5 from ₹14,900](https://www.apple.com/in/shop/buy-airpods/airpods-5), or ₹17,900 with the wireless charging case. AirPods Pro 3 are ₹27,900. AirPods 5 sit loosely in the ear, while the Pro 3 seal it with silicone tips and block more noise.
 
-If that’s too much, look for comfort, a good fit and an iPhone app. [Nothing Ear (a) and JBL Tune Beam 2](https://nikspec.com/compare?ids=nothing-ear-a%2Cjbl-tune-beam-2) are two to compare at around ₹5,000. Prices move often, so check the selling price on the day you buy.
+If that’s too much, look for comfort, a good fit and an iPhone app. [Nothing Ear (a) and JBL Tune Beam 2](https://nikspec.com/compare/?ids=nothing-ear-a%2Cjbl-tune-beam-2) are two to compare at around ₹5,000. Prices move often, so check the selling price on the day you buy.
 
 ## Which earbuds should you buy for an Android phone?
 
-You’ve got more choice. On a tight budget, look at the [Noise Buds N2 Pro](https://nikspec.com/earbuds/noise-buds-n2-pro) at about ₹1,799 or the [OnePlus Nord Buds 4](https://nikspec.com/earbuds/oneplus-nord-buds-4). The [OPPO Enco Air5](https://nikspec.com/earbuds/oppo-enco-air5) is worth a look too.
+You’ve got more choice. On a tight budget, look at the [Noise Buds N2 Pro](https://nikspec.com/earbuds/noise-buds-n2-pro/) at about ₹1,799 or the [OnePlus Nord Buds 4](https://nikspec.com/earbuds/oneplus-nord-buds-4/). The [OPPO Enco Air5](https://nikspec.com/earbuds/oppo-enco-air5/) is worth a look too.
 
 Galaxy phone owners who want every feature should start with Galaxy Buds. For OnePlus, Oppo or Realme phones, check which earbuds support LHDC.
 
@@ -65,7 +65,7 @@ Galaxy phone owners who want every feature should start with Galaxy Buds. For On
 
 Pick earbuds with an app on both, so your settings are within reach on either phone. Also check for **multipoint**, which keeps earbuds connected to two devices at once. It helps a lot if one phone is for work.
 
-You can [compare AirPods Pro 3, Galaxy Buds4 Pro and Sony WF-1000XM6](https://nikspec.com/compare?ids=apple-airpods-pro-3%2Csamsung-galaxy-buds4-pro%2Csony-wf-1000xm6) side by side if you’re shopping at the top end.
+You can [compare AirPods Pro 3, Galaxy Buds4 Pro and Sony WF-1000XM6](https://nikspec.com/compare/?ids=apple-airpods-pro-3%2Csamsung-galaxy-buds4-pro%2Csony-wf-1000xm6) side by side if you’re shopping at the top end.
 
 ## FAQs
 
@@ -87,4 +87,4 @@ Only if the features you care about work on both. Check that before you look at 
 
 ## Before you buy
 
-Battery and noise cancelling numbers come from brands, so read [why nikspec labels them as brand claims](https://nikspec.com/blog/why-we-label-brand-claims). A big discount badge can mislead too, which is why it helps to [check the selling price instead of the MRP](https://nikspec.com/blog/mrp-vs-street-price-india-earbuds). Once you’ve bought a pair, these [care habits for Indian weather](https://nikspec.com/blog/how-to-care-for-tws-earbuds-india) can help it last. For more new models, see [India’s earbud trends for 2026](https://nikspec.com/blog/india-tws-trends-2026).
+Battery and noise cancelling numbers come from brands, so read [why nikspec labels them as brand claims](https://nikspec.com/blog/why-we-label-brand-claims/). A big discount badge can mislead too, which is why it helps to [check the selling price instead of the MRP](https://nikspec.com/blog/mrp-vs-street-price-india-earbuds/). Once you’ve bought a pair, these [care habits for Indian weather](https://nikspec.com/blog/how-to-care-for-tws-earbuds-india/) can help it last. For more new models, see [India’s earbud trends for 2026](https://nikspec.com/blog/india-tws-trends-2026/).

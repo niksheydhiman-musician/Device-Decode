@@ -92,4 +92,4 @@ The S27 Ultra is expected to have it.
 
 ## More from nikspec
 
-Buying earbuds with your next phone? See [how earbuds work on iPhone and Android](https://nikspec.com/blog/iphone-vs-android-earbuds-india) or [compare models side by side](https://nikspec.com/compare).
+Buying earbuds with your next phone? See [how earbuds work on iPhone and Android](https://nikspec.com/blog/iphone-vs-android-earbuds-india/) or [compare models side by side](https://nikspec.com/compare/).
